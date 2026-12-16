@@ -6,7 +6,7 @@
 
 <p align="center"><strong>面向 DeepSeek Harness 的结构化规划与交付工作流</strong></p>
 
-<p align="center">v1.0.0 · 高预期性 · 高稳定性</p>
+<p align="center">v1.0.1 · 高预期性 · 高稳定性</p>
 
 ## 概述
 
@@ -94,7 +94,7 @@
 
 运行环境：DeepSeek Harness `0.3.0-rc.3`（Windows desktop profile）。
 
-可通过 npm 或本仓库安装：
+从 1.0.1 起，npm 包自带「许愿模式」preset、流程门禁、工具限制、提示词与技能，无需手工编辑 profile。可通过 npm 或本仓库安装：
 
 1. 在 DSH 中打开「插件」→「添加插件」，填写 `dsh-wish-mode` 或本仓库地址；也可以选择本地目录；
 2. 重启 DSH；
@@ -120,4 +120,4 @@ node tests/intro-no-curtain.mjs # 开场动画与时间轴
 
 ## 版本
 
-当前版本：`1.0.0`。
+当前版本：`1.0.1`。

@@ -1,0 +1,177 @@
+/* ==========================================================================
+   ACADEMY NOTES 学园手册设计系统 · v1.0
+   tokens.css — Foundations only (no components)
+   --------------------------------------------------------------------------
+   命名不是 Material 的角色名：paper / ink / blueprint / marker / rule …
+   这些都是从「蓝白设计手册」的页面语义里长出来的。
+   前缀统一为 --an-。
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ------------------------------------------------------------------------
+     COLOR · 纸、墨、蓝图、记号笔
+     比例心法：paper ≈ 80% · blue ≈ 15% · marker < 5%
+     ------------------------------------------------------------------------ */
+  --an-paper: #ffffff;             /* 纯白卡片 / 浮层 */
+  --an-paper-1: #f8f8f8;           /* 页面纸底；截图中占比最高 */
+  --an-paper-2: #f1f1f1;           /* 浅块、标签底 */
+  --an-rule: #e7e7e7;              /* 分隔线 / 细边 */
+  --an-rule-strong: #cfd6e2;       /* 需要更清晰结构时的边框 */
+
+  --an-ink: #29292c;               /* 主墨色：标题、正文强调 */
+  --an-ink-2: #3f3f43;             /* 次级深墨 */
+  --an-muted: #666666;             /* 次级正文（AA on paper-1 = 5.4:1） */
+  --an-faint: #858585;             /* 仅 ≥24px 文字 / 非关键信息 */
+  --an-ghost: #afb1b5;             /* 禁用于正文；小字、点线、不可用态 */
+
+  --an-blue: #1289f9;              /* 展示蓝：≥24px 标题、色块、图形（白底 3.5:1） */
+  --an-blue-ink: #0b72d0;          /* 行动蓝：小字、链接、白字填充按钮（AA 4.85:1） */
+  --an-blue-deep: #0a63b6;         /* 行动蓝 hover / pressed */
+  --an-signal: #21bbff;            /* 信号青：只做下划线、点、指示器；不做正文颜色 */
+  --an-marker: #ffd131;            /* 记号黄：高亮、贴纸底（配 ink，不配白字） */
+  --an-marker-soft: #ffe178;       /* 贴纸描边、次级高亮 */
+  --an-marker-wash: #ffe793;       /* 极浅黄底 */
+
+  --an-night: #071b45;             /* 压在插画上的深蓝墨（替换纯黑） */
+  --an-night-2: #0d2b61;
+  --an-white: #ffffff;
+
+  --an-scrim: rgba(4, 15, 40, 0.58);        /* 图上文字的可读性遮罩 */
+  --an-scrim-soft: rgba(4, 15, 40, 0.28);
+  --an-glass: rgba(255, 255, 255, 0.14);     /* 图上玻璃卡底 */
+  --an-glass-line: rgba(255, 255, 255, 0.34);
+  --an-glass-fallback: rgba(8, 25, 56, 0.74); /* 不支持 backdrop-filter 时 */
+
+  --an-focus: #0b72d0;             /* 纸上焦点环（与白底 ≥4.5:1） */
+  --an-focus-on-dark: #ffffff;     /* 图 / 深底上的焦点环 */
+
+  /* ------------------------------------------------------------------------
+     TYPE · 中文是口气，拉丁是骨架，极小英文是标注
+     ------------------------------------------------------------------------ */
+  --an-font-display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+  --an-font-voice: "ZCOOL QingKe HuangYou", "Microsoft YaHei", "PingFang SC", sans-serif;
+  --an-font-body: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  --an-font-micro: "Space Grotesk", "Noto Sans SC", sans-serif;
+  --an-font-mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+
+  --an-weight-display: 800;
+  --an-weight-voice: 400;
+  --an-weight-body: 400;
+  --an-weight-medium: 500;
+  --an-weight-bold: 700;
+
+  /* display = 拉丁展示字（大写 + 压缩斜体）；outline = 只描边的装饰大字 */
+  --an-text-display-xxl: clamp(4.5rem, 8.6vw, 8.5rem);   /* ~124px @1440 */
+  --an-text-display-xl: clamp(3.25rem, 6.4vw, 6.5rem);    /* ~92px  @1440 */
+  --an-text-display-md: clamp(2.25rem, 4.2vw, 4rem);      /* ~60px  @1440 */
+  --an-text-outline: clamp(4.5rem, 11vw, 11rem);          /* ~158px @1440 */
+
+  /* voice = 中文标题（圆润、厚、有口气）；只给 1–2 个焦点使用 */
+  --an-text-h1: clamp(2.5rem, 4.8vw, 4.5rem);             /* ~69px @1440 */
+  --an-text-h2: clamp(1.75rem, 2.8vw, 2.75rem);           /* ~40px @1440 */
+  --an-text-h3: clamp(1.375rem, 1.7vw, 1.75rem);          /* ~24px @1440 */
+
+  --an-text-title: 1.125rem;
+  --an-text-body-lg: 1.125rem;
+  --an-text-body: 1rem;
+  --an-text-sm: 0.875rem;
+  --an-text-tag: 0.75rem;
+  --an-text-micro: 0.6875rem;
+
+  --an-leading-display: 0.92;
+  --an-leading-heading: 1.12;
+  --an-leading-body: 1.8;
+  --an-leading-tight: 1.4;
+
+  --an-tracking-display: 0.03em;
+  --an-tracking-heading: 0.015em;
+  --an-tracking-micro: 0.13em;
+
+  /* ------------------------------------------------------------------------
+     SPACE & LAYOUT · 4px 基尺；一种版心 + 宽松页边距
+     ------------------------------------------------------------------------ */
+  --an-space-1: 0.25rem;   /*  4 */
+  --an-space-2: 0.5rem;    /*  8 */
+  --an-space-3: 0.75rem;   /* 12 */
+  --an-space-4: 1rem;      /* 16 */
+  --an-space-5: 1.25rem;   /* 20 */
+  --an-space-6: 1.5rem;    /* 24 */
+  --an-space-7: 2rem;      /* 32 */
+  --an-space-8: 3rem;      /* 48 */
+  --an-space-9: 4rem;      /* 64 */
+  --an-space-10: 5rem;     /* 80 */
+  --an-space-11: 6rem;     /* 96 */
+  --an-space-12: 8rem;     /* 128 */
+
+  --an-page-max: 80rem;                          /* 1280 版心 */
+  --an-gutter: clamp(1.25rem, 5.5vw, 5rem);      /* 1440 → 79px；≥1920 封顶 80 */
+  --an-section-space: clamp(3.5rem, 7vw, 7.5rem);
+  --an-header-height: clamp(3.75rem, 7vw, 6.5rem);
+  --an-grid-gap: clamp(0.75rem, 1.6vw, 1.5rem);
+  --an-measure: 34rem;                           /* 正文最大行宽 ~544px */
+  --an-touch: 2.75rem;                           /* 44px 最小触控 */
+  --an-breakpoint: 52rem;                        /* 832px：桌面/紧凑分界 */
+
+  /* ------------------------------------------------------------------------
+     SHAPE · 圆角给内容容器；尖角给几何母题
+     ------------------------------------------------------------------------ */
+  --an-radius-0: 0px;
+  --an-radius-xs: 4px;      /* 相框内边 */
+  --an-radius-sm: 6px;      /* 标签 */
+  --an-radius-md: 10px;     /* 按钮、小卡 */
+  --an-radius-lg: 16px;     /* 卡片、面板 */
+  --an-radius-xl: 28px;     /* 舞台、大容器 */
+  --an-radius-pill: 999px;
+
+  --an-label-skew: -12deg;  /* 平行四边形标题块 */
+  --an-frame-border: 10px;  /* 白相纸边框 */
+  --an-frame-tilt: -1.6deg;
+  --an-stroke: 1px;
+  --an-stroke-strong: 1.5px;
+
+  /* ------------------------------------------------------------------------
+     ELEVATION · 纸张叠层，不是阴影等级
+     - flat    : 纸面，无阴影
+     - rule    : 1px 纸边 = 最基础的分层
+     - card    : 卡片可被拿起
+     - frame   : 相框 / 斜贴的照片，是唯一「重」的阴影
+     - glass   : 不是阴影，是图像上的磨砂玻璃
+     ------------------------------------------------------------------------ */
+  --an-shadow-rule: 0 1px 0 var(--an-rule);
+  --an-shadow-card: 0 12px 32px -24px rgba(20, 42, 84, 0.28);
+  --an-shadow-pop: 0 18px 44px -24px rgba(20, 42, 84, 0.35);
+  --an-shadow-frame: 0 28px 54px -30px rgba(20, 42, 84, 0.55);
+
+  /* ------------------------------------------------------------------------
+     MOTION · 翻页的仪式；微反馈快，场景慢
+     ------------------------------------------------------------------------ */
+  --an-dur-1: 80ms;    /* 按压 / 墨色变化 */
+  --an-dur-2: 160ms;   /* hover / focus */
+  --an-dur-3: 260ms;   /* 小型展开、轮播箭头 */
+  --an-dur-4: 560ms;   /* 入场、图片推进 */
+  --an-dur-page: 720ms;/* 翻页 wipe */
+  --an-ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --an-ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --an-ease-stamp: cubic-bezier(0.2, 0.9, 0.25, 1.3); /* 仅贴纸/小三角，≤6px 过冲 */
+
+  /* ------------------------------------------------------------------------
+     Z-LAYERS
+     ------------------------------------------------------------------------ */
+  --an-z-header: 30;
+  --an-z-menu: 70;
+  --an-z-splash: 90;
+  --an-z-debug: 100;
+}
+
+/* 减少动态偏好：只保留 1ms（不是 0，保留 transitionend） */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --an-dur-1: 1ms;
+    --an-dur-2: 1ms;
+    --an-dur-3: 1ms;
+    --an-dur-4: 1ms;
+    --an-dur-page: 1ms;
+  }
+}

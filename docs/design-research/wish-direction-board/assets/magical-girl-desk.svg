@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="星愿书桌：粉紫渐变的魔法少女桌面，星星法杖、摊开的魔法书、爱心水晶和 3×3 糖果色格子">
+  <defs>
+    <linearGradient id="mBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd9ec"/><stop offset=".5" stop-color="#e6c9ff"/><stop offset="1" stop-color="#bfe4ff"/></linearGradient>
+    <radialGradient id="mGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff7ca" stop-opacity=".9"/><stop offset="1" stop-color="#fff7ca" stop-opacity="0"/></radialGradient>
+    <linearGradient id="mDesk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff9fc"/><stop offset="1" stop-color="#e7c5ef"/></linearGradient>
+    <linearGradient id="mBook" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff5c7"/><stop offset="1" stop-color="#ffd28e"/></linearGradient>
+    <filter id="mShadow"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#6e468d" flood-opacity=".25"/></filter>
+    <filter id="mBlur"><feGaussianBlur stdDeviation="8"/></filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#mBg)"/>
+  <!-- background glows & sparkles -->
+  <circle cx="146" cy="120" r="150" fill="url(#mGlow)"/>
+  <circle cx="676" cy="108" r="130" fill="url(#mGlow)"/>
+  <g fill="#fff9fd" opacity=".7">
+    <circle cx="119" cy="221" r="5"/><circle cx="224" cy="75" r="3"/><circle cx="315" cy="160" r="3.5"/><circle cx="520" cy="88" r="4"/><circle cx="722" cy="257" r="4.5"/><circle cx="672" cy="378" r="3"/><circle cx="90" cy="390" r="3.4"/>
+  </g>
+  <g>
+    <g fill="#ff8bbd"><path d="M206 131 C 194 114 172 120 176 140 C 179 155 206 169 206 169 C 206 169 233 155 236 140 C 240 120 218 114 206 131 Z"/></g>
+    <g fill="#ffb4d6" transform="translate(530 39) scale(.75)"><path d="M120 126 C 104 104 60 104 60 144 C 60 180 120 212 120 212 C 120 212 180 180 180 144 C 180 104 136 104 120 126 Z"/></g>
+    <g fill="#ff8bbd" transform="translate(110 435) scale(.65)"><path d="M120 126 C 104 104 60 104 60 144 C 60 180 120 212 120 212 C 120 212 180 180 180 144 C 180 104 136 104 120 126 Z"/></g>
+  </g>
+  <!-- ribbon banners in background -->
+  <g fill="none" stroke="#fff4fd" stroke-width="3" opacity=".55">
+    <path d="M0 135 Q120 90 250 128 T520 120 T800 130"/><path d="M0 160 Q160 110 320 150 T620 145 T800 155"/>
+  </g>
+  <!-- wings / big star on top left -->
+  <g transform="translate(360 0)">
+    <!-- small floating star -->
+  </g>
+  <!-- desk -->
+  <g filter="url(#mShadow)">
+    <path d="M95 402 Q400 360 705 402 L742 480 Q400 530 58 480 Z" fill="url(#mDesk)" stroke="#7c5594" stroke-width="5"/>
+    <path d="M58 480 Q400 530 742 480 L742 520 Q400 574 58 520 Z" fill="#ffc5e2" stroke="#7c5594" stroke-width="5"/>
+    <g fill="#fff5fc" stroke="#7c5594" stroke-width="3">
+      <path d="M110 498 Q130 544 104 558 Q86 537 110 498 Z"/><path d="M196 509 Q217 556 190 573 Q172 552 196 509 Z"/><path d="M282 516 Q304 567 276 586 Q257 561 282 516 Z"/>
+      <path d="M518 516 Q540 567 512 586 Q493 561 518 516 Z"/><path d="M604 509 Q625 556 598 573 Q580 552 604 509 Z"/><path d="M690 498 Q711 544 684 558 Q666 537 690 498 Z"/>
+    </g>
+    <path d="M258 482 Q400 505 542 482 L525 504 Q400 521 275 504 Z" fill="#ffffff" opacity=".5"/>
+  </g>
+  <!-- stars on table -->
+  <g fill="#fff9db" stroke="#7c5594" stroke-width="2">
+    <path d="M176 398 L185 417 L206 419 L190 434 L194 456 L176 445 L158 456 L162 434 L146 419 L167 417 Z"/>
+    <path d="M615 398 L622 413 L639 415 L626 427 L630 444 L615 436 L600 444 L604 427 L591 415 L608 413 Z" transform="scale(.88) translate(84 50)"/>
+  </g>
+  <!-- open book center -->
+  <g filter="url(#mShadow)">
+    <path d="M286 359 Q340 345 397 371 Q454 345 513 359 L513 452 Q453 432 397 464 Q340 432 286 452 Z" fill="#a673a6" stroke="#5c3b6b" stroke-width="5"/>
+    <path d="M296 352 Q347 341 397 366 L397 452 Q344 424 296 440 Z" fill="url(#mBook)" stroke="#5c3b6b" stroke-width="4"/>
+    <path d="M504 352 Q453 341 397 366 L397 452 Q449 424 504 440 Z" fill="url(#mBook)" stroke="#5c3b6b" stroke-width="4"/>
+    <g fill="none" stroke="#c18b72" stroke-width="3" stroke-linecap="round">
+      <path d="M315 367 Q348 363 376 376"/><path d="M315 384 Q348 380 376 393"/><path d="M315 401 Q348 397 376 410"/>
+      <path d="M480 367 Q447 363 419 376"/><path d="M480 384 Q447 380 419 393"/><path d="M480 401 Q447 397 419 410"/>
+    </g>
+    <path d="M397 366 L397 452" stroke="#a86f6e" stroke-width="4"/>
+    <g transform="translate(398 335)">
+      <path d="M0 -25 L7 -7 L26 -4 L12 10 L16 29 L0 19 L-16 29 L-12 10 L-26 -4 L-7 -7 Z" fill="#fff0a6" stroke="#5c3b6b" stroke-width="3"/>
+      <circle r="6" fill="#ff9dcc"/>
+    </g>
+  </g>
+  <!-- floating 3x3 candy grid above the book -->
+  <g filter="url(#mShadow)">
+    <rect x="295" y="130" width="210" height="162" rx="18" fill="#fff7ff" fill-opacity=".72" stroke="#7c5594" stroke-width="5"/>
+    <g stroke="#fff8ff" stroke-width="6">
+      <rect x="310" y="144" width="54" height="40" rx="8" fill="#ff9dcd"/><rect x="373" y="144" width="54" height="40" rx="8" fill="#8fdcff"/><rect x="436" y="144" width="54" height="40" rx="8" fill="#ffe17d"/>
+      <rect x="310" y="191" width="54" height="40" rx="8" fill="#c4b4ff"/><rect x="373" y="191" width="54" height="40" rx="8" fill="#ffb798"/><rect x="436" y="191" width="54" height="40" rx="8" fill="#a5f4d0"/>
+      <rect x="310" y="238" width="54" height="40" rx="8" fill="#ffe17d"/><rect x="373" y="238" width="54" height="40" rx="8" fill="#ff9dcd"/><rect x="436" y="238" width="54" height="40" rx="8" fill="#8fdcff"/>
+    </g>
+    <g fill="#fffceb">
+      <path d="M337 159 l4 8 9 1 -6.5 6 1.8 9 -8.3 -4.6 -8.3 4.6 1.8 -9 -6.5 -6 9 -1 z"/>
+      <path d="M400 159 l4 8 9 1 -6.5 6 1.8 9 -8.3 -4.6 -8.3 4.6 1.8 -9 -6.5 -6 9 -1 z"/>
+      <path d="M463 159 l4 8 9 1 -6.5 6 1.8 9 -8.3 -4.6 -8.3 4.6 1.8 -9 -6.5 -6 9 -1 z"/>
+      <path d="M337 253 l4 8 9 1 -6.5 6 1.8 9 -8.3 -4.6 -8.3 4.6 1.8 -9 -6.5 -6 9 -1 z"/>
+      <path d="M400 253 l4 8 9 1 -6.5 6 1.8 9 -8.3 -4.6 -8.3 4.6 1.8 -9 -6.5 -6 9 -1 z"/>
+      <path d="M463 253 l4 8 9 1 -6.5 6 1.8 9 -8.3 -4.6 -8.3 4.6 1.8 -9 -6.5 -6 9 -1 z"/>
+    </g>
+    <path d="M295 112 Q318 86 343 100 Q355 74 380 84 Q402 60 427 86 Q456 73 478 96 Q509 92 513 121 Q505 141 480 139 L311 139 Q288 130 295 112 Z" fill="#ffffff" opacity=".55"/>
+  </g>
+  <!-- magic wand -->
+  <g transform="rotate(-22 615 355)" filter="url(#mShadow)">
+    <rect x="610" y="343" width="190" height="14" rx="7" fill="#ffcfe8" stroke="#5c3b6b" stroke-width="4" transform="translate(-32 -2) rotate(7 615 350)"/>
+    <path d="M591 318 L602 345 L630 347 L609 366 L615 393 L591 379 L567 393 L573 366 L552 347 L580 345 Z" fill="#fff2a0" stroke="#5c3b6b" stroke-width="4"/>
+    <circle cx="591" cy="355" r="10" fill="#ff8fc7"/>
+    <path d="M572 286 Q618 254 659 290 Q682 250 707 282" fill="none" stroke="#ff9acb" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <!-- heart crystal -->
+  <g transform="translate(128 318) rotate(-12)">
+    <path d="M0 -18 L32 0 L20 40 L0 58 L-20 40 L-32 0 Z" fill="#b8eaff" stroke="#5c3b6b" stroke-width="4"/>
+    <path d="M0 -18 L32 0 L0 20 L-32 0 Z" fill="#e7faff" opacity=".8"/>
+    <path d="M0 20 L20 40 L0 58 L-20 40 Z" fill="#70c9fb" opacity=".8"/>
+    <path d="M-17 8 L-8 -7 L0 0 L8 -7 L17 8 L7 25 L0 21 L-7 25 Z" fill="#ff8cc3" stroke="#5c3b6b" stroke-width="2"/>
+    <circle cx="0" cy="9" r="4" fill="#fff3fa"/>
+  </g>
+  <!-- cute mascot at right bottom -->
+  <g transform="translate(640 352)">
+    <circle cx="0" cy="0" r="45" fill="#fff9f4" stroke="#5c3b6b" stroke-width="4"/>
+    <path d="M-31 -25 Q-49 -62 -21 -47 Q-9 -41 -7 -25 Z" fill="#fff9f4" stroke="#5c3b6b" stroke-width="4"/>
+    <path d="M31 -25 Q49 -62 21 -47 Q9 -41 7 -25 Z" fill="#fff9f4" stroke="#5c3b6b" stroke-width="4"/>
+    <path d="M-31 -25 Q-45 -53 -23 -43 Z" fill="#ffb1d0"/><path d="M31 -25 Q45 -53 23 -43 Z" fill="#ffb1d0"/>
+    <circle cx="-15" cy="-4" r="5" fill="#5c3b6b"/><circle cx="15" cy="-4" r="5" fill="#5c3b6b"/>
+    <path d="M-8 9 Q0 18 8 9" fill="none" stroke="#5c3b6b" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="-28" cy="11" r="8" fill="#ffb1d0" opacity=".7"/><circle cx="28" cy="11" r="8" fill="#ffb1d0" opacity=".7"/>
+    <path d="M-8 -52 L0 -61 L8 -52 L0 -44 Z" fill="#ffe17d" stroke="#5c3b6b" stroke-width="2"/>
+  </g>
+  <!-- little sparkles & hearts -->
+  <g fill="#fffce1">
+    <path d="M88 265 l5 10 11 1 -8 8 2 11 -10 -6 -10 6 2 -11 -8 -8 11 -1 z"/>
+    <path d="M738 226 l4 8 9 1 -6 5 1.5 8 -8.5 -4.6 -8.5 4.6 1.5 -8 -6 -5 9 -1 z"/>
+    <path d="M250 267 l3 6 7 1 -5 4 1 6 -6 -3.4 -6 3.4 1 -6 -5 -4 7 -1 z"/>
+  </g>
+  <g fill="#ff9dcd"><circle cx="260" cy="228" r="4"/><circle cx="550" cy="312" r="4"/><circle cx="126" cy="232" r="3"/><circle cx="704" cy="330" r="3"/></g>
+</svg>

@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="符箓仙坛：水墨青绿山色之间的朱红供台，九张发光符纸排成 3×3，旁边有香炉、仙剑与卷轴">
+  <defs>
+    <linearGradient id="fBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123e3e"/><stop offset=".55" stop-color="#0a2a30"/><stop offset="1" stop-color="#06181d"/></linearGradient>
+    <radialGradient id="fGlow" cx=".5" cy=".45" r=".55"><stop offset="0" stop-color="#ffeaa0" stop-opacity=".38"/><stop offset=".6" stop-color="#84e2c7" stop-opacity=".12"/><stop offset="1" stop-color="#84e2c7" stop-opacity="0"/></radialGradient>
+    <linearGradient id="fGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2b8"/><stop offset=".5" stop-color="#d7a84e"/><stop offset="1" stop-color="#8b6226"/></linearGradient>
+    <linearGradient id="fLacquer" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9392c"/><stop offset="1" stop-color="#641d1e"/></linearGradient>
+    <linearGradient id="fPaper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b8"/><stop offset="1" stop-color="#e6bf5e"/></linearGradient>
+    <linearGradient id="fJade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dcf8e2"/><stop offset=".5" stop-color="#6ac5a7"/><stop offset="1" stop-color="#1d6f72"/></linearGradient>
+    <filter id="fBlur"><feGaussianBlur stdDeviation="16"/></filter>
+    <filter id="fSoft"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="fShadow"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#00141a" flood-opacity=".6"/></filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#fBg)"/>
+  <!-- ink wash mountains -->
+  <g opacity=".55" filter="url(#fBlur)">
+    <path d="M0 305 Q90 220 180 268 Q254 155 350 272 Q420 192 490 280 L490 430 L0 430 Z" fill="#195358"/>
+    <path d="M420 325 Q520 186 612 266 Q684 196 746 250 Q782 224 800 250 L800 430 L420 430 Z" fill="#16454f"/>
+  </g>
+  <g opacity=".33" filter="url(#fSoft)">
+    <path d="M80 350 Q150 260 220 330 Q270 280 322 348 Z" fill="#2e7774"/>
+    <path d="M572 339 Q636 232 706 316 Q733 290 760 326 Z" fill="#2c6c6d"/>
+  </g>
+  <!-- clouds ribbons -->
+  <g fill="none" stroke="#79c6bd" stroke-width="2.2" opacity=".45">
+    <path d="M40 150 Q120 126 186 150 Q250 120 320 148 Q388 125 446 148"/><path d="M360 118 Q420 96 482 118 Q548 90 600 118 Q665 94 756 124"/>
+  </g>
+  <circle cx="400" cy="302" r="280" fill="url(#fGlow)"/>
+  <!-- giant golden halo / trigram circle -->
+  <g transform="translate(400 314)" fill="none" stroke="url(#fGold)" opacity=".82">
+    <circle r="252" stroke-width="2"/><circle r="236" stroke-width="1" stroke-dasharray="3 10"/>
+    <circle r="204" stroke-width="1.2"/>
+    <path d="M0 -252 V252 M-252 0 H252 M-178 -178 L178 178 M178 -178 L-178 178" stroke-width="1" opacity=".5"/>
+    <g stroke-width="3" opacity=".8">
+      <path d="M0 -220 L16 -192 L-16 -192 Z"/><path d="M220 0 L192 16 L192 -16 Z"/><path d="M0 220 L16 192 L-16 192 Z"/><path d="M-220 0 L-192 16 L-192 -16 Z"/>
+    </g>
+  </g>
+  <!-- mountains foreground -->
+  <path d="M0 510 Q170 470 350 492 T680 488 T800 506 L800 600 L0 600 Z" fill="#061418"/>
+  <path d="M0 555 Q180 522 370 545 T800 550 L800 600 L0 600 Z" fill="#040c10"/>
+  <!-- floating talisman strips -->
+  <g filter="url(#fShadow)">
+    <g transform="translate(150 192) rotate(-13)"><rect x="-19" y="0" width="38" height="108" rx="3" fill="url(#fPaper)" stroke="#694c1e" stroke-width="2"/><g stroke="#b73325" stroke-width="3" fill="none" stroke-linecap="round"><path d="M0 12 V38 M-9 20 H9 M-10 31 Q0 46 10 31 M0 48 V78 M-9 57 H9 M-7 70 L7 89 M7 70 L-7 89"/></g></g>
+    <g transform="translate(658 174) rotate(12)"><rect x="-18" y="0" width="36" height="102" rx="3" fill="url(#fPaper)" stroke="#694c1e" stroke-width="2"/><g stroke="#b73325" stroke-width="3" fill="none" stroke-linecap="round"><path d="M0 10 V34 M-8 18 H8 M-8 28 Q0 43 8 28 M-2 42 Q8 48 2 61 M-9 53 H7 M-8 67 V88 M-2 71 L6 80 M6 71 L-2 88"/></g></g>
+  </g>
+  <!-- altar table -->
+  <g filter="url(#fShadow)">
+    <path d="M180 390 Q400 420 620 390 L646 424 Q400 460 154 424 Z" fill="url(#fGold)" stroke="#4e3216" stroke-width="4"/>
+    <path d="M154 424 Q400 460 646 424 L632 480 Q400 520 168 480 Z" fill="url(#fLacquer)" stroke="#350f12" stroke-width="4"/>
+    <path d="M170 437 Q400 474 632 437" fill="none" stroke="#e6b65d" stroke-width="2.5" opacity=".8"/>
+    <g fill="none" stroke="url(#fGold)" stroke-width="4" stroke-linecap="round">
+      <path d="M256 464 Q290 449 318 465 Q344 487 400 470 Q456 487 482 465 Q510 449 544 464"/>
+      <path d="M270 478 Q300 465 326 479 Q348 497 400 484 Q452 497 474 479 Q500 465 530 478"/>
+    </g>
+    <g fill="none" stroke="#2d0e11" stroke-width="15" stroke-linecap="round"><path d="M218 477 V538"/><path d="M540 477 V538"/></g>
+    <g fill="none" stroke="#8d5a25" stroke-width="6" stroke-linecap="round"><path d="M218 482 V540"/><path d="M540 482 V540"/></g>
+    <g fill="url(#fGold)"><circle cx="188" cy="424" r="7"/><circle cx="324" cy="444" r="6"/><circle cx="476" cy="444" r="6"/><circle cx="612" cy="424" r="7"/></g>
+  </g>
+  <!-- 3x3 floating talisman grid above table -->
+  <g>
+    <ellipse cx="407" cy="277" rx="155" ry="118" fill="#c5ffe3" opacity=".1" filter="url(#fBlur)"/>
+    <g transform="translate(0 10)">
+      <g stroke="#e2c276" stroke-width="2.5">
+        <rect x="275" y="172" width="66" height="58" rx="7" fill="url(#fPaper)" fill-opacity=".92"/>
+        <rect x="346" y="172" width="66" height="58" rx="7" fill="url(#fJade)" fill-opacity=".9"/>
+        <rect x="417" y="172" width="66" height="58" rx="7" fill="url(#fPaper)" fill-opacity=".92"/>
+        <rect x="275" y="236" width="66" height="58" rx="7" fill="url(#fJade)" fill-opacity=".9"/>
+        <rect x="346" y="236" width="66" height="58" rx="7" fill="url(#fPaper)" fill-opacity=".96"/>
+        <rect x="417" y="236" width="66" height="58" rx="7" fill="url(#fJade)" fill-opacity=".9"/>
+        <rect x="275" y="300" width="66" height="58" rx="7" fill="url(#fPaper)" fill-opacity=".92"/>
+        <rect x="346" y="300" width="66" height="58" rx="7" fill="url(#fJade)" fill-opacity=".9"/>
+        <rect x="417" y="300" width="66" height="58" rx="7" fill="url(#fPaper)" fill-opacity=".92"/>
+      </g>
+    </g>
+  </g>
+  <!-- simpler rune marks layered on top (avoids any invalid path fiasco) -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#b8372a" stroke-width="3">
+      <g transform="translate(308 201)"><path d="M0 -12 V12 M-8 -7 H8 M-8 0 L8 8 M8 0 L-8 8"/></g>
+      <g transform="translate(450 201)"><path d="M0 -12 V12 M-9 -6 H9 M-8 2 Q0 12 8 2 M0 4 V12"/></g>
+      <g transform="translate(379 268)"><path d="M-9 -12 Q0 -19 9 -12 Q12 -1 0 10 Q-10 4 -9 -12 Z M0 -10 V7 M-5 -2 H5"/></g>
+      <g transform="translate(308 330)"><path d="M0 -12 V12 M-8 -7 H8 M-8 0 H8 M-5 5 Q0 12 5 5"/></g>
+      <g transform="translate(450 330)"><path d="M0 -12 V12 M-9 -5 H9 M-8 4 H8 M0 6 V12"/></g>
+    </g>
+    <g stroke="#114d49" stroke-width="3">
+      <g transform="translate(378 201)"><path d="M0 -12 V12 M-8 -6 H8 M-8 1 H8 M-7 8 Q0 13 7 8"/></g>
+      <g transform="translate(308 268)"><path d="M0 -12 V12 M-8 -7 H8 M0 -4 L-7 5 M0 -4 L7 5"/></g>
+      <g transform="translate(450 268)"><path d="M0 -12 V12 M-8 -6 H8 M-7 2 Q0 11 7 2"/></g>
+      <g transform="translate(378 330)"><path d="M0 -12 V12 M-8 -7 H8 M-8 -2 H8 M-5 4 Q0 11 5 4"/></g>
+    </g>
+  </g>
+  <!-- incense burner on table -->
+  <g transform="translate(400 422)">
+    <ellipse cy="24" rx="67" ry="13" fill="#31130f"/>
+    <path d="M-48 -7 Q-45 20 -22 23 Q0 30 22 23 Q45 20 48 -7 Z" fill="url(#fGold)" stroke="#50351c" stroke-width="3"/>
+    <ellipse cy="-8" rx="50" ry="12" fill="#2b1a13" stroke="#dcb35d" stroke-width="3"/>
+    <path d="M-23 -64 L-18 -14 H18 L23 -64 Z" fill="#b74d22" opacity=".8"/>
+    <g fill="none" stroke="#f2dfae" stroke-width="4" stroke-linecap="round" opacity=".55">
+      <path d="M-11 -20 Q-32 -47 -10 -68 Q11 -88 -7 -112"/><path d="M12 -20 Q33 -46 15 -68 Q-8 -93 13 -117"/>
+    </g>
+    <g fill="none" stroke="#d6a950" stroke-width="2.5"><path d="M-49 -3 Q-71 2 -66 21"/><path d="M49 -3 Q72 3 66 22"/></g>
+    <g fill="#ffd975"><circle cx="-30" cy="-4" r="3"/><circle cx="32" cy="-6" r="3"/></g>
+  </g>
+  <!-- sword behind altar (left) & scrolls (right) -->
+  <g transform="translate(138 412) rotate(-31)" filter="url(#fShadow)">
+    <rect x="-106" y="-7" width="212" height="15" rx="6" fill="#dcece8" stroke="#78979a" stroke-width="3"/>
+    <path d="M106 -7 L138 0 L106 8 Z" fill="#f8ffff" stroke="#78979a" stroke-width="2"/>
+    <rect x="-137" y="-5" width="35" height="11" rx="4" fill="#5a2d21" stroke="#2a130e" stroke-width="2"/>
+    <path d="M-106 -22 Q-88 -11 -81 0 Q-88 12 -106 23 Q-114 0 -106 -22 Z" fill="url(#fGold)" stroke="#5d3d18" stroke-width="2"/>
+    <circle cx="-146" cy="2" r="8" fill="#c74a33" stroke="#5b1c17" stroke-width="2"/>
+    <path d="M-162 8 Q-143 21 -127 24 M-157 18 Q-144 27 -132 27" fill="none" stroke="#b43a2e" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(646 456) rotate(6)" filter="url(#fShadow)">
+    <g fill="#e7d8b4" stroke="#775638" stroke-width="3"><rect x="-76" y="-16" width="150" height="22" rx="10"/><rect x="-64" y="-33" width="126" height="18" rx="8"/></g>
+    <circle cx="-76" cy="-5" r="11" fill="#b99063" stroke="#5e4128" stroke-width="2"/><circle cx="-76" cy="-5" r="4" fill="#5a3a22"/>
+    <rect x="-30" y="-34" width="34" height="16" rx="5" fill="#bb3d2d" stroke="#5a1b15" stroke-width="2"/>
+    <g fill="none" stroke="#b73a2b" stroke-width="2"><path d="M8 -27 H46 M10 -24 H30"/></g>
+  </g>
+  <!-- floating gold motes & jade gems -->
+  <g fill="#fff0ab"><circle cx="76" cy="284" r="3"/><circle cx="727" cy="256" r="3"/><circle cx="258" cy="122" r="2.4"/><circle cx="550" cy="123" r="2.2"/><circle cx="700" cy="448" r="2.4"/><circle cx="104" cy="452" r="2.3"/></g>
+  <g fill="#9de6c7" opacity=".7"><path d="M104 132 l11 -19 13 19 -12 23 z"/><path d="M663 385 l12 -21 14 21 -13 25 z"/></g>
+  <!-- small red seal text bottom-left -->
+  <g transform="translate(589 512) rotate(-2)"><rect width="50" height="50" rx="4" fill="#b13b2c"/><rect x="4" y="4" width="42" height="42" fill="none" stroke="#f8e6bd" stroke-width="2" opacity=".85"/><text x="25" y="34" text-anchor="middle" font-family="'Noto Serif SC', 'Songti SC', SimSun, serif" font-size="24" fill="#f9e9cb">符</text></g>
+  <text x="72" y="556" font-family="'Noto Serif SC', 'Songti SC', SimSun, serif" font-size="15" letter-spacing="5" fill="#c8b578" opacity=".75">符 箓 · 仙 坛</text>
+</svg>

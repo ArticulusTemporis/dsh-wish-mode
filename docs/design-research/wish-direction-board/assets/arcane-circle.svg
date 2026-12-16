@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="奥术符文阵：幽蓝石室里，一座漂浮的星辉法阵点亮 3×3 符文，四周悬浮着古老书页和结晶">
+  <defs>
+    <radialGradient id="arBg" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#123b63"/><stop offset=".5" stop-color="#091d3d"/><stop offset="1" stop-color="#030919"/></radialGradient>
+    <radialGradient id="arGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#8df4ff" stop-opacity=".55"/><stop offset=".55" stop-color="#317fff" stop-opacity=".16"/><stop offset="1" stop-color="#317fff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="arStone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#315478"/><stop offset="1" stop-color="#122640"/></linearGradient>
+    <linearGradient id="arCrystal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6fdff"/><stop offset=".45" stop-color="#5de3ff"/><stop offset="1" stop-color="#3452ff"/></linearGradient>
+    <linearGradient id="arGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b6"/><stop offset="1" stop-color="#c79445"/></linearGradient>
+    <filter id="arBlur"><feGaussianBlur stdDeviation="10"/></filter>
+    <filter id="arSoft"><feGaussianBlur stdDeviation="4"/></filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#arBg)"/>
+  <!-- star dust -->
+  <g fill="#c8f7ff"><circle cx="80" cy="90" r="2"/><circle cx="160" cy="160" r="1.2"/><circle cx="253" cy="65" r="1.5"/><circle cx="370" cy="108" r="1"/><circle cx="493" cy="66" r="1.8"/><circle cx="600" cy="128" r="1.3"/><circle cx="709" cy="73" r="2"/><circle cx="731" cy="215" r="1.3"/><circle cx="70" cy="245" r="1.4"/><circle cx="637" cy="267" r="1"/><circle cx="205" cy="280" r="1"/></g>
+  <!-- distant arch / pillars -->
+  <path d="M62 540 V274 Q62 165 160 152 Q258 165 258 274 V540 Z" fill="#08152b" opacity=".7"/>
+  <path d="M542 540 V274 Q542 165 640 152 Q738 165 738 274 V540 Z" fill="#08152b" opacity=".7"/>
+  <g fill="none" stroke="#609ed6" stroke-width="2" opacity=".25">
+    <path d="M100 540 V287 Q100 202 160 190 Q220 202 220 287 V540"/><path d="M580 540 V287 Q580 202 640 190 Q700 202 700 287 V540"/>
+  </g>
+  <ellipse cx="400" cy="500" rx="330" ry="103" fill="url(#arGlow)"/>
+  <!-- giant floor ritual circle -->
+  <g fill="none" stroke="#6fa5e6" opacity=".65" transform="translate(400 503)">
+    <ellipse rx="322" ry="84" stroke-width="2"/>
+    <ellipse rx="294" ry="76" stroke-width="1.2" stroke-dasharray="7 13"/>
+    <ellipse rx="225" ry="57" stroke-width="1.4"/>
+    <ellipse rx="148" ry="38" stroke-width="1.2" stroke-dasharray="2 8"/>
+    <path d="M-322 0 L322 0 M0 -84 L0 84 M-228 -59 L228 59 M-228 59 L228 -59" stroke-width="1.1"/>
+  </g>
+  <g fill="#c1f8ff" opacity=".9">
+    <path d="M400 411 l5 11 12 2 -9 8 3 13 -11 -6 -11 6 3 -13 -9 -8 12 -2 z"/>
+    <circle cx="147" cy="498" r="3"/><circle cx="653" cy="498" r="3"/><circle cx="242" cy="543" r="2.5"/><circle cx="558" cy="543" r="2.5"/>
+  </g>
+  <!-- magic seat: circular stone altar -->
+  <g>
+    <ellipse cx="400" cy="457" rx="193" ry="52" fill="#07162a" opacity=".9"/>
+    <path d="M225 379 Q400 414 575 379 L555 463 Q400 503 245 463 Z" fill="url(#arStone)" stroke="#79c5e8" stroke-width="2.5"/>
+    <ellipse cx="400" cy="379" rx="177" ry="57" fill="#16375a" stroke="#97e8ff" stroke-width="3"/>
+    <ellipse cx="400" cy="379" rx="160" ry="49" fill="none" stroke="#4fc7eb" stroke-width="1.3" stroke-dasharray="3 8"/>
+    <!-- glowing 3x3 rune grid on the table top -->
+    <g transform="translate(400 379) skewY(1) scale(1 .42)">
+      <rect x="-88" y="-88" width="176" height="176" rx="5" fill="none" stroke="#95fbff" stroke-width="6"/>
+      <path d="M-29 -88 V88 M29 -88 V88 M-88 -29 H88 M-88 29 H88" stroke="#57dcff" stroke-width="4"/>
+    </g>
+    <g fill="#e5ffff">
+      <ellipse cx="400" cy="343" rx="6" ry="3"/><ellipse cx="400" cy="379" rx="6" ry="3"/><ellipse cx="400" cy="415" rx="6" ry="3"/>
+      <ellipse cx="360" cy="351" rx="4" ry="2"/><ellipse cx="360" cy="379" rx="4" ry="2"/><ellipse cx="360" cy="407" rx="4" ry="2"/>
+      <ellipse cx="440" cy="351" rx="4" ry="2"/><ellipse cx="440" cy="379" rx="4" ry="2"/><ellipse cx="440" cy="407" rx="4" ry="2"/>
+    </g>
+    <!-- glyph marks on table side -->
+    <g fill="none" stroke="#72e7ff" stroke-width="2" opacity=".85">
+      <path d="M296 430 l12 -7 v14 z M383 448 l9 -13 9 13 z M478 430 l-12 -7 v14 z"/>
+      <path d="M285 442 q20 12 45 3 M435 453 q27 7 56 -5" stroke-dasharray="2 7"/>
+    </g>
+  </g>
+  <!-- floating spellbook pages -->
+  <g>
+    <g transform="translate(156 210) rotate(-14)" filter="url(#arSoft)">
+      <path d="M0 0 Q36 -10 64 4 L64 64 Q34 52 0 62 Z" fill="#e8dcc1" stroke="#a88d60" stroke-width="2"/>
+      <path d="M64 4 Q100 -10 132 0 L132 62 Q98 52 64 64 Z" fill="#fff4d8" stroke="#a88d60" stroke-width="2"/>
+      <path d="M64 4 V64 M15 20 Q38 13 53 19 M15 30 Q40 23 54 30 M75 19 Q100 13 118 20 M75 30 Q100 24 118 31" fill="none" stroke="#b39a70" stroke-width="1.5"/>
+    </g>
+    <g transform="translate(552 166) rotate(13)" filter="url(#arSoft)">
+      <path d="M0 0 Q32 -8 57 6 L57 58 Q29 47 0 55 Z" fill="#fff3d7" stroke="#a88d60" stroke-width="2"/>
+      <path d="M57 6 Q86 -8 111 5 L111 58 Q85 46 57 58 Z" fill="#e8dcc1" stroke="#a88d60" stroke-width="2"/>
+      <path d="M57 6 V58 M12 19 Q30 13 43 18 M12 29 Q31 23 43 29 M68 18 Q89 12 100 17 M68 29 Q87 24 100 29" fill="none" stroke="#b39a70" stroke-width="1.5"/>
+    </g>
+  </g>
+  <!-- floating crystals & candles -->
+  <g>
+    <g transform="translate(205 338) rotate(-16)"><path d="M0 -33 L21 -3 L11 32 L-11 15 L-19 -8 Z" fill="url(#arCrystal)" stroke="#c8fbff" stroke-width="2"/><path d="M0 -33 L2 4 L-19 -8 M2 4 L21 -3 M2 4 L-11 15" fill="none" stroke="#e0fdff" stroke-width="1" opacity=".8"/></g>
+    <g transform="translate(603 326) rotate(14)"><path d="M0 -38 L19 -10 L12 30 L-10 19 L-21 -7 Z" fill="url(#arCrystal)" stroke="#c8fbff" stroke-width="2"/><path d="M0 -38 L1 2 L-21 -7 M1 2 L19 -10 M1 2 L-10 19" fill="none" stroke="#e0fdff" stroke-width="1" opacity=".8"/></g>
+  </g>
+  <g>
+    <path d="M274 334 L274 424 Q274 435 285 438 L301 438 L303 347 Z" fill="#143152" stroke="#78cce8" stroke-width="2"/>
+    <path d="M335 327 V433 Q339 441 351 438 L365 438 L365 336 Z" fill="#112b4b" stroke="#78cce8" stroke-width="2" opacity=".9"/>
+    <g fill="#ffe6a1"><path d="M288 320 Q272 337 282 351 Q294 342 288 320 Z"/><path d="M349 314 Q333 331 343 345 Q355 336 349 314 Z"/></g>
+    <g fill="#ffdb6e" opacity=".3" filter="url(#arBlur)"><ellipse cx="286" cy="334" rx="26" ry="32"/><ellipse cx="348" cy="328" rx="26" ry="32"/></g>
+  </g>
+  <!-- floating sigils around -->
+  <g fill="none" stroke="#ffe6a6" stroke-width="2.3" stroke-linecap="round">
+    <g transform="translate(400 142)"><circle r="24" stroke-dasharray="4 6"/><path d="M0 -13 L11 7 L-11 7 Z"/><circle r="4"/></g>
+    <g transform="translate(505 242) rotate(22)"><rect x="-15" y="-15" width="30" height="30" transform="rotate(45)"/><path d="M0 -9 V9 M-9 0 H9"/></g>
+    <g transform="translate(292 239) rotate(-14)"><circle r="18"/><path d="M-9 1 Q0 -10 9 1 M-6 8 Q0 3 6 8"/></g>
+    <g transform="translate(548 404)"><circle r="14"/><path d="M0 -8 V8 M-8 0 H8"/></g>
+  </g>
+  <!-- light motes -->
+  <g fill="#b4f8ff"><circle cx="331" cy="122" r="3"/><circle cx="460" cy="171" r="2.5"/><circle cx="501" cy="294" r="2"/><circle cx="280" cy="298" r="2.4"/><circle cx="400" cy="252" r="3"/><circle cx="360" cy="209" r="1.6"/><circle cx="455" cy="426" r="2"/><circle cx="218" cy="468" r="2"/></g>
+  <g fill="#e4ffff" opacity=".45"><circle cx="331" cy="122" r="8"/><circle cx="460" cy="171" r="7"/><circle cx="400" cy="252" r="9"/></g>
+</svg>

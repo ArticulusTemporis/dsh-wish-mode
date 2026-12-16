@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蔚蓝档案官网设计拆解 · Blue Archive Design Teardown</title>
+<style>
+  :root{
+    --ink:#17233d; --muted:#65708a; --line:#dfe6f1; --paper:#f5f7fc; --card:#ffffff;
+    --blue:#1289f9; --cyan:#21bbff; --yellow:#ffd131; --yellow-soft:#ffe178;
+    --navy:#00365c; --steel:#336ca5; --sky:#99d1fa; --pale:#daeefd;
+    --radius:18px; --shadow:0 18px 50px -28px rgba(23,55,110,.35);
+    --maxw:1160px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",system-ui,-apple-system,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  .wrap{width:min(var(--maxw),calc(100% - 48px));margin:0 auto}
+  .eyebrow{font-family:ui-monospace,Consolas,monospace;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+  .hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(1100px 600px at 85% 10%,#1b78e6 0%,transparent 55%),radial-gradient(900px 700px at 8% 100%,#0b5bc6 0%,transparent 55%),linear-gradient(135deg,#061a44 0%,#0a2a67 55%,#1053b6 100%)}
+  .hero::before,.hero::after{content:"";position:absolute;pointer-events:none}
+  .hero::before{width:420px;height:420px;right:-120px;top:-150px;border:2px solid rgba(153,209,250,.35);clip-path:polygon(50% 0,100% 100%,0 100%);transform:rotate(18deg)}
+  .hero::after{width:220px;height:220px;left:-70px;bottom:-100px;background:rgba(255,225,120,.14);clip-path:polygon(50% 0,100% 100%,0 100%);transform:rotate(-24deg)}
+  .hero-inner{position:relative;padding:72px 0 64px}
+  .hero .eyebrow{color:#9fdcff}
+  .hero .brandline{display:flex;align-items:center;gap:14px;margin-bottom:30px;flex-wrap:wrap}
+  .brand-badge{font-weight:900;font-size:21px;letter-spacing:-.04em;font-style:italic;color:#fff;background:linear-gradient(100deg,#66d6ff,#b7f0ff 60%,#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero h1{font-size:clamp(40px,6.6vw,84px);line-height:1.02;letter-spacing:-.045em;margin:0 0 26px;font-weight:900}
+  .hero h1 span{color:var(--yellow)}
+  .hero .lede{max-width:760px;font-size:clamp(16px,1.8vw,21px);line-height:1.8;color:#dfeeff;margin:0 0 34px}
+  .hero .lede b{color:#fff;background:linear-gradient(transparent 68%,rgba(255,209,49,.35) 0)}
+  .site-chips{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+  .site-chip{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 16px;font-size:13px;color:#e9f5ff;text-decoration:none;backdrop-filter:blur(6px)}
+  .site-chip i{width:8px;height:8px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 4px rgba(255,209,49,.2)}
+  .meta-line{font-size:12px;color:#a9c7ee;letter-spacing:.02em}
+  .hero-stat{position:absolute;right:0;bottom:56px;display:flex;gap:10px;flex-wrap:wrap;max-width:380px;justify-content:flex-end}
+  .stat{background:rgba(4,20,54,.48);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:10px 14px;min-width:106px}
+  .stat b{display:block;font-size:21px;line-height:1.2;color:#fff}
+  .stat span{font-size:10px;color:#a9c7ee;letter-spacing:.08em}
+  .toc{position:sticky;top:0;z-index:20;background:rgba(245,247,252,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .toc .wrap{display:flex;gap:8px;overflow:auto;padding:11px 0;scrollbar-width:none}
+  .toc .wrap::-webkit-scrollbar{display:none}
+  .toc a{flex:none;text-decoration:none;font-size:12px;color:var(--muted);padding:5px 12px;border-radius:999px}
+  .toc a:hover{background:#e8f1ff;color:var(--blue)}
+  main{padding:14px 0 30px}
+  section{padding:62px 0 10px}
+  .kicker{display:flex;align-items:center;gap:10px;color:var(--blue);font-family:ui-monospace,Consolas,monospace;font-size:12px;letter-spacing:.15em;text-transform:uppercase;margin-bottom:12px}
+  .kicker::before{content:"";width:26px;height:2px;background:var(--blue)}
+  h2{font-size:clamp(27px,3.5vw,42px);line-height:1.2;letter-spacing:-.03em;margin:0 0 14px}
+  h3{font-size:20px;letter-spacing:-.01em;margin:34px 0 12px;display:flex;align-items:center;gap:10px}
+  h3 .tag{font-family:ui-monospace,Consolas,monospace;font-size:11px;color:var(--blue);background:#e6f2ff;padding:2px 8px;border-radius:6px;letter-spacing:.04em}
+  p{margin:0 0 14px}
+  .lead{font-size:17px;color:#3d4c68;max-width:860px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:26px 0 4px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 22px 20px;box-shadow:0 8px 30px -24px rgba(23,55,110,.3)}
+  .card .num{font-family:ui-monospace,Consolas,monospace;font-size:11px;color:var(--blue);letter-spacing:.08em}
+  .card h4{margin:8px 0 8px;font-size:18px;line-height:1.45;letter-spacing:-.01em}
+  .card p{font-size:13.5px;line-height:1.75;color:var(--muted);margin:0}
+  .card .swatch-line{display:flex;gap:5px;margin-top:15px}
+  .card .swatch-line i{width:26px;height:7px;border-radius:99px}
+  .site-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:24px}
+  .site-head .url{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--muted);text-decoration:none;word-break:break-all}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;border-radius:999px;padding:4px 11px;background:#e8f3ff;color:#1d6ecb;margin-right:6px;margin-bottom:6px}
+  .pill.y{background:#fff4c9;color:#8b5e00}
+  .pill.g{background:#e9f7ef;color:#21734a}
+  .pill.n{background:#ffe9ec;color:#a53b51}
+  .pill.k{background:#0b2a63;color:#cfe8ff}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 26px}
+  .fact{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px}
+  .fact b{display:block;font-size:23px;line-height:1.25;letter-spacing:-.02em}
+  .fact span{display:block;font-size:11.5px;color:var(--muted);margin-top:3px}
+  .lead-img{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:10px;box-shadow:var(--shadow);overflow:hidden}
+  .lead-img img{border-radius:12px;width:100%}
+  .lead-img figcaption{padding:9px 8px 4px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .lead-img figcaption a{color:var(--blue);text-decoration:none}
+  .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:22px 0 8px}
+  .gallery figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 10px 30px -24px rgba(23,55,110,.3);transition:transform .25s ease,box-shadow .25s ease}
+  .gallery figure:hover{transform:translateY(-2px);box-shadow:0 16px 40px -24px rgba(23,55,110,.4)}
+  .gallery figure.wide{grid-column:1/-1}
+  .gallery a{display:block}
+  .gallery img{width:100%;height:auto;display:block}
+  .gallery figcaption{font-size:12px;color:var(--muted);padding:10px 14px 12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .gallery figcaption b{color:var(--ink);font-weight:600;margin-right:5px}
+  .tint-cn{background:linear-gradient(90deg,#e9f4ff,#fffbe8);border-left:3px solid var(--blue);border-radius:10px;padding:15px 18px;font-size:14px;color:#334360;margin:18px 0 6px}
+  .tint-nx{background:linear-gradient(90deg,#eaf6ff,#f7fbff);border-left:3px solid var(--steel);border-radius:10px;padding:15px 18px;font-size:14px;color:#334360;margin:18px 0 6px}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+  .panel h4{margin:0 0 10px;font-size:15px;display:flex;gap:8px;align-items:center}
+  .panel h4 i{width:8px;height:8px;border-radius:2px;background:var(--blue);display:inline-block}
+  .panel ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.85;color:#40506d}
+  .panel li{margin:3px 0}
+  .panel li b{color:var(--ink)}
+  .swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 8px}
+  .sw{background:var(--card);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+  .sw .chip{height:56px;position:relative}
+  .sw .chip::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,rgba(255,255,255,.28),transparent 45%)}
+  .sw .chip.light{border-bottom:1px solid var(--line)}
+  .sw .txt{padding:8px 11px 10px;font-size:11px;line-height:1.5;color:var(--muted)}
+  .sw .txt b{display:block;color:var(--ink);font-size:12px;letter-spacing:.02em;font-family:ui-monospace,Consolas,monospace}
+  table{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:18px 0 8px}
+  th,td{text-align:left;vertical-align:top;padding:13px 16px;border-bottom:1px solid var(--line)}
+  tr:last-child td{border-bottom:0}
+  th{background:#eef4fc;color:#38527b;font-weight:600;font-size:12px;letter-spacing:.02em}
+  td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
+  td strong{color:var(--blue)}
+  .mono{font-family:ui-monospace,Consolas,monospace;font-size:12px}
+  .mobile-note{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:12px}
+  .bright{background:#fffbe8}
+  .bright h4 i{background:var(--yellow)}
+  .takeaways{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+  .take{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:18px 19px}
+  .take .n{width:28px;height:28px;border-radius:9px;background:var(--ink);color:var(--yellow);display:inline-flex;align-items:center;justify-content:center;font:700 12px ui-monospace,Consolas,monospace;margin-bottom:10px}
+  .take h4{font-size:15px;margin:0 0 7px;letter-spacing:-.01em}
+  .take p{font-size:12.5px;color:var(--muted);line-height:1.75;margin:0}
+  .warn{background:#fff8e2;border:1px solid #f4e2a3;border-radius:14px;padding:16px 19px;font-size:13px;color:#6c5520;line-height:1.8;margin-top:20px}
+  .evidence{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .ev{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px 16px;text-decoration:none;font-size:13px;line-height:1.6}
+  .ev:hover{border-color:#a9cdf5}
+  .ev .icon{flex:none;width:34px;height:34px;border-radius:10px;background:#eaf4ff;color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:16px}
+  .ev b{display:block}
+  .ev span{color:var(--muted);font-size:11.5px}
+  footer{border-top:1px solid var(--line);margin-top:56px;padding:30px 0 50px;font-size:12px;color:var(--muted)}
+  footer p{margin:4px 0}
+  .up{display:block;text-align:right;text-decoration:none;font-family:ui-monospace,Consolas,monospace;font-size:11px;color:var(--blue);margin-top:20px}
+  @media (max-width:980px){
+    .hero-stat{position:static;max-width:none;justify-content:flex-start;margin-top:8px}
+    .cards,.takeaways{grid-template-columns:repeat(2,1fr)}
+    .facts{grid-template-columns:repeat(2,1fr)}
+    .two-col,.mobile-note{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    .wrap{width:calc(100% - 28px)}
+    .hero-inner{padding:46px 0 40px}
+    .cards,.takeaways,.swatches,.evidence{grid-template-columns:1fr 1fr}
+    .cards{grid-template-columns:1fr}
+    .gallery{grid-template-columns:1fr}
+    .gallery figure.wide{grid-column:auto}
+    .swatches{grid-template-columns:repeat(2,1fr)}
+    .evidence{grid-template-columns:1fr}
+    section{padding-top:44px}
+    table{display:block;overflow-x:auto;white-space:normal}
+    td:first-child{white-space:normal}
+    .site-head{align-items:flex-start}
+  }
+  @media print{
+    .toc{display:none} .hero{background:#08245c!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    section{break-inside:avoid}
+    .gallery figure{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div class="eyebrow">DESIGN TEARDOWN · 2026.12.15 · BLUE ARCHIVE</div>
+    <div class="brandline" style="margin-top:22px">
+      <span class="brand-badge">Blue Archive</span>
+      <span style="font-size:12px;color:#a9c7ee;letter-spacing:.06em">两个官网 · 同一套青春学院气质 · 两种设计路数</span>
+    </div>
+    <h1>蔚蓝档案官网<br><span>设计拆解</span></h1>
+    <p class="lede">一边是<b>蓝白设计手册</b>：大留白、浅灰三角、超大蓝色拉丁字和贴纸黄。另一边是<b>教室里的玻璃 UI</b>：整屏插画托底，半透明白卡浮在上面。本文用真实浏览器读取的 DOM、computed style 与截图，把两个页面的设计语言拆开来看。</p>
+    <div class="site-chips">
+      <a class="site-chip" href="https://bluearchive-cn.com/" target="_blank" rel="noopener"><i></i>bluearchive-cn.com · 简中 · Yostar</a>
+      <a class="site-chip" href="https://bluearchive.nexon.com/home" target="_blank" rel="noopener"><i></i>bluearchive.nexon.com/home · NEXON（本次返回 zh-TW）</a>
+    </div>
+    <div class="meta-line">桌面 1440×900 @1x · 移动 390×844 @2x · Headless Chrome 实测 · 读取 computed styles / DOM rect / 截图</div>
+    <div class="hero-stat" aria-hidden="true">
+      <div class="stat"><b>5</b><span>CN 全屏板块</span></div>
+      <div class="stat"><b>7</b><span>Nexon 分区</span></div>
+      <div class="stat"><b>2</b><span>套响应式布局</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="章节目录">
+  <div class="wrap">
+    <a href="#overview">先看结论</a>
+    <a href="#common">共同品牌基因</a>
+    <a href="#cn">CN 站 · 蓝白设计手册</a>
+    <a href="#nx">Nexon 站 · 玻璃 UI</a>
+    <a href="#compare">直接对照</a>
+    <a href="#take">可借鉴什么</a>
+    <a href="#evidence">证据与文件</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section id="overview">
+    <div class="kicker">01 / Overview</div>
+    <h2>先看结论</h2>
+    <p class="lead">两个站点都能在第一屏被认出是《蔚蓝档案》，但版式哲学相反：CN 让画面呼吸，用排版和留白制造「杂志感」；Nexon 让画面当舞台，用一层层卡片叠出「内容门户」。</p>
+    <div class="cards">
+      <article class="card">
+        <div class="num">A · bluearchive-cn.com</div>
+        <h4>蓝白设计手册 × 社团公告栏</h4>
+        <p>近白三角底纹、亮蓝标题、圆润中文、贴纸黄点缀。五段全屏幻灯片，全屏视频场景与超大拉丁字互相撑场。像一本会动的学园设计手册。</p>
+        <div class="swatch-line"><i style="background:#1289f9"></i><i style="background:#21bbff"></i><i style="background:#ffd131"></i><i style="background:#ffd131"></i><i style="background:#ffd131"></i><i style="background:#f8f8f8;border:1px solid #d8d8d8"></i></div>
+      </article>
+      <article class="card">
+        <div class="num">B · bluearchive.nexon.com/home</div>
+        <h4>教室里的玻璃 UI 内容门户</h4>
+        <p>整屏教室 / 学园插画托底，半透明活动卡、圆角白卡、胶片框和引号浮在上面。钢蓝标题 #336CA5 更稳，信息更密，转场用 Schale 的 S 徽标。</p>
+        <div class="swatch-line"><i style="background:#336ca5"></i><i style="background:#99d1fa"></i><i style="background:#daeefd"></i><i style="background:#00365c"></i><i style="background:#ba63ff"></i><i style="background:#fd8da2"></i></div>
+      </article>
+      <article class="card">
+        <div class="num">C · 相同的基因</div>
+        <h4>先认品牌，再谈页面</h4>
+        <p>Blue Archive 字标、亮蓝天蓝 + 深蓝、黄色点睛、三角/平行四边形几何、光环与角色立绘。一个更明亮、更编辑化；一个更场景化、更像官网与资料库。</p>
+        <div class="swatch-line"><i style="background:#1289f9"></i><i style="background:#99d1fa"></i><i style="background:#ffd131"></i><i style="background:#00365c"></i><i style="background:#21bbff"></i><i style="background:#ffffff;border:1px solid #d8d8d8"></i></div>
+      </article>
+    </div>
+    <div class="tint-cn"><b>抓取口径：</b>Nexon 的 URL 按出口地区返回本地化版本。本机访问该 URL 时得到的是<b>繁体中文版</b>（<span class="mono">&lt;html class="home layoutPC zh"&gt;</span>、<span class="mono">&lt;body class="tw"&gt;</span>），因此版式 / 配色 / 字体以这个实际渲染的版本为准；英文版对应内容叫 Overview / Student List / Videos / Illustrations / Community。CN 站需要用直连绕过本机系统代理才能加载。</div>
+  </section>
+
+  <section id="common">
+    <div class="kicker">02 / Shared DNA</div>
+    <h2>共同品牌基因</h2>
+    <div class="two-col">
+      <div class="panel">
+        <h4><i></i>视觉母题</h4>
+        <ul>
+          <li><b>蓝是主角：</b>天蓝 / 亮蓝担纲，深蓝做文字与暗部压舱。</li>
+          <li><b>黄只点睛：</b>CN 是贴纸黄；Nexon 多在光环、星点与亮部。</li>
+          <li><b>几何：</b>三角形、平行四边形、斜切、点阵、光环与轨道线。</li>
+          <li><b>英文大字：</b>KIVOTOS、SHIROKO、NEWS、WALLPAPER 当作骨架与氛围。</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h4><i></i>内容母题</h4>
+        <ul>
+          <li><b>学园 / 教室 / 天空 / 教室里的少女：</b>明亮、透明、略带未来感的青春学园。</li>
+          <li><b>角色优先：</b>Shiroko 等立绘是最大视觉资产，文字围绕立绘排布。</li>
+          <li><b>品牌资产：</b>斜切 Blue Archive 字标与光环轨道线在两站都固定在左上角。</li>
+          <li><b>语气：</b>「一切奇迹的起点」——日常与本格之间的轻松科幻。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="gallery">
+      <figure class="wide"><a href="screenshots/cn-desktop/contact-sheet.png" target="_blank"><img src="screenshots/cn-desktop/contact-sheet.png" alt="CN 桌面五个主页面联系表" loading="lazy"></a><figcaption><span><b>CN 桌面五页 · 联系表</b>首页 / 快讯 / 设定 / 档案 / 图集</span><a href="screenshots/cn-desktop/contact-sheet.png" target="_blank">打开原图 ↗</a></figcaption></figure>
+      <figure class="wide"><a href="screenshots/nexon-desktop/contact-sheet.png" target="_blank"><img src="screenshots/nexon-desktop/contact-sheet.png" alt="Nexon 桌面七个分区联系表" loading="lazy"></a><figcaption><span><b>Nexon 桌面七区 · 联系表</b>首页 / 世界观 / 学生名册 / 学生档案 / 影片 / 插图 / 社群</span><a href="screenshots/nexon-desktop/contact-sheet.png" target="_blank">打开原图 ↗</a></figcaption></figure>
+    </div>
+  </section>
+
+  <section id="cn">
+    <div class="kicker">03 / bluearchive-cn.com</div>
+    <h2>蓝白设计手册</h2>
+    <div class="site-head">
+      <div><span class="pill">简体中文</span><span class="pill">Yostar</span><span class="pill k">Vue 3 · GSAP · Swiper · Live2D</span></div>
+      <a class="url" href="https://bluearchive-cn.com/" target="_blank" rel="noopener">bluearchive-cn.com ↗</a>
+    </div>
+
+    <figure class="lead-img">
+      <a href="screenshots/cn-desktop/01-home-sunset.png" target="_blank"><img src="screenshots/cn-desktop/01-home-sunset.png" alt="CN 桌面首页：日落海滩视频场景，右侧标题与下载按钮"></a>
+      <figcaption><span><b>首页 / 全屏视频场景（日落版）</b> — 右侧 404px 文案块 + 下载矩阵 + 二维码 + 16+ 适龄提示</span><a href="screenshots/cn-desktop/01-home-earth.png" target="_blank">另一场景：地球 ↗</a></figcaption>
+    </figure>
+
+    <div class="facts">
+      <div class="fact"><b>5</b><span>整屏板块：首页 / 快讯 / 设定 / 档案 / 图集</span></div>
+      <div class="fact"><b>116<span style="font-size:12px;font-weight:400">px</span></b><span>1440 下页头高度；logo 169×88 @ (56,29)</span></div>
+      <div class="fact"><b>1.5625vw</b><span>html 根字号；1440 下 22.5px，整站等比缩放</span></div>
+      <div class="fact"><b>≤828px</b><span>切换移动端整套布局与字体比例</span></div>
+    </div>
+
+    <div class="tint-cn"><b>骨架：</b>不是普通文档流。滚轮 / 导航在五个整屏之间切换，<span class="mono">scrollY</span> 始终为 0；每屏内部再有自己的 Swiper 小轮播。底部是 <span class="mono">01/05</span> + 24 个进度点 + SCROLL 提示。</div>
+
+    <h3><span class="tag">COLOR</span> 色彩：把蓝当强调色，而不是墙纸</h3>
+    <div class="swatches">
+      <div class="sw"><div class="chip" style="background:#1289f9"></div><div class="txt"><b>#1289F9</b>品牌主蓝 / 标题与强调</div></div>
+      <div class="sw"><div class="chip" style="background:#1189f9"></div><div class="txt"><b>#1189F9</b>同支蓝的另一种写法 / 标签按钮</div></div>
+      <div class="sw"><div class="chip" style="background:#21bbff"></div><div class="txt"><b>#21BBFF</b>高亮青蓝 / 激活态导航</div></div>
+      <div class="sw"><div class="chip" style="background:#ffd131"></div><div class="txt"><b>#FFD131</b>贴纸黄 / 标签与粗体装饰</div></div>
+      <div class="sw"><div class="chip light" style="background:#ffe178"></div><div class="txt"><b>#FFE178</b>描边黄 / 空心三角与描边</div></div>
+      <div class="sw"><div class="chip light" style="background:#f8f8f8"></div><div class="txt"><b>#F8F8F8</b>页面底 + 白色三角拼片</div></div>
+      <div class="sw"><div class="chip" style="background:#29292c"></div><div class="txt"><b>#29292C</b>深墨 / 标题与角色名</div></div>
+      <div class="sw"><div class="chip" style="background:#afb1b5"></div><div class="txt"><b>#AFB1B5</b>弱文字 / SCROLL 与辅助信息</div></div>
+    </div>
+    <p class="lead" style="font-size:13px">白 / 浅灰约占 80%，蓝约 15%，黄不到 5%。黄色在 CSS 中找不到对应 hex——它来自图片 / 组件内联样式，因此这两格黄是<b>截图像素采样近似值</b>。</p>
+
+    <h3><span class="tag">TYPE</span> 字体：大字压场，小字做标</h3>
+    <table>
+      <thead><tr><th>角色</th><th>字体族</th><th>1440 实测与用法</th></tr></thead>
+      <tbody>
+        <tr><td>中文标题 / UI</td><td><strong>FZLanTYJW_Xi / Cu</strong><br>方正兰亭圆</td><td>首页标题 49.5px、导航 13.5px；圆润饱满，负责「口气」</td></tr>
+        <tr><td>拉丁大标题</td><td><strong>TVPS-Vain-Capital-2</strong></td><td>KIVOTOS 100.5px、SHIROKO 64.5px、学园名 61.5px，全大写</td></tr>
+        <tr><td>装饰轮廓字</td><td><strong>junegull_rg</strong></td><td>NEWS、DESKTOP WALLPAPER；只描边不填充，卡通几何感</td></tr>
+        <tr><td>正文 / 中文信息</td><td><strong>SourceHanSansCN</strong></td><td>Light / Normal / Regular / Bold / Heavy；正文 12.75–15.75px；砂狼白子 45.75px Heavy</td></tr>
+        <tr><td>微型英文</td><td><strong>Gilroy</strong></td><td>Light / ExtraBold；SCROLL 10.5px 等小标签</td></tr>
+      </tbody>
+    </table>
+    <div class="tint-cn"><b>缩放规则：</b><span class="mono">html { font-size: 1.5625vw }</span>；1440 下根字号 22.5px，1920 设计宽度下同一元素约为这里的 4/3。移动端根字号 <span class="mono">4.1667vw</span>（390 下 16.25px）。</div>
+
+    <h3><span class="tag">LAYOUT</span> 五屏逐张看</h3>
+    <div class="gallery">
+      <figure><a href="screenshots/cn-desktop/02-news.png" target="_blank"><img src="screenshots/cn-desktop/02-news.png" alt="快讯：左侧列表，右侧倾斜大图与轮廓 NEWS" loading="lazy"></a><figcaption><span><b>02 快讯</b> 左列表 + 右侧倾斜大图；描边 NEWS 压右上方</span><a href="screenshots/cn-desktop/02-news.png" target="_blank">原图 ↗</a></figcaption></figure>
+      <figure><a href="screenshots/cn-desktop/03-setting.png" target="_blank"><img src="screenshots/cn-desktop/03-setting.png" alt="设定：KIVOTOS 大标题与倾斜相框" loading="lazy"></a><figcaption><span><b>03 设定</b> 100.5px KIVOTOS + 倾斜白相框 + 学院切换</span><a href="screenshots/cn-desktop/03-setting.png" target="_blank">原图 ↗</a></figcaption></figure>
+      <figure><a href="screenshots/cn-desktop/04-profile.png" target="_blank"><img src="screenshots/cn-desktop/04-profile.png" alt="档案：SHIROKO 与立绘、信息行、头像轮播" loading="lazy"></a><figcaption><span><b>04 档案</b> SHIROKO 64.5px + 45.75px Heavy 中文名 + 立绘</span><a href="screenshots/cn-desktop/04-profile.png" target="_blank">原图 ↗</a></figcaption></figure>
+      <figure><a href="screenshots/cn-desktop/05-gallery.png" target="_blank"><img src="screenshots/cn-desktop/05-gallery.png" alt="图集：壁纸卡片与 DESKTOP WALLPAPER 轮廓字" loading="lazy"></a><figcaption><span><b>05 图集</b> 壁纸大卡 + 轮廓字 + 药丸 CTA</span><a href="screenshots/cn-desktop/05-gallery.png" target="_blank">原图 ↗</a></figcaption></figure>
+    </div>
+
+    <h3><span class="tag">DETAILS</span> 组件与动效</h3>
+    <div class="two-col">
+      <div class="panel">
+        <h4><i></i>签名单品</h4>
+        <ul>
+          <li><b>平行四边形标题块：</b>蓝底白字 / 白底蓝字，带小三角箭头，如「世界观概况」。</li>
+          <li><b>药丸与标签：</b>分类标签 6.75px 圆角，下载/更多按钮 11.25–37.5px 圆角；描边药丸「更多新闻 &gt;&gt;」。</li>
+          <li><b>倾斜相框：</b>白相纸边 + 轻旋转 + 阴影 + 手绘字，像剪贴簿。</li>
+          <li><b>点线与斜纹：</b>小圆点引导线、斜线阴影条，像笔记本与票券。</li>
+          <li><b>微型全大写：</b>BLUE ARCHIVE /// CHARACTER INFO 一类小标签。</li>
+          <li><b>阴影克制：</b>大多数元素零阴影；卡片用柔和大范围投影。</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h4><i></i>动效与交互</h4>
+        <ul>
+          <li><b>全屏视频：</b>资源含 home1.mp4、home2.mp4、transfrom.webm；首页多场景视频循环（地球 / 星空 / 日落海滩 / 角色）。</li>
+          <li><b>Swiper + 视差：</b>fade/horizontal 轮播负责首页场景、快讯、头像与图集，带 data-swiper-parallax。</li>
+          <li><b>自定义光标：</b>#the-cursor.css-cursor + nav 的 cursor:none，hover 有变形/放大，很有工作室作品集感。</li>
+          <li><b>进度语言：</b>24 个点 + 01/05 + SCROLL，明确这是「五页幻灯片」。</li>
+          <li><b>运行库：</b>Vue 3 / Pinia / Vue Router、GSAP、Swiper、Live2D Cubism Core；音乐开关。</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3><span class="tag">MOBILE</span> 移动端：不是缩小，是换一套</h3>
+    <div class="mobile-note">
+      <figure class="lead-img" style="margin:0">
+        <a href="screenshots/cn-mobile/contact-sheet.png" target="_blank"><img src="screenshots/cn-mobile/contact-sheet.png" alt="CN 移动端六屏：首页、菜单、快讯、设定、档案、图集" loading="lazy"></a>
+        <figcaption><span>390×844：首页 / 菜单 / 快讯 / 设定 / 档案 / 图集</span><a href="screenshots/cn-mobile/02-menu.png" target="_blank">看菜单大图 ↗</a></figcaption>
+      </figure>
+      <div class="panel bright">
+        <h4><i></i>移动端要点</h4>
+        <ul>
+          <li>页头约 43px、logo 约 105×55；右侧变成音乐 / 账号 / 汉堡。</li>
+          <li>首页换白底三角 + 巨幅 Shiroko 立绘；标题与下载按钮沉底。</li>
+          <li>菜单是<b>全屏编号目录</b>：首 页 HOME …… 01、快 讯 NEWS …… 02；选中项浅蓝描边。</li>
+          <li>内容页们改成单列，但保留大标题、大图与轮播。</li>
+          <li>动效保留，但没有桌面端自定义光标与 hover 细节。</li>
+        </ul>
+      </div>
+    </div>
+    <a class="up" href="#">↑ 回到顶部</a>
+  </section>
+
+  <section id="nx">
+    <div class="kicker">04 / bluearchive.nexon.com</div>
+    <h2>教室里的玻璃 UI</h2>
+    <div class="site-head">
+      <div><span class="pill">本次返回 zh-TW</span><span class="pill">NEXON</span><span class="pill k">Nuxt 3 · Swiper · mCustomScrollbar · Flockler</span></div>
+      <a class="url" href="https://bluearchive.nexon.com/home" target="_blank" rel="noopener">bluearchive.nexon.com/home ↗</a>
+    </div>
+
+    <figure class="lead-img">
+      <a href="screenshots/nexon-desktop/01-home.png" target="_blank"><img src="screenshots/nexon-desktop/01-home.png" alt="Nexon 桌面首页：教室背景上左侧活动卡，右侧社群横幅与双列 feed"></a>
+      <figcaption><span><b>首页 / 教室插画 + 玻璃卡</b> — 左活动列、右社群横幅 + 双列 Flockler feed、前往我的办公室</span><a href="screenshots/nexon-desktop/01-home.png" target="_blank">打开原图 ↗</a></figcaption>
+    </figure>
+
+    <div class="facts">
+      <div class="fact"><b>7</b><span>分区：首页 + 世界观 / 名册 / 档案 / 影片 / 插图 / 社群</span></div>
+      <div class="fact"><b>86<span style="font-size:12px;font-weight:400">px</span></b><span>桌面白色页头；92px 页脚</span></div>
+      <div class="fact"><b>1280<span style="font-size:12px;font-weight:400">px</span></b><span>版心（x=80→1360）；章题 55px/700</span></div>
+      <div class="fact"><b>900<span style="font-size:12px;font-weight:400">px</span></b><span>桌面舞台高；切换走菜单而非滚轮</span></div>
+    </div>
+
+    <div class="tint-nx"><b>骨架：</b>白色头尾把整块 900px 舞台夹在中间，像一幅装框的画。顶栏「遊戲介紹 / 媒體 / 社群」通过 <span class="mono">chg_page(n)</span> 切换 7 个分区；视觉上是一幕幕整屏画面，不是文档流。</div>
+
+    <h3><span class="tag">COLOR</span> 色彩：钢蓝、浅蓝、白，稳中带亮</h3>
+    <div class="swatches">
+      <div class="sw"><div class="chip" style="background:#336ca5"></div><div class="txt"><b>#336CA5</b>章题钢蓝 / 主色（CSS 出现 43 次）</div></div>
+      <div class="sw"><div class="chip" style="background:#99d1fa"></div><div class="txt"><b>#99D1FA</b>浅天蓝 / 登录按钮、学园卡底</div></div>
+      <div class="sw"><div class="chip light" style="background:#daeefd"></div><div class="txt"><b>#DAEEFD</b>极浅蓝 / 卡片与 hover 底</div></div>
+      <div class="sw"><div class="chip" style="background:#4797cb"></div><div class="txt"><b>#4797CB</b>中蓝 / 图标与次级蓝</div></div>
+      <div class="sw"><div class="chip" style="background:#00365c"></div><div class="txt"><b>#00365C</b>深海军蓝 / 标题与暗部</div></div>
+      <div class="sw"><div class="chip" style="background:#031525"></div><div class="txt"><b>#031525</b>近黑的蓝墨 / 强对比文字</div></div>
+      <div class="sw"><div class="chip" style="background:#0c98ed"></div><div class="txt"><b>#0C98ED</b>青蓝高光 / 光效与按钮</div></div>
+      <div class="sw"><div class="chip" style="background:#ba63ff"></div><div class="txt"><b>#BA63FF</b>紫 / 小面积装饰（另有粉 #FD8DA2）</div></div>
+    </div>
+    <p class="lead" style="font-size:13px">这些是 CSS 函数与十六进制颜色里出现频率最高的一批。Nexon 少用 CN 那种张扬的 #1289F9，改用更灰、更稳的 #336CA5；整体更「内容平台」。</p>
+
+    <h3><span class="tag">TYPE</span> 字体：Noto Sans TC 为骨，紧凑、克制</h3>
+    <table>
+      <thead><tr><th>角色</th><th>字体族</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>中文 / 界面主字体</td><td><strong>Noto Sans TC</strong></td><td>实测 20+ 个文本节点；导航 18px/400（60% 黑），正文 16–18px，章题 55px/700</td></tr>
+        <tr><td>首页辅助</td><td><strong>Pretendard</strong></td><td>首页实测出现 12 个节点，用于弹窗 / 配置类界面文字</td></tr>
+        <tr><td>数字 / 英文小标</td><td><strong>Gmarket Sans</strong></td><td>Light / Medium / Bold；CSS 里另声明 GmarketSansBold/Medium/Light</td></tr>
+        <tr><td>多语种</td><td><strong>Noto Sans KR / JP / Thai</strong></td><td>Google Fonts + 自托管 woff，服务不同地区版本</td></tr>
+      </tbody>
+    </table>
+    <div class="tint-nx"><b>字距：</b>CSS 中高频出现 <span class="mono">letter-spacing:-.05em</span>，是偏韩系官网的紧凑标题处理。字重多用 400，靠字号与颜色拉层级，只有章题用 700。</div>
+
+    <h3><span class="tag">LAYOUT</span> 七个分区逐张看</h3>
+    <div class="gallery">
+      <figure><a href="screenshots/nexon-desktop/02-world.png" target="_blank"><img src="screenshots/nexon-desktop/02-world.png" alt="世界观：琳与学院城背景，55px 世界觀标题与閱讀簡介按钮" loading="lazy"></a><figcaption><span><b>01 世界观</b> 人物 + 学院城、55px 章题、閱讀簡介箭头按钮</span><a href="screenshots/nexon-desktop/02-world.png" target="_blank">原图 ↗</a></figcaption></figure>
+      <figure><a href="screenshots/nexon-desktop/03-students.png" target="_blank"><img src="screenshots/nexon-desktop/03-students.png" alt="学生名册：四张学园卡片与教室背景" loading="lazy"></a><figcaption><span><b>02 学生名册</b> 四所学园方卡：阿拜多斯 / 格黑娜 / 千年 / 三一</span><a href="screenshots/nexon-desktop/03-students.png" target="_blank">原图 ↗</a></figcaption></figure>
+      <figure><a href="screenshots/nexon-desktop/04-student-detail.png" target="_blank"><img src="screenshots/nexon-desktop/04-student-detail.png" alt="学生档案：白子立绘、信息卡、头像轮播与 1/15 页码" loading="lazy"></a><figcaption><span><b>03 学生档案</b> 白子 SHIROKO、声优/年级/生日/身高、头像轮播 1/15</span><a href="screenshots/nexon-desktop/04-student-detail.png" target="_blank">原图 ↗</a></figcaption></figure>
+      <figure><a href="screenshots/nexon-desktop/05-videos.png" target="_blank"><img src="screenshots/nexon-desktop/05-videos.png" alt="影片：图书馆背景上的胶片框与大字章题" loading="lazy"></a><figcaption><span><b>04 影片</b> 图书馆底图 + 胶片框 / 场记板 + 大播放键 1/4</span><a href="screenshots/nexon-desktop/05-videos.png" target="_blank">原图 ↗</a></figcaption></figure>
+      <figure><a href="screenshots/nexon-desktop/06-illustrations.png" target="_blank"><img src="screenshots/nexon-desktop/06-illustrations.png" alt="插图：画中画相框、引号装饰与 1/5" loading="lazy"></a><figcaption><span><b>05 插图</b> 相框 / 引号 / 箭头；1/5 轮播</span><a href="screenshots/nexon-desktop/06-illustrations.png" target="_blank">原图 ↗</a></figcaption></figure>
+      <figure><a href="screenshots/nexon-desktop/07-community.png" target="_blank"><img src="screenshots/nexon-desktop/07-community.png" alt="社群：校园背景上的三块白告示牌" loading="lazy"></a><figcaption><span><b>06 社群</b> 校园庭院 + 三块告示牌：Facebook / 官方社团 / YouTube</span><a href="screenshots/nexon-desktop/07-community.png" target="_blank">原图 ↗</a></figcaption></figure>
+    </div>
+
+    <h3><span class="tag">DETAILS</span> 组件与动效</h3>
+    <div class="two-col">
+      <div class="panel">
+        <h4><i></i>签名单品</h4>
+        <ul>
+          <li><b>玻璃 / 半透明卡：</b>首页活动卡 = 半透明白 + 细白描边 + 圆角，背景插画透出来。</li>
+          <li><b>圆角白卡：</b>社群 feed 约 5–10px 圆角，阴影很轻；像干净的内容流。</li>
+          <li><b>胶囊按钮：</b>登录、前往我的办公室等 100% 圆角；浅蓝 / 白描边。</li>
+          <li><b>游戏化媒体框：</b>影片用胶片框 / 场记板/引号，把媒体库做成道具。</li>
+          <li><b>学园方卡：</b>四张蓝色系方卡，纹章 + 中文标签；移动端变成一行四个小方卡。</li>
+          <li><b>整屏插画 + 暗角：</b>每区一张完整场景图，渐变/暗角保证字可读。</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h4><i></i>动效与交互</h4>
+        <ul>
+          <li><b>Schale S 徽标转场：</b>点击分区后整屏淡蓝覆盖，中间白色 S 圆徽；实测约 4 秒。loading 也是世界观的一部分。</li>
+          <li><b>轮播：</b>Swiper 驱动影片 / 插图 / 头像；数字页码 1/4、1/5 + 左右箭头；1/15 角色。</li>
+          <li><b>内部滚动：</b>jQuery + mCustomScrollbar 处理分区内可滚区域；首页右侧 feed 可内嵌滚动。</li>
+          <li><b>桌面不翻页：</b>滚轮在本机实测不会切分区，导航才是入口——典型的「菜单 → 分区」门户。</li>
+          <li><b>技术线索：</b>Nuxt 3（data-capo、/_nuxt/、SFC scoped style）、YouTube 嵌入、Flockler feed。</li>
+        </ul>
+      </div>
+    </div>
+    <figure class="lead-img" style="margin-top:18px">
+      <a href="screenshots/nexon-desktop/08-transition-splash.png" target="_blank"><img src="screenshots/nexon-desktop/08-transition-splash.png" alt="Schale S 徽标的淡蓝全屏转场" loading="lazy"></a>
+      <figcaption><span><b>全屏转场：</b>淡蓝渐变底 + 白色 Schale「S」圆徽</span><a href="screenshots/nexon-desktop/08-transition-splash.png" target="_blank">打开原图 ↗</a></figcaption>
+    </figure>
+
+    <h3><span class="tag">MOBILE</span> 移动端：同一内容变成单列长滚动</h3>
+    <div class="mobile-note">
+      <figure class="lead-img" style="margin:0">
+        <a href="screenshots/nexon-mobile/contact-sheet.png" target="_blank"><img src="screenshots/nexon-mobile/contact-sheet.png" alt="Nexon 移动端七屏联系表" loading="lazy"></a>
+        <figcaption><span>390×844：首页 / 首页 feed / 世界观 / 名册 / 影片 / 插图 / 社群</span><a href="screenshots/nexon-mobile/03-world.png" target="_blank">看单屏 ↗</a></figcaption>
+      </figure>
+      <div class="panel">
+        <h4><i></i>移动端要点</h4>
+        <ul>
+          <li>同一 URL 通过 UA/宽度返回 <b>layoutMobile</b>；顶栏缩成汉堡 + logo + 两个图标。</li>
+          <li>桌面分区切换变成<b>单列长滚动</b>：#wrap 变为内部滚动容器，clientHeight 844 → scrollHeight 6038。</li>
+          <li>顺序：首页（1706px，含活动横幅 + 视频 feed）→ 世界观 → 学生名册 → 影片 → 插图 → 社群（各 844px）。</li>
+          <li>插画与卡片同一套；学园卡四等分一行，媒体箭头变蓝色方块，社群三块牌竖排。</li>
+        </ul>
+      </div>
+    </div>
+    <a class="up" href="#">↑ 回到顶部</a>
+  </section>
+
+  <section id="compare">
+    <div class="kicker">05 / Side by Side</div>
+    <h2>直接对照</h2>
+    <table>
+      <thead><tr><th>维度</th><th>bluearchive-cn.com</th><th>bluearchive.nexon.com/home</th></tr></thead>
+      <tbody>
+        <tr><td>气质</td><td>蓝白设计手册 / 社团公告栏 / 编辑海报</td><td>教室场景里的玻璃 UI / 内容门户</td></tr>
+        <tr><td>主色</td><td><strong>#1289F9</strong> 亮蓝 + #21BBFF 青</td><td><strong>#336CA5</strong> 钢蓝 + #99D1FA / #DAEEFD</td></tr>
+        <tr><td>点睛</td><td>贴纸黄 #FFD131、#FFE178</td><td>紫 #BA63FF、粉 #FD8DA2、青高光</td></tr>
+        <tr><td>底色</td><td>近白 #F8F8F8 + 三角拼片</td><td>整屏插画 + 白 / 半透明卡片</td></tr>
+        <tr><td>骨架</td><td>5 段全屏幻灯片（滚轮 / 导航）</td><td>7 个分区页面（顶栏）；桌面全屏 stage + 白页头页脚</td></tr>
+        <tr><td>首屏</td><td>全屏视频轮播 + 右侧标题 / 下载矩阵</td><td>教室插画 + 活动列 + 社群墙</td></tr>
+        <tr><td>标题字体</td><td>方正兰亭圆 + TVPS Vain Capital（超大拉丁）</td><td>Noto Sans TC，55px/700，中文为主</td></tr>
+        <tr><td>正文风格</td><td>SourceHanSans 12.75–15.75px，反差大</td><td>Noto Sans TC 16–18px，稳、平、信息密度高</td></tr>
+        <tr><td>装饰母题</td><td>平行四边形、贴纸、点线、倾斜相片、描边大写字</td><td>玻璃卡、白卡、胶片框、引号、角色对话</td></tr>
+        <tr><td>动效记忆点</td><td>全屏视频 + 视差 + 自定义光标</td><td>Schale S 徽标全屏转场 + 轮播</td></tr>
+        <tr><td>移动端策略</td><td><b>换一套</b>插画主导首屏 + 编号全屏菜单</td><td>同一内容改单列长滚动、压缩 header</td></tr>
+        <tr><td>更适合借鉴</td><td>品牌活动页、营销官网、展览专题</td><td>内容门户、角色资料站、游戏官网</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="take">
+    <div class="kicker">06 / Takeaways</div>
+    <h2>可以借鉴什么（不照搬）</h2>
+    <div class="takeaways">
+      <div class="take"><span class="n">01</span><h4>蓝不是背景，是内容的颜色</h4><p>CN 用 #1289F9 只涂标题、标签与小组件；Nexon 用 #336CA5 管标题、#99D1FA 管底。白 + 灰 + 20% 蓝 + 一点黄就够年轻。</p></div>
+      <div class="take"><span class="n">02</span><h4>超大拉丁字 + 极小英文</h4><p>100px 的 KIVOTOS 压场，10px 的 SCROLL 做指引；中文圆头标题负责口气，思源黑体负责读。反差就是设计感。</p></div>
+      <div class="take"><span class="n">03</span><h4>图形母题要成套</h4><p>三角拼片 → 平行四边形标题 → 点线 → 斜纹 → 贴纸黄描边，CN 一整套都属于同一个几何家族。只取一个三角形会散。</p></div>
+      <div class="take"><span class="n">04</span><h4>把角色当版面的重力</h4><p>CN 用大留白和右侧文案让 Shiroko 站住；Nexon 用全屏教室和暗角让人物浮出来。先决定人物在左还是右，再排字。</p></div>
+      <div class="take"><span class="n">05</span><h4>Loading 也可以有世界观</h4><p>Nexon 的 Schale S 徽标过场把等待变成仪式。做活动专题时，这种转场画面比转圈更值得投入。</p></div>
+      <div class="take"><span class="n">06</span><h4>移动端是重排，不是缩小</h4><p>CN 把 hero 换成立绘 + 底部标题，Nexon 把分区分页变成单列滚动——两者都没有硬缩桌面版。</p></div>
+    </div>
+    <div class="warn"><b>版权提醒：</b>截图中的角色、logo、字体与插画均为各自权利人的资产。本报告只提取设计语言；复刻请替换为自有角色 / 图片，并选用有授权的字体。思源黑体、Noto Sans 家族是开源替代；TVPS Vain、方正兰亭圆、Gmarket Sans 等需自行确认授权。</div>
+  </section>
+
+  <section id="evidence">
+    <div class="kicker">07 / Evidence</div>
+    <h2>证据与文件</h2>
+    <div class="evidence">
+      <a class="ev" href="README.md"><span class="icon">≡</span><span><b>完整文字报告 README.md</b><span>全部结论、对照表、字体色值、截图索引与复现命令</span></span></a>
+      <a class="ev" href="evidence/tokens-summary.json"><span class="icon">{ }</span><span><b>tokens-summary.json</b><span>每页字体频次、字号、文字色、背景色、圆角、阴影与大字号文本明细</span></span></a>
+      <a class="ev" href="evidence/tokens-concise.txt"><span class="icon">#</span><span><b>tokens-concise.txt</b><span>上面数据的精简可读版</span></span></a>
+      <a class="ev" href="screenshots/"><span class="icon">▦</span><span><b>screenshots/</b><span>CN / Nexon × 桌面 / 移动 的原始 1440×900、390×844 截图与联系表</span></span></a>
+    </div>
+    <table style="margin-top:18px">
+      <thead><tr><th>证据</th><th>怎么读</th></tr></thead>
+      <tbody>
+        <tr><td>截图</td><td>桌面 1440×900 @1x、移动 390×844 @2x（iPhone UA、触屏）。CN 首页用了两个不同时刻：地球 / 日落海滩，对应视频场景轮播。</td></tr>
+        <tr><td>色彩</td><td>CN 的蓝、灰、黄来自 computed style 与 CSS；黄为截图采样近似。Nexon 的色板为 CSS 高频颜色排序。</td></tr>
+        <tr><td>字体</td><td>1440 下 computed px。CN 是 rem 等比缩放（html 1.5625vw），1920 设计宽度下同一元素约 ×4/3。</td></tr>
+        <tr><td>Nexon 本地化</td><td>本次得到 zh-TW 版本；英文版的内容分区名来自另一种地区版本的页面内容抓取。</td></tr>
+      </tbody>
+    </table>
+    <a class="up" href="#">↑ 回到顶部</a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>蔚蓝档案两个官网 · 设计拆解</b> · 2026-12-15 · 由 Headless Chrome + computed style 实测整理</p>
+    <p>原始脚本与中间产物：<span class="mono">.tmp/design-audit/</span> · 本报告只做设计研究，不包含任何官方素材授权。</p>
+  </div>
+</footer>
+
+</body>
+</html>

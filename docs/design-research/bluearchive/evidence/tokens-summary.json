@@ -1,0 +1,3121 @@
+{
+ "cn-home": {
+  "name": "cn-home",
+  "url": "https://bluearchive-cn.com/",
+  "title": "《蔚蓝档案》手游官方网站-一切奇迹的起点",
+  "scroll": {
+   "y": 0,
+   "h": 900,
+   "vw": 1440,
+   "vh": 900
+  },
+  "fonts": [
+   [
+    "FZLanTYJW_Cu",
+    7
+   ],
+   [
+    "junegull_rg",
+    3
+   ],
+   [
+    "Gilroy-ExtraBold",
+    1
+   ],
+   [
+    "FZLanTYJW_Xi",
+    1
+   ],
+   [
+    "SourceHanSansCN-Bold",
+    1
+   ],
+   [
+    "SourceHanSansCN-Regular",
+    1
+   ]
+  ],
+  "fontSizes": [
+   [
+    "13.5px/400",
+    5
+   ],
+   [
+    "12px/400",
+    3
+   ],
+   [
+    "10.5px/400",
+    2
+   ],
+   [
+    "49.5px/400",
+    2
+   ],
+   [
+    "33px/400",
+    1
+   ],
+   [
+    "9px/400",
+    1
+   ]
+  ],
+  "weights": [
+   [
+    "400",
+    14
+   ]
+  ],
+  "textColors": [
+   [
+    "#ffffff",
+    9
+   ],
+   [
+    "#b2b4b8",
+    3
+   ],
+   [
+    "#21bbff",
+    1
+   ],
+   [
+    "#d8d8d8",
+    1
+   ]
+  ],
+  "bgColors": [
+   [
+    "#ffffff",
+    3
+   ]
+  ],
+  "radii": [],
+  "shadows": [],
+  "borders": [],
+  "counts": {
+   "texts": 14,
+   "media": 15,
+   "bgImages": 0
+  },
+  "bigText": [
+   {
+    "tag": "span",
+    "cls": "title",
+    "rect": [
+     962,
+     248,
+     404,
+     57
+    ],
+    "text": "欢迎来到",
+    "font": "FZLanTYJW_Xi",
+    "size": 49.5,
+    "weight": "400",
+    "color": "#ffffff",
+    "ls": "normal",
+    "lh": "normal",
+    "tt": "none",
+    "style": "normal"
+   },
+   {
+    "tag": "span",
+    "cls": "bigtitle",
+    "rect": [
+     1168,
+     248,
+     198,
+     57
+    ],
+    "text": "基沃托斯",
+    "font": "FZLanTYJW_Cu",
+    "size": 49.5,
+    "weight": "400",
+    "color": "#ffffff",
+    "ls": "normal",
+    "lh": "normal",
+    "tt": "none",
+    "style": "normal"
+   },
+   {
+    "tag": "span",
+    "cls": "subtitle",
+    "rect": [
+     962,
+     305,
+     404,
+     39
+    ],
+    "text": "WELCOME TO KIVOTOS!",
+    "font": "FZLanTYJW_Cu",
+    "size": 33,
+    "weight": "400",
+    "color": "#ffffff",
+    "ls": "normal",
+    "lh": "normal",
+    "tt": "none",
+    "style": "normal"
+   }
+  ],
+  "cssVars": 2
+ },
+ "cn-home-header": [
+  {
+   "cls": "header",
+   "rect": [
+    0,
+    0,
+    1440,
+    116
+   ],
+   "font": "\"Times New Roman\"",
+   "size": "22.5px",
+   "weight": "400",
+   "color": "rgb(0, 0, 0)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "pos": "absolute"
+  },
+  {
+   "cls": "logo",
+   "rect": [
+    56,
+    29,
+    169,
+    88
+   ],
+   "font": "\"Times New Roman\"",
+   "size": "22.5px",
+   "weight": "400",
+   "color": "rgb(0, 0, 0)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "pos": "absolute"
+  },
+  {
+   "cls": "logo",
+   "rect": [
+    56,
+    29,
+    169,
+    88
+   ],
+   "font": "\"Times New Roman\"",
+   "size": "22.5px",
+   "weight": "400",
+   "color": "rgb(0, 0, 0)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "pos": "static"
+  },
+  {
+   "cls": "nav default-cursor active css-cursor-hover-enabled",
+   "rect": [
+    705,
+    50,
+    31,
+    16
+   ],
+   "font": "FZLanTYJW_Cu",
+   "size": "13.5px",
+   "weight": "400",
+   "color": "rgb(33, 187, 255)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "pos": "static"
+  },
+  {
+   "cls": "nav default-cursor css-cursor-hover-enabled",
+   "rect": [
+    811,
+    50,
+    31,
+    16
+   ],
+   "font": "FZLanTYJW_Cu",
+   "size": "13.5px",
+   "weight": "400",
+   "color": "rgb(255, 255, 255)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "pos": "static"
+  },
+  {
+   "cls": "nav default-cursor css-cursor-hover-enabled",
+   "rect": [
+    917,
+    50,
+    31,
+    16
+   ],
+   "font": "FZLanTYJW_Cu",
+   "size": "13.5px",
+   "weight": "400",
+   "color": "rgb(255, 255, 255)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "pos": "static"
+  },
+  {
+   "cls": "nav default-cursor css-cursor-hover-enabled",
+   "rect": [
+    1022,
+    50,
+    31,
+    16
+   ],
+   "font": "FZLanTYJW_Cu",
+   "size": "13.5px",
+   "weight": "400",
+   "color": "rgb(255, 255, 255)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "pos": "static"
+  },
+  {
+   "cls": "nav default-cursor css-cursor-hover-enabled",
+   "rect": [
+    1128,
+    50,
+    31,
+    16
+   ],
+   "font": "FZLanTYJW_Cu",
+   "size": "13.5px",
+   "weight": "400",
+   "color": "rgb(255, 255, 255)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "pos": "static"
+  },
+  {
+   "cls": "button css-cursor-hover-enabled",
+   "rect": [
+    1260,
+    41,
+    29,
+    29
+   ],
+   "font": "\"Times New Roman\"",
+   "size": "22.5px",
+   "weight": "400",
+   "color": "rgb(0, 0, 0)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "pos": "relative"
+  },
+  {
+   "cls": "button css-cursor-hover-enabled",
+   "rect": [
+    1303,
+    41,
+    29,
+    29
+   ],
+   "font": "\"Times New Roman\"",
+   "size": "22.5px",
+   "weight": "400",
+   "color": "rgb(0, 0, 238)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "pos": "relative"
+  },
+  {
+   "cls": "button css-cursor-hover-enabled",
+   "rect": [
+    1346,
+    41,
+    29,
+    29
+   ],
+   "font": "\"Times New Roman\"",
+   "size": "22.5px",
+   "weight": "400",
+   "color": "rgb(0, 0, 0)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "pos": "relative"
+  },
+  {
+   "cls": "scroll",
+   "rect": [
+    0,
+    857,
+    376,
+    14
+   ],
+   "font": "\"Times New Roman\"",
+   "size": "22.5px",
+   "weight": "400",
+   "color": "rgb(0, 0, 0)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "pos": "absolute"
+  },
+  {
+   "cls": "age-card",
+   "rect": [
+    49,
+    732,
+    79,
+    102
+   ],
+   "font": "\"Times New Roman\"",
+   "size": "22.5px",
+   "weight": "400",
+   "color": "rgb(0, 0, 0)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "pos": "fixed"
+  },
+  {
+   "cls": "age-card",
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "font": "\"Times New Roman\"",
+   "size": "22.5px",
+   "weight": "400",
+   "color": "rgb(0, 0, 0)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "pos": "fixed"
+  },
+  {
+   "cls": "pagination swiper-pagination-fraction swiper-pagination-horizontal",
+   "rect": [
+    62,
+    879,
+    1440,
+    14
+   ],
+   "font": "junegull_rg",
+   "size": "12px",
+   "weight": "400",
+   "color": "rgb(178, 180, 184)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "pos": "absolute"
+  }
+ ],
+ "cn-news": {
+  "name": "cn-news",
+  "url": "https://bluearchive-cn.com/",
+  "title": "《蔚蓝档案》手游官方网站-一切奇迹的起点",
+  "scroll": {
+   "y": 0,
+   "h": 900,
+   "vw": 1440,
+   "vh": 900
+  },
+  "fonts": [
+   [
+    "FZLanTYJW_Cu",
+    18
+   ],
+   [
+    "junegull_rg",
+    7
+   ],
+   [
+    "Gilroy-ExtraBold",
+    1
+   ]
+  ],
+  "fontSizes": [
+   [
+    "12.75px/400",
+    13
+   ],
+   [
+    "13.5px/400",
+    9
+   ],
+   [
+    "12px/400",
+    3
+   ],
+   [
+    "10.5px/400",
+    1
+   ]
+  ],
+  "weights": [
+   [
+    "400",
+    26
+   ]
+  ],
+  "textColors": [
+   [
+    "#666666",
+    4
+   ],
+   [
+    "#ffffff",
+    4
+   ],
+   [
+    "#878787",
+    4
+   ],
+   [
+    "#696969",
+    4
+   ],
+   [
+    "#6a6a6a",
+    3
+   ],
+   [
+    "#b2b4b8",
+    3
+   ],
+   [
+    "#21bbff",
+    1
+   ],
+   [
+    "#afb1b5",
+    1
+   ],
+   [
+    "#1189f9",
+    1
+   ],
+   [
+    "#1289f9",
+    1
+   ]
+  ],
+  "bgColors": [
+   [
+    "#1189f9",
+    5
+   ],
+   [
+    "#7d7d7d",
+    3
+   ],
+   [
+    "#ffffff",
+    2
+   ]
+  ],
+  "radii": [
+   [
+    "6.75px",
+    4
+   ],
+   [
+    "50%",
+    3
+   ],
+   [
+    "11.25px",
+    1
+   ]
+  ],
+  "shadows": [],
+  "borders": [
+   [
+    "2px solid #1189f9",
+    3
+   ],
+   [
+    "4px solid #ffffff",
+    1
+   ]
+  ],
+  "counts": {
+   "texts": 26,
+   "media": 8,
+   "bgImages": 0
+  },
+  "bigText": [],
+  "cssVars": 2
+ },
+ "cn-news-header": [
+  {
+   "cls": "header",
+   "rect": [
+    0,
+    0,
+    1440,
+    116
+   ],
+   "font": "\"Times New Roman\"",
+   "size": "22.5px",
+   "weight": "400",
+   "color": "rgb(0, 0, 0)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "filter": "none"
+  },
+  {
+   "cls": "logo",
+   "rect": [
+    56,
+    29,
+    169,
+    88
+   ],
+   "font": "\"Times New Roman\"",
+   "size": "22.5px",
+   "weight": "400",
+   "color": "rgb(0, 0, 0)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "filter": "none"
+  },
+  {
+   "cls": "logo",
+   "rect": [
+    56,
+    29,
+    169,
+    88
+   ],
+   "font": "\"Times New Roman\"",
+   "size": "22.5px",
+   "weight": "400",
+   "color": "rgb(0, 0, 0)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "filter": "none"
+  },
+  {
+   "cls": "nav default-cursor another",
+   "rect": [
+    705,
+    50,
+    31,
+    16
+   ],
+   "font": "FZLanTYJW_Cu",
+   "size": "13.5px",
+   "weight": "400",
+   "color": "rgb(102, 102, 102)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "filter": "none"
+  },
+  {
+   "cls": "nav default-cursor active another",
+   "rect": [
+    811,
+    50,
+    31,
+    16
+   ],
+   "font": "FZLanTYJW_Cu",
+   "size": "13.5px",
+   "weight": "400",
+   "color": "rgb(33, 187, 255)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "filter": "none"
+  },
+  {
+   "cls": "nav default-cursor another",
+   "rect": [
+    917,
+    50,
+    31,
+    16
+   ],
+   "font": "FZLanTYJW_Cu",
+   "size": "13.5px",
+   "weight": "400",
+   "color": "rgb(102, 102, 102)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "filter": "none"
+  },
+  {
+   "cls": "nav default-cursor another",
+   "rect": [
+    1022,
+    50,
+    31,
+    16
+   ],
+   "font": "FZLanTYJW_Cu",
+   "size": "13.5px",
+   "weight": "400",
+   "color": "rgb(102, 102, 102)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "filter": "none"
+  },
+  {
+   "cls": "nav default-cursor another",
+   "rect": [
+    1128,
+    50,
+    31,
+    16
+   ],
+   "font": "FZLanTYJW_Cu",
+   "size": "13.5px",
+   "weight": "400",
+   "color": "rgb(102, 102, 102)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "filter": "none"
+  },
+  {
+   "cls": "button css-cursor-hover-enabled",
+   "rect": [
+    1260,
+    41,
+    29,
+    29
+   ],
+   "font": "\"Times New Roman\"",
+   "size": "22.5px",
+   "weight": "400",
+   "color": "rgb(0, 0, 0)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "filter": "none"
+  },
+  {
+   "cls": "button css-cursor-hover-enabled",
+   "rect": [
+    1303,
+    41,
+    29,
+    29
+   ],
+   "font": "\"Times New Roman\"",
+   "size": "22.5px",
+   "weight": "400",
+   "color": "rgb(0, 0, 238)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "filter": "none"
+  },
+  {
+   "cls": "button css-cursor-hover-enabled",
+   "rect": [
+    1346,
+    41,
+    29,
+    29
+   ],
+   "font": "\"Times New Roman\"",
+   "size": "22.5px",
+   "weight": "400",
+   "color": "rgb(0, 0, 0)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "filter": "none"
+  }
+ ],
+ "cn-setting": {
+  "name": "cn-setting",
+  "url": "https://bluearchive-cn.com/",
+  "title": "《蔚蓝档案》手游官方网站-一切奇迹的起点",
+  "scroll": {
+   "y": 0,
+   "h": 900,
+   "vw": 1440,
+   "vh": 900
+  },
+  "fonts": [
+   [
+    "FZLanTYJW_Cu",
+    5
+   ],
+   [
+    "TVPS-Vain-Capital-2",
+    3
+   ],
+   [
+    "junegull_rg",
+    3
+   ],
+   [
+    "Gilroy-ExtraBold",
+    1
+   ],
+   [
+    "SourceHanSansCN-Regular",
+    1
+   ],
+   [
+    "SourceHanSansCN-Bold",
+    1
+   ]
+  ],
+  "fontSizes": [
+   [
+    "13.5px/400",
+    5
+   ],
+   [
+    "12px/400",
+    3
+   ],
+   [
+    "11.25px/400",
+    2
+   ],
+   [
+    "10.5px/400",
+    1
+   ],
+   [
+    "100.5px/700",
+    1
+   ],
+   [
+    "21px/700",
+    1
+   ],
+   [
+    "9.75px/400",
+    1
+   ]
+  ],
+  "weights": [
+   [
+    "400",
+    12
+   ],
+   [
+    "700",
+    2
+   ]
+  ],
+  "textColors": [
+   [
+    "#666666",
+    4
+   ],
+   [
+    "#b2b4b8",
+    3
+   ],
+   [
+    "#1289f9",
+    2
+   ],
+   [
+    "#21bbff",
+    1
+   ],
+   [
+    "#afb1b5",
+    1
+   ],
+   [
+    "#e7e7e7",
+    1
+   ],
+   [
+    "#2b2b2b",
+    1
+   ],
+   [
+    "#d3d3d3",
+    1
+   ]
+  ],
+  "bgColors": [
+   [
+    "#7d7d7d",
+    3
+   ]
+  ],
+  "radii": [],
+  "shadows": [],
+  "borders": [],
+  "counts": {
+   "texts": 14,
+   "media": 6,
+   "bgImages": 0
+  },
+  "bigText": [
+   {
+    "tag": "h1",
+    "cls": "",
+    "rect": [
+     192,
+     247,
+     473,
+     108
+    ],
+    "text": "kivotos",
+    "font": "TVPS-Vain-Capital-2",
+    "size": 100.5,
+    "weight": "700",
+    "color": "#1289f9",
+    "ls": "normal",
+    "lh": "normal",
+    "tt": "none",
+    "style": "normal"
+   }
+  ],
+  "cssVars": 2
+ },
+ "cn-profile": {
+  "name": "cn-profile",
+  "url": "https://bluearchive-cn.com/",
+  "title": "《蔚蓝档案》手游官方网站-一切奇迹的起点",
+  "scroll": {
+   "y": 0,
+   "h": 900,
+   "vw": 1440,
+   "vh": 900
+  },
+  "fonts": [
+   [
+    "SourceHanSansCN-Normal",
+    10
+   ],
+   [
+    "FZLanTYJW_Cu",
+    5
+   ],
+   [
+    "TVPS-Vain-Capital-2",
+    5
+   ],
+   [
+    "junegull_rg",
+    3
+   ],
+   [
+    "Gilroy-ExtraBold",
+    1
+   ],
+   [
+    "SourceHanSansCN-Heavy",
+    1
+   ],
+   [
+    "Gilroy-Light",
+    1
+   ]
+  ],
+  "fontSizes": [
+   [
+    "15px/400",
+    6
+   ],
+   [
+    "13.5px/400",
+    5
+   ],
+   [
+    "15.75px/400",
+    4
+   ],
+   [
+    "12px/400",
+    4
+   ],
+   [
+    "6px/400",
+    3
+   ],
+   [
+    "10.5px/400",
+    1
+   ],
+   [
+    "9.75px/400",
+    1
+   ],
+   [
+    "64.5px/400",
+    1
+   ],
+   [
+    "45.75px/400",
+    1
+   ]
+  ],
+  "weights": [
+   [
+    "400",
+    26
+   ]
+  ],
+  "textColors": [
+   [
+    "#29292c",
+    13
+   ],
+   [
+    "#666666",
+    4
+   ],
+   [
+    "#b2b4b8",
+    3
+   ],
+   [
+    "#21bbff",
+    1
+   ],
+   [
+    "#afb1b5",
+    1
+   ],
+   [
+    "#858585",
+    1
+   ],
+   [
+    "#1289f9",
+    1
+   ],
+   [
+    "#3f3f3f",
+    1
+   ],
+   [
+    "#47494f",
+    1
+   ]
+  ],
+  "bgColors": [
+   [
+    "#7d7d7d",
+    3
+   ],
+   [
+    "rgba(231,231,231,0.75)",
+    1
+   ]
+  ],
+  "radii": [],
+  "shadows": [],
+  "borders": [],
+  "counts": {
+   "texts": 26,
+   "media": 30,
+   "bgImages": 0
+  },
+  "bigText": [
+   {
+    "tag": "span",
+    "cls": "enName",
+    "rect": [
+     266,
+     267,
+     298,
+     70
+    ],
+    "text": "SHIROKO",
+    "font": "TVPS-Vain-Capital-2",
+    "size": 64.5,
+    "weight": "400",
+    "color": "#1289f9",
+    "ls": "normal",
+    "lh": "normal",
+    "tt": "none",
+    "style": "normal"
+   },
+   {
+    "tag": "span",
+    "cls": "cnName",
+    "rect": [
+     318,
+     338,
+     183,
+     68
+    ],
+    "text": "砂狼白子",
+    "font": "SourceHanSansCN-Heavy",
+    "size": 45.75,
+    "weight": "400",
+    "color": "#3f3f3f",
+    "ls": "normal",
+    "lh": "normal",
+    "tt": "none",
+    "style": "normal"
+   }
+  ],
+  "cssVars": 2
+ },
+ "cn-profile-detail": [
+  {
+   "text": "首 页",
+   "rect": [
+    705,
+    50,
+    31,
+    16
+   ],
+   "font": "FZLanTYJW_Cu",
+   "size": "13.5px",
+   "weight": "400",
+   "color": "rgb(102, 102, 102)",
+   "ls": "normal"
+  },
+  {
+   "text": "快 讯",
+   "rect": [
+    811,
+    50,
+    31,
+    16
+   ],
+   "font": "FZLanTYJW_Cu",
+   "size": "13.5px",
+   "weight": "400",
+   "color": "rgb(102, 102, 102)",
+   "ls": "normal"
+  },
+  {
+   "text": "设 定",
+   "rect": [
+    917,
+    50,
+    31,
+    16
+   ],
+   "font": "FZLanTYJW_Cu",
+   "size": "13.5px",
+   "weight": "400",
+   "color": "rgb(102, 102, 102)",
+   "ls": "normal"
+  },
+  {
+   "text": "档 案",
+   "rect": [
+    1022,
+    50,
+    31,
+    16
+   ],
+   "font": "FZLanTYJW_Cu",
+   "size": "13.5px",
+   "weight": "400",
+   "color": "rgb(33, 187, 255)",
+   "ls": "normal"
+  },
+  {
+   "text": "图 集",
+   "rect": [
+    1128,
+    50,
+    31,
+    16
+   ],
+   "font": "FZLanTYJW_Cu",
+   "size": "13.5px",
+   "weight": "400",
+   "color": "rgb(102, 102, 102)",
+   "ls": "normal"
+  },
+  {
+   "text": "SCROLL",
+   "rect": [
+    338,
+    857,
+    38,
+    13
+   ],
+   "font": "Gilroy-ExtraBold",
+   "size": "10.5px",
+   "weight": "400",
+   "color": "rgb(175, 177, 181)",
+   "ls": "normal"
+  },
+  {
+   "text": "基沃托斯",
+   "rect": [
+    1168,
+    248,
+    198,
+    57
+   ],
+   "font": "FZLanTYJW_Cu",
+   "size": "49.5px",
+   "weight": "400",
+   "color": "rgb(255, 255, 255)",
+   "ls": "normal"
+  },
+  {
+   "text": "WELCOME TO KIVOTOS!",
+   "rect": [
+    962,
+    305,
+    404,
+    39
+   ],
+   "font": "FZLanTYJW_Cu",
+   "size": "33px",
+   "weight": "400",
+   "color": "rgb(255, 255, 255)",
+   "ls": "normal"
+  },
+  {
+   "text": "扫码下载游戏",
+   "rect": [
+    1301,
+    610,
+    63,
+    15
+   ],
+   "font": "SourceHanSansCN-Bold",
+   "size": "10.5px",
+   "weight": "400",
+   "color": "rgb(216, 216, 216)",
+   "ls": "normal"
+  },
+  {
+   "text": "为了维护未成年人的健康上网环境，本游戏暂不支持18岁以下的用户游玩",
+   "rect": [
+    962,
+    654,
+    289,
+    14
+   ],
+   "font": "SourceHanSansCN-Regular",
+   "size": "9px",
+   "weight": "400",
+   "color": "rgb(255, 255, 255)",
+   "ls": "normal"
+  },
+  {
+   "text": "公告",
+   "rect": [
+    19,
+    292,
+    27,
+    16
+   ],
+   "font": "FZLanTYJW_Cu",
+   "size": "13.5px",
+   "weight": "400",
+   "color": "rgb(106, 106, 106)",
+   "ls": "normal"
+  },
+  {
+   "text": "活动",
+   "rect": [
+    76,
+    292,
+    27,
+    16
+   ],
+   "font": "FZLanTYJW_Cu",
+   "size": "13.5px",
+   "weight": "400",
+   "color": "rgb(106, 106, 106)",
+   "ls": "normal"
+  },
+  {
+   "text": "魔法少女Heavy Caliber～",
+   "rect": [
+    -312,
+    391,
+    413,
+    14
+   ],
+   "font": "FZLanTYJW_Cu",
+   "size": "12.75px",
+   "weight": "400",
+   "color": "rgb(105, 105, 105)",
+   "ls": "normal"
+  },
+  {
+   "text": "【预告】限时招募：玲纱（魔法）",
+   "rect": [
+    -312,
+    472,
+    413,
+    14
+   ],
+   "font": "FZLanTYJW_Cu",
+   "size": "12.75px",
+   "weight": "400",
+   "color": "rgb(105, 105, 105)",
+   "ls": "normal"
+  },
+  {
+   "text": "【预告】限时招募：铃美（魔法）",
+   "rect": [
+    -312,
+    553,
+    413,
+    14
+   ],
+   "font": "FZLanTYJW_Cu",
+   "size": "12.75px",
+   "weight": "400",
+   "color": "rgb(105, 105, 105)",
+   "ls": "normal"
+  },
+  {
+   "text": "【预告】限时招募：皋月",
+   "rect": [
+    -312,
+    633,
+    413,
+    14
+   ],
+   "font": "FZLanTYJW_Cu",
+   "size": "12.75px",
+   "weight": "400",
+   "color": "rgb(105, 105, 105)",
+   "ls": "normal"
+  },
+  {
+   "text": "kivotos",
+   "rect": [
+    -8,
+    247,
+    473,
+    108
+   ],
+   "font": "TVPS-Vain-Capital-2",
+   "size": "100.5px",
+   "weight": "700",
+   "color": "rgb(18, 137, 249)",
+   "ls": "normal"
+  },
+  {
+   "text": "Abydos Academy",
+   "rect": [
+    77,
+    483,
+    229,
+    23
+   ],
+   "font": "TVPS-Vain-Capital-2",
+   "size": "23.25px",
+   "weight": "400",
+   "color": "rgb(43, 43, 43)",
+   "ls": "normal"
+  },
+  {
+   "text": "阿拜多斯",
+   "rect": [
+    33,
+    506,
+    317,
+    25
+   ],
+   "font": "xhy",
+   "size": "24.75px",
+   "weight": "400",
+   "color": "rgb(43, 43, 43)",
+   "ls": "43.5px"
+  },
+  {
+   "text": "阿拜多斯曾经面积广阔、人口众多，但随着来源不明的沙尘暴在区域内席卷，大部分土地都",
+   "rect": [
+    -26,
+    554,
+    434,
+    57
+   ],
+   "font": "SourceHanSansCN-Regular",
+   "size": "12.75px",
+   "weight": "400",
+   "color": "rgb(43, 43, 43)",
+   "ls": "normal"
+  },
+  {
+   "text": "Abydos",
+   "rect": [
+    -255,
+    797,
+    266,
+    66
+   ],
+   "font": "TVPS-Vain-Capital-2",
+   "size": "61.5px",
+   "weight": "400",
+   "color": "rgb(18, 137, 249)",
+   "ls": "normal"
+  },
+  {
+   "text": "Gehenna",
+   "rect": [
+    108,
+    797,
+    313,
+    66
+   ],
+   "font": "TVPS-Vain-Capital-2",
+   "size": "61.5px",
+   "weight": "400",
+   "color": "rgb(227, 227, 227)",
+   "ls": "normal"
+  },
+  {
+   "text": "Trinity",
+   "rect": [
+    518,
+    797,
+    251,
+    66
+   ],
+   "font": "TVPS-Vain-Capital-2",
+   "size": "61.5px",
+   "weight": "400",
+   "color": "rgb(227, 227, 227)",
+   "ls": "normal"
+  },
+  {
+   "text": "Millennium",
+   "rect": [
+    867,
+    797,
+    402,
+    66
+   ],
+   "font": "TVPS-Vain-Capital-2",
+   "size": "61.5px",
+   "weight": "400",
+   "color": "rgb(227, 227, 227)",
+   "ls": "normal"
+  },
+  {
+   "text": "Hyakkiyako",
+   "rect": [
+    1367,
+    797,
+    415,
+    66
+   ],
+   "font": "TVPS-Vain-Capital-2",
+   "size": "61.5px",
+   "weight": "400",
+   "color": "rgb(227, 227, 227)",
+   "ls": "normal"
+  },
+  {
+   "text": "SHIROKO",
+   "rect": [
+    266,
+    267,
+    298,
+    70
+   ],
+   "font": "TVPS-Vain-Capital-2",
+   "size": "64.5px",
+   "weight": "400",
+   "color": "rgb(18, 137, 249)",
+   "ls": "normal"
+  },
+  {
+   "text": "砂狼白子",
+   "rect": [
+    318,
+    338,
+    183,
+    68
+   ],
+   "font": "SourceHanSansCN-Heavy",
+   "size": "45.75px",
+   "weight": "400",
+   "color": "rgb(63, 63, 63)",
+   "ls": "normal"
+  },
+  {
+   "text": "日配",
+   "rect": [
+    291,
+    455,
+    32,
+    16
+   ],
+   "font": "SourceHanSansCN-Normal",
+   "size": "15.75px",
+   "weight": "400",
+   "color": "rgb(41, 41, 44)",
+   "ls": "normal"
+  },
+  {
+   "text": "小仓唯",
+   "rect": [
+    335,
+    455,
+    47,
+    16
+   ],
+   "font": "SourceHanSansCN-Normal",
+   "size": "15.75px",
+   "weight": "400",
+   "color": "rgb(41, 41, 44)",
+   "ls": "normal"
+  },
+  {
+   "text": "中配",
+   "rect": [
+    427,
+    455,
+    32,
+    16
+   ],
+   "font": "SourceHanSansCN-Normal",
+   "size": "15.75px",
+   "weight": "400",
+   "color": "rgb(41, 41, 44)",
+   "ls": "normal"
+  },
+  {
+   "text": "安雪璃",
+   "rect": [
+    470,
+    455,
+    47,
+    16
+   ],
+   "font": "SourceHanSansCN-Normal",
+   "size": "15.75px",
+   "weight": "400",
+   "color": "rgb(41, 41, 44)",
+   "ls": "normal"
+  },
+  {
+   "text": "阿拜多斯",
+   "rect": [
+    331,
+    537,
+    60,
+    15
+   ],
+   "font": "SourceHanSansCN-Normal",
+   "size": "15px",
+   "weight": "400",
+   "color": "rgb(41, 41, 44)",
+   "ls": "normal"
+  },
+  {
+   "text": "对策委员会",
+   "rect": [
+    331,
+    577,
+    75,
+    15
+   ],
+   "font": "SourceHanSansCN-Normal",
+   "size": "15px",
+   "weight": "400",
+   "color": "rgb(41, 41, 44)",
+   "ls": "normal"
+  },
+  {
+   "text": "5月16日",
+   "rect": [
+    331,
+    618,
+    55,
+    15
+   ],
+   "font": "SourceHanSansCN-Normal",
+   "size": "15px",
+   "weight": "400",
+   "color": "rgb(41, 41, 44)",
+   "ls": "normal"
+  },
+  {
+   "text": "Sunaookami Shiroko",
+   "rect": [
+    1251,
+    823,
+    77,
+    28
+   ],
+   "font": "Gilroy-Light",
+   "size": "12px",
+   "weight": "400",
+   "color": "rgb(71, 73, 79)",
+   "ls": "normal"
+  }
+ ],
+ "cn-gallery": {
+  "name": "cn-gallery",
+  "url": "https://bluearchive-cn.com/",
+  "title": "《蔚蓝档案》手游官方网站-一切奇迹的起点",
+  "scroll": {
+   "y": 0,
+   "h": 900,
+   "vw": 1440,
+   "vh": 900
+  },
+  "fonts": [
+   [
+    "FZLanTYJW_Cu",
+    5
+   ],
+   [
+    "junegull_rg",
+    3
+   ],
+   [
+    "Gilroy-ExtraBold",
+    1
+   ],
+   [
+    "SourceHanSansCN-Regular",
+    1
+   ]
+  ],
+  "fontSizes": [
+   [
+    "13.5px/400",
+    5
+   ],
+   [
+    "12px/400",
+    3
+   ],
+   [
+    "10.5px/400",
+    1
+   ],
+   [
+    "14.25px/400",
+    1
+   ]
+  ],
+  "weights": [
+   [
+    "400",
+    10
+   ]
+  ],
+  "textColors": [
+   [
+    "#666666",
+    4
+   ],
+   [
+    "#b2b4b8",
+    3
+   ],
+   [
+    "#21bbff",
+    1
+   ],
+   [
+    "#afb1b5",
+    1
+   ],
+   [
+    "#1189f9",
+    1
+   ]
+  ],
+  "bgColors": [
+   [
+    "#7d7d7d",
+    3
+   ],
+   [
+    "rgba(231,231,231,0.75)",
+    1
+   ]
+  ],
+  "radii": [
+   [
+    "7.5px",
+    2
+   ],
+   [
+    "37.5px",
+    1
+   ],
+   [
+    "50%",
+    1
+   ]
+  ],
+  "shadows": [
+   [
+    "rgba(78, 78, 78, 0.54) 0px 0px 7.5px 0px",
+    2
+   ]
+  ],
+  "borders": [
+   [
+    "1px solid #1189f9",
+    1
+   ]
+  ],
+  "counts": {
+   "texts": 10,
+   "media": 8,
+   "bgImages": 0
+  },
+  "bigText": [],
+  "cssVars": 2
+ },
+ "nexon-home": {
+  "name": "nexon-home",
+  "url": "https://bluearchive.nexon.com/home",
+  "title": "蔚藍檔案",
+  "scroll": {
+   "y": 0,
+   "h": 1080,
+   "vw": 1440,
+   "vh": 900
+  },
+  "fonts": [
+   [
+    "Noto Sans TC",
+    20
+   ],
+   [
+    "Pretendard",
+    12
+   ]
+  ],
+  "fontSizes": [
+   [
+    "16px/500",
+    7
+   ],
+   [
+    "18px/400",
+    4
+   ],
+   [
+    "0px/400",
+    4
+   ],
+   [
+    "14px/600",
+    4
+   ],
+   [
+    "13px/600",
+    3
+   ],
+   [
+    "15.4px/700",
+    2
+   ],
+   [
+    "14px/400",
+    2
+   ],
+   [
+    "12px/400",
+    2
+   ],
+   [
+    "13px/400",
+    2
+   ],
+   [
+    "0px/700",
+    1
+   ],
+   [
+    "12px/500",
+    1
+   ]
+  ],
+  "weights": [
+   [
+    "400",
+    14
+   ],
+   [
+    "500",
+    8
+   ],
+   [
+    "600",
+    7
+   ],
+   [
+    "700",
+    3
+   ]
+  ],
+  "textColors": [
+   [
+    "#000000",
+    11
+   ],
+   [
+    "#ffffff",
+    7
+   ],
+   [
+    "rgba(0,0,0,0.6)",
+    4
+   ],
+   [
+    "#111111",
+    4
+   ],
+   [
+    "rgba(0,0,0,0.7)",
+    3
+   ],
+   [
+    "#3c3c3c",
+    2
+   ],
+   [
+    "rgba(0,0,0,0.5)",
+    1
+   ]
+  ],
+  "bgColors": [
+   [
+    "#ffffff",
+    10
+   ],
+   [
+    "rgba(255,255,255,0.05)",
+    6
+   ],
+   [
+    "rgba(128,128,128,0.1)",
+    4
+   ],
+   [
+    "#000000",
+    3
+   ],
+   [
+    "rgba(255,255,255,0.5)",
+    2
+   ],
+   [
+    "#99d1fa",
+    1
+   ]
+  ],
+  "radii": [
+   [
+    "5px",
+    10
+   ],
+   [
+    "4px",
+    4
+   ],
+   [
+    "100%",
+    4
+   ],
+   [
+    "50%",
+    4
+   ],
+   [
+    "10px",
+    3
+   ],
+   [
+    "2px",
+    3
+   ],
+   [
+    "3px",
+    2
+   ],
+   [
+    "6px",
+    1
+   ]
+  ],
+  "shadows": [
+   [
+    "rgba(0, 0, 0, 0.27) 0px 6px 9px 0px",
+    4
+   ],
+   [
+    "rgba(0, 0, 0, 0.35) 0px 14.565px 12.963px 0px",
+    2
+   ]
+  ],
+  "borders": [
+   [
+    "2px solid rgba(255,255,255,0.2)",
+    6
+   ],
+   [
+    "1px solid rgba(0,0,0,0.05)",
+    3
+   ],
+   [
+    "2px solid rgba(255,255,255,0.8)",
+    2
+   ]
+  ],
+  "counts": {
+   "texts": 32,
+   "media": 18,
+   "bgImages": 6
+  },
+  "bigText": [],
+  "cssVars": 2
+ },
+ "nexon-home-header": [
+  {
+   "tag": "DIV",
+   "cls": "header_wrap load",
+   "text": "Blue Archive 遊戲介紹 媒體 社群 使用禮券 登",
+   "rect": [
+    0,
+    0,
+    1440,
+    86
+   ],
+   "font": "\"Noto Sans TC\"",
+   "size": "16px",
+   "weight": "400",
+   "color": "rgb(0, 0, 0)",
+   "bg": "rgb(255, 255, 255)"
+  },
+  {
+   "tag": "H1",
+   "cls": "logo",
+   "text": "Blue Archive",
+   "rect": [
+    24,
+    13,
+    106,
+    50
+   ],
+   "font": "\"Noto Sans TC\"",
+   "size": "16px",
+   "weight": "700",
+   "color": "rgb(0, 0, 0)",
+   "bg": "rgba(0, 0, 0, 0)"
+  },
+  {
+   "tag": "UL",
+   "cls": "menu",
+   "text": "遊戲介紹 媒體 社群 使用禮券",
+   "rect": [
+    178,
+    32,
+    435,
+    30
+   ],
+   "font": "\"Noto Sans TC\"",
+   "size": "16px",
+   "weight": "400",
+   "color": "rgb(0, 0, 0)",
+   "bg": "rgba(0, 0, 0, 0)"
+  },
+  {
+   "tag": "A",
+   "cls": "",
+   "text": "遊戲介紹",
+   "rect": [
+    203,
+    33,
+    72,
+    26
+   ],
+   "font": "\"Noto Sans TC\"",
+   "size": "18px",
+   "weight": "400",
+   "color": "rgba(0, 0, 0, 0.6)",
+   "bg": "rgba(0, 0, 0, 0)"
+  },
+  {
+   "tag": "A",
+   "cls": "",
+   "text": "媒體",
+   "rect": [
+    325,
+    33,
+    36,
+    26
+   ],
+   "font": "\"Noto Sans TC\"",
+   "size": "18px",
+   "weight": "400",
+   "color": "rgba(0, 0, 0, 0.6)",
+   "bg": "rgba(0, 0, 0, 0)"
+  },
+  {
+   "tag": "A",
+   "cls": "",
+   "text": "社群",
+   "rect": [
+    411,
+    33,
+    36,
+    26
+   ],
+   "font": "\"Noto Sans TC\"",
+   "size": "18px",
+   "weight": "400",
+   "color": "rgba(0, 0, 0, 0.6)",
+   "bg": "rgba(0, 0, 0, 0)"
+  },
+  {
+   "tag": "A",
+   "cls": "",
+   "text": "使用禮券",
+   "rect": [
+    497,
+    33,
+    91,
+    26
+   ],
+   "font": "\"Noto Sans TC\"",
+   "size": "18px",
+   "weight": "400",
+   "color": "rgba(0, 0, 0, 0.6)",
+   "bg": "rgba(0, 0, 0, 0)"
+  },
+  {
+   "tag": "DIV",
+   "cls": "footer",
+   "text": "© 2021 NEXON Korea Corp. & NEX",
+   "rect": [
+    0,
+    808,
+    1440,
+    92
+   ],
+   "font": "\"Noto Sans TC\"",
+   "size": "16px",
+   "weight": "400",
+   "color": "rgb(0, 0, 0)",
+   "bg": "rgb(255, 255, 255)"
+  }
+ ],
+ "nexon-world": {
+  "name": "nexon-world",
+  "url": "https://bluearchive.nexon.com/home",
+  "title": "蔚藍檔案",
+  "scroll": {
+   "y": 0,
+   "h": 1080,
+   "vw": 1440,
+   "vh": 900
+  },
+  "fonts": [
+   [
+    "Noto Sans TC",
+    24
+   ]
+  ],
+  "fontSizes": [
+   [
+    "18px/400",
+    5
+   ],
+   [
+    "0px/400",
+    4
+   ],
+   [
+    "20px/400",
+    3
+   ],
+   [
+    "16px/400",
+    2
+   ],
+   [
+    "13px/400",
+    2
+   ],
+   [
+    "0px/700",
+    1
+   ],
+   [
+    "16px/500",
+    1
+   ],
+   [
+    "14px/400",
+    1
+   ],
+   [
+    "44px/400",
+    1
+   ],
+   [
+    "24px/400",
+    1
+   ],
+   [
+    "55px/700",
+    1
+   ],
+   [
+    "12px/500",
+    1
+   ],
+   [
+    "13px/600",
+    1
+   ]
+  ],
+  "weights": [
+   [
+    "400",
+    19
+   ],
+   [
+    "500",
+    2
+   ],
+   [
+    "700",
+    2
+   ],
+   [
+    "600",
+    1
+   ]
+  ],
+  "textColors": [
+   [
+    "#000000",
+    5
+   ],
+   [
+    "#ffffff",
+    4
+   ],
+   [
+    "rgba(0,0,0,0.6)",
+    3
+   ],
+   [
+    "rgba(0,0,0,0.7)",
+    3
+   ],
+   [
+    "#336ca5",
+    2
+   ],
+   [
+    "#99d1fa",
+    2
+   ],
+   [
+    "rgba(0,0,0,0.87)",
+    2
+   ],
+   [
+    "rgba(0,0,0,0.5)",
+    2
+   ],
+   [
+    "#00365c",
+    1
+   ]
+  ],
+  "bgColors": [
+   [
+    "#ffffff",
+    3
+   ],
+   [
+    "#99d1fa",
+    1
+   ]
+  ],
+  "radii": [
+   [
+    "2px",
+    3
+   ],
+   [
+    "6px",
+    1
+   ]
+  ],
+  "shadows": [],
+  "borders": [
+   [
+    "1px solid rgba(0,0,0,0.05)",
+    3
+   ],
+   [
+    "1px solid rgba(209,232,255,0.4)",
+    1
+   ]
+  ],
+  "counts": {
+   "texts": 24,
+   "media": 8,
+   "bgImages": 12
+  },
+  "bigText": [
+   {
+    "tag": "h1",
+    "cls": "tt_h1",
+    "rect": [
+     80,
+     179,
+     1280,
+     66
+    ],
+    "text": "世界觀",
+    "font": "Noto Sans TC",
+    "size": 55,
+    "weight": "700",
+    "color": "#336ca5",
+    "ls": "normal",
+    "lh": "66px",
+    "tt": "none",
+    "style": "normal"
+   },
+   {
+    "tag": "em",
+    "cls": "",
+    "rect": [
+     120,
+     583,
+     44,
+     53
+    ],
+    "text": "琳",
+    "font": "Noto Sans TC",
+    "size": 44,
+    "weight": "400",
+    "color": "#ffffff",
+    "ls": "normal",
+    "lh": "52.8px",
+    "tt": "none",
+    "style": "normal"
+   },
+   {
+    "tag": "p",
+    "cls": "",
+    "rect": [
+     120,
+     652,
+     1200,
+     52
+    ],
+    "text": "老師，在這裡可以確認學園城市的簡介。",
+    "font": "Noto Sans TC",
+    "size": 24,
+    "weight": "400",
+    "color": "#ffffff",
+    "ls": "normal",
+    "lh": "normal",
+    "tt": "none",
+    "style": "normal"
+   }
+  ],
+  "cssVars": 2
+ },
+ "nexon-students": {
+  "name": "nexon-students",
+  "url": "https://bluearchive.nexon.com/home",
+  "title": "蔚藍檔案",
+  "scroll": {
+   "y": 0,
+   "h": 1080,
+   "vw": 1440,
+   "vh": 900
+  },
+  "fonts": [
+   [
+    "Noto Sans TC",
+    26
+   ]
+  ],
+  "fontSizes": [
+   [
+    "20px/400",
+    6
+   ],
+   [
+    "18px/400",
+    5
+   ],
+   [
+    "0px/400",
+    4
+   ],
+   [
+    "16px/400",
+    2
+   ],
+   [
+    "13px/400",
+    2
+   ],
+   [
+    "0px/700",
+    1
+   ],
+   [
+    "16px/500",
+    1
+   ],
+   [
+    "44px/400",
+    1
+   ],
+   [
+    "24px/400",
+    1
+   ],
+   [
+    "55px/700",
+    1
+   ],
+   [
+    "12px/500",
+    1
+   ],
+   [
+    "13px/600",
+    1
+   ]
+  ],
+  "weights": [
+   [
+    "400",
+    21
+   ],
+   [
+    "500",
+    2
+   ],
+   [
+    "700",
+    2
+   ],
+   [
+    "600",
+    1
+   ]
+  ],
+  "textColors": [
+   [
+    "#000000",
+    5
+   ],
+   [
+    "#99d1fa",
+    5
+   ],
+   [
+    "#ffffff",
+    4
+   ],
+   [
+    "rgba(0,0,0,0.6)",
+    3
+   ],
+   [
+    "rgba(0,0,0,0.7)",
+    3
+   ],
+   [
+    "#336ca5",
+    2
+   ],
+   [
+    "rgba(0,0,0,0.5)",
+    2
+   ],
+   [
+    "rgba(0,0,0,0.87)",
+    1
+   ],
+   [
+    "#00365c",
+    1
+   ]
+  ],
+  "bgColors": [
+   [
+    "#ffffff",
+    7
+   ],
+   [
+    "#99d1fa",
+    1
+   ]
+  ],
+  "radii": [
+   [
+    "2px",
+    3
+   ],
+   [
+    "6px",
+    1
+   ]
+  ],
+  "shadows": [],
+  "borders": [
+   [
+    "1px solid rgba(0,0,0,0.05)",
+    3
+   ],
+   [
+    "1px solid rgba(209,232,255,0.4)",
+    1
+   ]
+  ],
+  "counts": {
+   "texts": 26,
+   "media": 8,
+   "bgImages": 15
+  },
+  "bigText": [
+   {
+    "tag": "h1",
+    "cls": "tt_h1",
+    "rect": [
+     80,
+     179,
+     1280,
+     66
+    ],
+    "text": "學生名冊",
+    "font": "Noto Sans TC",
+    "size": 55,
+    "weight": "700",
+    "color": "#336ca5",
+    "ls": "normal",
+    "lh": "66px",
+    "tt": "none",
+    "style": "normal"
+   },
+   {
+    "tag": "em",
+    "cls": "",
+    "rect": [
+     120,
+     583,
+     44,
+     53
+    ],
+    "text": "琳",
+    "font": "Noto Sans TC",
+    "size": 44,
+    "weight": "400",
+    "color": "#ffffff",
+    "ls": "normal",
+    "lh": "52.8px",
+    "tt": "none",
+    "style": "normal"
+   },
+   {
+    "tag": "p",
+    "cls": "",
+    "rect": [
+     120,
+     652,
+     1200,
+     52
+    ],
+    "text": "老師，在這裡可以確認學園城市的簡介。",
+    "font": "Noto Sans TC",
+    "size": 24,
+    "weight": "400",
+    "color": "#ffffff",
+    "ls": "normal",
+    "lh": "normal",
+    "tt": "none",
+    "style": "normal"
+   }
+  ],
+  "cssVars": 2
+ },
+ "nexon-student-detail": {
+  "name": "nexon-student-detail",
+  "url": "https://bluearchive.nexon.com/home",
+  "title": "蔚藍檔案",
+  "scroll": {
+   "y": 0,
+   "h": 1080,
+   "vw": 1440,
+   "vh": 900
+  },
+  "fonts": [
+   [
+    "Noto Sans TC",
+    31
+   ],
+   [
+    "Noto Sans JP",
+    1
+   ]
+  ],
+  "fontSizes": [
+   [
+    "0px/400",
+    8
+   ],
+   [
+    "18px/400",
+    5
+   ],
+   [
+    "14px/400",
+    5
+   ],
+   [
+    "20px/400",
+    3
+   ],
+   [
+    "16px/400",
+    2
+   ],
+   [
+    "55px/700",
+    2
+   ],
+   [
+    "13px/400",
+    2
+   ],
+   [
+    "0px/700",
+    1
+   ],
+   [
+    "16px/500",
+    1
+   ],
+   [
+    "30px/400",
+    1
+   ],
+   [
+    "12px/500",
+    1
+   ],
+   [
+    "13px/600",
+    1
+   ]
+  ],
+  "weights": [
+   [
+    "400",
+    26
+   ],
+   [
+    "700",
+    3
+   ],
+   [
+    "500",
+    2
+   ],
+   [
+    "600",
+    1
+   ]
+  ],
+  "textColors": [
+   [
+    "#000000",
+    9
+   ],
+   [
+    "#596e83",
+    5
+   ],
+   [
+    "#336ca5",
+    4
+   ],
+   [
+    "rgba(0,0,0,0.6)",
+    3
+   ],
+   [
+    "rgba(0,0,0,0.7)",
+    3
+   ],
+   [
+    "#ffffff",
+    2
+   ],
+   [
+    "rgba(0,0,0,0.5)",
+    2
+   ],
+   [
+    "#00365c",
+    2
+   ],
+   [
+    "rgba(0,0,0,0.87)",
+    1
+   ],
+   [
+    "#00a1e9",
+    1
+   ]
+  ],
+  "bgColors": [
+   [
+    "#ffffff",
+    3
+   ],
+   [
+    "#99d1fa",
+    1
+   ]
+  ],
+  "radii": [
+   [
+    "2px",
+    3
+   ],
+   [
+    "6px",
+    1
+   ]
+  ],
+  "shadows": [],
+  "borders": [
+   [
+    "1px solid rgba(0,0,0,0.05)",
+    3
+   ]
+  ],
+  "counts": {
+   "texts": 32,
+   "media": 26,
+   "bgImages": 13
+  },
+  "bigText": [
+   {
+    "tag": "h1",
+    "cls": "tt_h1",
+    "rect": [
+     187,
+     149,
+     1067,
+     55
+    ],
+    "text": "學生名冊",
+    "font": "Noto Sans TC",
+    "size": 55,
+    "weight": "700",
+    "color": "#336ca5",
+    "ls": "normal",
+    "lh": "66px",
+    "tt": "none",
+    "style": "normal"
+   },
+   {
+    "tag": "span",
+    "cls": "",
+    "rect": [
+     563,
+     331,
+     92,
+     55
+    ],
+    "text": "白子",
+    "font": "Noto Sans TC",
+    "size": 55,
+    "weight": "700",
+    "color": "#00365c",
+    "ls": "normal",
+    "lh": "66px",
+    "tt": "none",
+    "style": "normal"
+   },
+   {
+    "tag": "em",
+    "cls": "",
+    "rect": [
+     663,
+     355,
+     109,
+     25
+    ],
+    "text": "SHIROKO",
+    "font": "Noto Sans TC",
+    "size": 30,
+    "weight": "400",
+    "color": "#00a1e9",
+    "ls": "normal",
+    "lh": "30px",
+    "tt": "none",
+    "style": "normal"
+   }
+  ],
+  "cssVars": 2
+ },
+ "nexon-videos": {
+  "name": "nexon-videos",
+  "url": "https://bluearchive.nexon.com/home",
+  "title": "蔚藍檔案",
+  "scroll": {
+   "y": 0,
+   "h": 1080,
+   "vw": 1440,
+   "vh": 900
+  },
+  "fonts": [
+   [
+    "Noto Sans TC",
+    22
+   ]
+  ],
+  "fontSizes": [
+   [
+    "18px/400",
+    8
+   ],
+   [
+    "0px/400",
+    4
+   ],
+   [
+    "16px/400",
+    2
+   ],
+   [
+    "13px/400",
+    2
+   ],
+   [
+    "0px/700",
+    1
+   ],
+   [
+    "16px/500",
+    1
+   ],
+   [
+    "20px/400",
+    1
+   ],
+   [
+    "55px/700",
+    1
+   ],
+   [
+    "12px/500",
+    1
+   ],
+   [
+    "13px/600",
+    1
+   ]
+  ],
+  "weights": [
+   [
+    "400",
+    17
+   ],
+   [
+    "500",
+    2
+   ],
+   [
+    "700",
+    2
+   ],
+   [
+    "600",
+    1
+   ]
+  ],
+  "textColors": [
+   [
+    "#000000",
+    5
+   ],
+   [
+    "#ffffff",
+    5
+   ],
+   [
+    "rgba(0,0,0,0.7)",
+    4
+   ],
+   [
+    "rgba(0,0,0,0.6)",
+    3
+   ],
+   [
+    "rgba(0,0,0,0.5)",
+    2
+   ],
+   [
+    "#336ca5",
+    1
+   ],
+   [
+    "rgba(0,0,0,0.87)",
+    1
+   ],
+   [
+    "#99d1fa",
+    1
+   ]
+  ],
+  "bgColors": [
+   [
+    "#ffffff",
+    8
+   ],
+   [
+    "#99d1fa",
+    1
+   ]
+  ],
+  "radii": [
+   [
+    "2px",
+    3
+   ],
+   [
+    "6px",
+    1
+   ],
+   [
+    "4px",
+    1
+   ]
+  ],
+  "shadows": [],
+  "borders": [
+   [
+    "1px solid rgba(0,0,0,0.05)",
+    3
+   ],
+   [
+    "1px solid rgba(255,255,255,0.4)",
+    1
+   ]
+  ],
+  "counts": {
+   "texts": 22,
+   "media": 15,
+   "bgImages": 13
+  },
+  "bigText": [
+   {
+    "tag": "h1",
+    "cls": "tt_h1",
+    "rect": [
+     80,
+     179,
+     1280,
+     66
+    ],
+    "text": "影片",
+    "font": "Noto Sans TC",
+    "size": 55,
+    "weight": "700",
+    "color": "#ffffff",
+    "ls": "normal",
+    "lh": "66px",
+    "tt": "none",
+    "style": "normal"
+   }
+  ],
+  "cssVars": 2
+ },
+ "nexon-gallery": {
+  "name": "nexon-gallery",
+  "url": "https://bluearchive.nexon.com/home",
+  "title": "蔚藍檔案",
+  "scroll": {
+   "y": 0,
+   "h": 1080,
+   "vw": 1440,
+   "vh": 900
+  },
+  "fonts": [
+   [
+    "Noto Sans TC",
+    20
+   ]
+  ],
+  "fontSizes": [
+   [
+    "18px/400",
+    6
+   ],
+   [
+    "0px/400",
+    4
+   ],
+   [
+    "16px/400",
+    2
+   ],
+   [
+    "13px/400",
+    2
+   ],
+   [
+    "0px/700",
+    1
+   ],
+   [
+    "16px/500",
+    1
+   ],
+   [
+    "20px/400",
+    1
+   ],
+   [
+    "55px/700",
+    1
+   ],
+   [
+    "12px/500",
+    1
+   ],
+   [
+    "13px/600",
+    1
+   ]
+  ],
+  "weights": [
+   [
+    "400",
+    15
+   ],
+   [
+    "500",
+    2
+   ],
+   [
+    "700",
+    2
+   ],
+   [
+    "600",
+    1
+   ]
+  ],
+  "textColors": [
+   [
+    "#000000",
+    5
+   ],
+   [
+    "#ffffff",
+    4
+   ],
+   [
+    "rgba(0,0,0,0.7)",
+    4
+   ],
+   [
+    "rgba(0,0,0,0.6)",
+    3
+   ],
+   [
+    "rgba(0,0,0,0.5)",
+    2
+   ],
+   [
+    "#336ca5",
+    1
+   ],
+   [
+    "rgba(0,0,0,0.87)",
+    1
+   ]
+  ],
+  "bgColors": [
+   [
+    "#ffffff",
+    7
+   ],
+   [
+    "#99d1fa",
+    1
+   ]
+  ],
+  "radii": [
+   [
+    "2px",
+    3
+   ],
+   [
+    "6px",
+    1
+   ]
+  ],
+  "shadows": [],
+  "borders": [
+   [
+    "1px solid rgba(0,0,0,0.05)",
+    3
+   ]
+  ],
+  "counts": {
+   "texts": 20,
+   "media": 13,
+   "bgImages": 12
+  },
+  "bigText": [
+   {
+    "tag": "h1",
+    "cls": "tt_h1",
+    "rect": [
+     80,
+     179,
+     1280,
+     66
+    ],
+    "text": "插圖",
+    "font": "Noto Sans TC",
+    "size": 55,
+    "weight": "700",
+    "color": "#ffffff",
+    "ls": "normal",
+    "lh": "66px",
+    "tt": "none",
+    "style": "normal"
+   }
+  ],
+  "cssVars": 2
+ },
+ "nexon-community": {
+  "name": "nexon-community",
+  "url": "https://bluearchive.nexon.com/home",
+  "title": "蔚藍檔案",
+  "scroll": {
+   "y": 0,
+   "h": 1080,
+   "vw": 1440,
+   "vh": 900
+  },
+  "fonts": [
+   [
+    "Noto Sans TC",
+    16
+   ]
+  ],
+  "fontSizes": [
+   [
+    "18px/400",
+    4
+   ],
+   [
+    "0px/400",
+    4
+   ],
+   [
+    "13px/400",
+    2
+   ],
+   [
+    "0px/700",
+    1
+   ],
+   [
+    "16px/500",
+    1
+   ],
+   [
+    "20px/400",
+    1
+   ],
+   [
+    "55px/700",
+    1
+   ],
+   [
+    "12px/500",
+    1
+   ],
+   [
+    "13px/600",
+    1
+   ]
+  ],
+  "weights": [
+   [
+    "400",
+    11
+   ],
+   [
+    "500",
+    2
+   ],
+   [
+    "700",
+    2
+   ],
+   [
+    "600",
+    1
+   ]
+  ],
+  "textColors": [
+   [
+    "#000000",
+    5
+   ],
+   [
+    "rgba(0,0,0,0.6)",
+    3
+   ],
+   [
+    "rgba(0,0,0,0.7)",
+    3
+   ],
+   [
+    "#336ca5",
+    2
+   ],
+   [
+    "#ffffff",
+    2
+   ],
+   [
+    "rgba(0,0,0,0.5)",
+    1
+   ]
+  ],
+  "bgColors": [
+   [
+    "#ffffff",
+    2
+   ],
+   [
+    "#99d1fa",
+    1
+   ]
+  ],
+  "radii": [
+   [
+    "2px",
+    3
+   ],
+   [
+    "6px",
+    1
+   ]
+  ],
+  "shadows": [],
+  "borders": [
+   [
+    "1px solid rgba(0,0,0,0.05)",
+    3
+   ]
+  ],
+  "counts": {
+   "texts": 16,
+   "media": 18,
+   "bgImages": 11
+  },
+  "bigText": [
+   {
+    "tag": "h1",
+    "cls": "tt_h",
+    "rect": [
+     80,
+     171,
+     1280,
+     66
+    ],
+    "text": "社群",
+    "font": "Noto Sans TC",
+    "size": 55,
+    "weight": "700",
+    "color": "#336ca5",
+    "ls": "normal",
+    "lh": "66px",
+    "tt": "none",
+    "style": "normal"
+   }
+  ],
+  "cssVars": 2
+ }
+}

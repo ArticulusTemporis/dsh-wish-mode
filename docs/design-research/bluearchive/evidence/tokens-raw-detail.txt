@@ -1,0 +1,77 @@
+﻿CN HOME HEADER
+{"cls":"header","rect":[0,0,1440,116],"font":"\"Times New Roman\"","size":"22.5px","weight":"400","color":"rgb(0, 0, 0)","bg":"rgba(0, 0, 0, 0)","pos":"absolute"}
+{"cls":"logo","rect":[56,29,169,88],"font":"\"Times New Roman\"","size":"22.5px","weight":"400","color":"rgb(0, 0, 0)","bg":"rgba(0, 0, 0, 0)","pos":"absolute"}
+{"cls":"logo","rect":[56,29,169,88],"font":"\"Times New Roman\"","size":"22.5px","weight":"400","color":"rgb(0, 0, 0)","bg":"rgba(0, 0, 0, 0)","pos":"static"}
+{"cls":"nav default-cursor active css-cursor-hover-enabled","rect":[705,50,31,16],"font":"FZLanTYJW_Cu","size":"13.5px","weight":"400","color":"rgb(33, 187, 255)","bg":"rgba(0, 0, 0, 0)","pos":"static"}
+{"cls":"nav default-cursor css-cursor-hover-enabled","rect":[811,50,31,16],"font":"FZLanTYJW_Cu","size":"13.5px","weight":"400","color":"rgb(255, 255, 255)","bg":"rgba(0, 0, 0, 0)","pos":"static"}
+{"cls":"nav default-cursor css-cursor-hover-enabled","rect":[917,50,31,16],"font":"FZLanTYJW_Cu","size":"13.5px","weight":"400","color":"rgb(255, 255, 255)","bg":"rgba(0, 0, 0, 0)","pos":"static"}
+{"cls":"nav default-cursor css-cursor-hover-enabled","rect":[1022,50,31,16],"font":"FZLanTYJW_Cu","size":"13.5px","weight":"400","color":"rgb(255, 255, 255)","bg":"rgba(0, 0, 0, 0)","pos":"static"}
+{"cls":"nav default-cursor css-cursor-hover-enabled","rect":[1128,50,31,16],"font":"FZLanTYJW_Cu","size":"13.5px","weight":"400","color":"rgb(255, 255, 255)","bg":"rgba(0, 0, 0, 0)","pos":"static"}
+{"cls":"button css-cursor-hover-enabled","rect":[1260,41,29,29],"font":"\"Times New Roman\"","size":"22.5px","weight":"400","color":"rgb(0, 0, 0)","bg":"rgba(0, 0, 0, 0)","pos":"relative"}
+{"cls":"button css-cursor-hover-enabled","rect":[1303,41,29,29],"font":"\"Times New Roman\"","size":"22.5px","weight":"400","color":"rgb(0, 0, 238)","bg":"rgba(0, 0, 0, 0)","pos":"relative"}
+{"cls":"button css-cursor-hover-enabled","rect":[1346,41,29,29],"font":"\"Times New Roman\"","size":"22.5px","weight":"400","color":"rgb(0, 0, 0)","bg":"rgba(0, 0, 0, 0)","pos":"relative"}
+{"cls":"scroll","rect":[0,857,376,14],"font":"\"Times New Roman\"","size":"22.5px","weight":"400","color":"rgb(0, 0, 0)","bg":"rgba(0, 0, 0, 0)","pos":"absolute"}
+{"cls":"age-card","rect":[49,732,79,102],"font":"\"Times New Roman\"","size":"22.5px","weight":"400","color":"rgb(0, 0, 0)","bg":"rgba(0, 0, 0, 0)","pos":"fixed"}
+{"cls":"age-card","rect":[0,0,0,0],"font":"\"Times New Roman\"","size":"22.5px","weight":"400","color":"rgb(0, 0, 0)","bg":"rgba(0, 0, 0, 0)","pos":"fixed"}
+{"cls":"pagination swiper-pagination-fraction swiper-pagination-horizontal","rect":[62,879,1440,14],"font":"junegull_rg","size":"12px","weight":"400","color":"rgb(178, 180, 184)","bg":"rgba(0, 0, 0, 0)","pos":"absolute"}
+
+CN NEWS HEADER
+{"cls":"header","rect":[0,0,1440,116],"font":"\"Times New Roman\"","size":"22.5px","weight":"400","color":"rgb(0, 0, 0)","bg":"rgba(0, 0, 0, 0)","filter":"none"}
+{"cls":"logo","rect":[56,29,169,88],"font":"\"Times New Roman\"","size":"22.5px","weight":"400","color":"rgb(0, 0, 0)","bg":"rgba(0, 0, 0, 0)","filter":"none"}
+{"cls":"logo","rect":[56,29,169,88],"font":"\"Times New Roman\"","size":"22.5px","weight":"400","color":"rgb(0, 0, 0)","bg":"rgba(0, 0, 0, 0)","filter":"none"}
+{"cls":"nav default-cursor another","rect":[705,50,31,16],"font":"FZLanTYJW_Cu","size":"13.5px","weight":"400","color":"rgb(102, 102, 102)","bg":"rgba(0, 0, 0, 0)","filter":"none"}
+{"cls":"nav default-cursor active another","rect":[811,50,31,16],"font":"FZLanTYJW_Cu","size":"13.5px","weight":"400","color":"rgb(33, 187, 255)","bg":"rgba(0, 0, 0, 0)","filter":"none"}
+{"cls":"nav default-cursor another","rect":[917,50,31,16],"font":"FZLanTYJW_Cu","size":"13.5px","weight":"400","color":"rgb(102, 102, 102)","bg":"rgba(0, 0, 0, 0)","filter":"none"}
+{"cls":"nav default-cursor another","rect":[1022,50,31,16],"font":"FZLanTYJW_Cu","size":"13.5px","weight":"400","color":"rgb(102, 102, 102)","bg":"rgba(0, 0, 0, 0)","filter":"none"}
+{"cls":"nav default-cursor another","rect":[1128,50,31,16],"font":"FZLanTYJW_Cu","size":"13.5px","weight":"400","color":"rgb(102, 102, 102)","bg":"rgba(0, 0, 0, 0)","filter":"none"}
+{"cls":"button css-cursor-hover-enabled","rect":[1260,41,29,29],"font":"\"Times New Roman\"","size":"22.5px","weight":"400","color":"rgb(0, 0, 0)","bg":"rgba(0, 0, 0, 0)","filter":"none"}
+{"cls":"button css-cursor-hover-enabled","rect":[1303,41,29,29],"font":"\"Times New Roman\"","size":"22.5px","weight":"400","color":"rgb(0, 0, 238)","bg":"rgba(0, 0, 0, 0)","filter":"none"}
+{"cls":"button css-cursor-hover-enabled","rect":[1346,41,29,29],"font":"\"Times New Roman\"","size":"22.5px","weight":"400","color":"rgb(0, 0, 0)","bg":"rgba(0, 0, 0, 0)","filter":"none"}
+
+NEXON HEADER
+{"tag":"DIV","cls":"header_wrap load","text":"Blue Archive 遊戲介紹 媒體 社群 使用禮券 登","rect":[0,0,1440,86],"font":"\"Noto Sans TC\"","size":"16px","weight":"400","color":"rgb(0, 0, 0)","bg":"rgb(255, 255, 255)"}
+{"tag":"H1","cls":"logo","text":"Blue Archive","rect":[24,13,106,50],"font":"\"Noto Sans TC\"","size":"16px","weight":"700","color":"rgb(0, 0, 0)","bg":"rgba(0, 0, 0, 0)"}
+{"tag":"UL","cls":"menu","text":"遊戲介紹 媒體 社群 使用禮券","rect":[178,32,435,30],"font":"\"Noto Sans TC\"","size":"16px","weight":"400","color":"rgb(0, 0, 0)","bg":"rgba(0, 0, 0, 0)"}
+{"tag":"A","cls":"","text":"遊戲介紹","rect":[203,33,72,26],"font":"\"Noto Sans TC\"","size":"18px","weight":"400","color":"rgba(0, 0, 0, 0.6)","bg":"rgba(0, 0, 0, 0)"}
+{"tag":"A","cls":"","text":"媒體","rect":[325,33,36,26],"font":"\"Noto Sans TC\"","size":"18px","weight":"400","color":"rgba(0, 0, 0, 0.6)","bg":"rgba(0, 0, 0, 0)"}
+{"tag":"A","cls":"","text":"社群","rect":[411,33,36,26],"font":"\"Noto Sans TC\"","size":"18px","weight":"400","color":"rgba(0, 0, 0, 0.6)","bg":"rgba(0, 0, 0, 0)"}
+{"tag":"A","cls":"","text":"使用禮券","rect":[497,33,91,26],"font":"\"Noto Sans TC\"","size":"18px","weight":"400","color":"rgba(0, 0, 0, 0.6)","bg":"rgba(0, 0, 0, 0)"}
+{"tag":"DIV","cls":"footer","text":"© 2021 NEXON Korea Corp. & NEX","rect":[0,808,1440,92],"font":"\"Noto Sans TC\"","size":"16px","weight":"400","color":"rgb(0, 0, 0)","bg":"rgb(255, 255, 255)"}
+
+CN PROFILE DETAIL
+13.5px w400 FZLanTYJW_Cu rgb(102, 102, 102) ls=normal [705,50,31,16] "首 页"
+13.5px w400 FZLanTYJW_Cu rgb(102, 102, 102) ls=normal [811,50,31,16] "快 讯"
+13.5px w400 FZLanTYJW_Cu rgb(102, 102, 102) ls=normal [917,50,31,16] "设 定"
+13.5px w400 FZLanTYJW_Cu rgb(33, 187, 255) ls=normal [1022,50,31,16] "档 案"
+13.5px w400 FZLanTYJW_Cu rgb(102, 102, 102) ls=normal [1128,50,31,16] "图 集"
+10.5px w400 Gilroy-ExtraBold rgb(175, 177, 181) ls=normal [338,857,38,13] "SCROLL"
+49.5px w400 FZLanTYJW_Cu rgb(255, 255, 255) ls=normal [1168,248,198,57] "基沃托斯"
+33px w400 FZLanTYJW_Cu rgb(255, 255, 255) ls=normal [962,305,404,39] "WELCOME TO KIVOTOS!"
+10.5px w400 SourceHanSansCN-Bold rgb(216, 216, 216) ls=normal [1301,610,63,15] "扫码下载游戏"
+9px w400 SourceHanSansCN-Regular rgb(255, 255, 255) ls=normal [962,654,289,14] "为了维护未成年人的健康上网环境，本游戏暂不支持18岁以下的用户游玩"
+13.5px w400 FZLanTYJW_Cu rgb(106, 106, 106) ls=normal [19,292,27,16] "公告"
+13.5px w400 FZLanTYJW_Cu rgb(106, 106, 106) ls=normal [76,292,27,16] "活动"
+12.75px w400 FZLanTYJW_Cu rgb(105, 105, 105) ls=normal [-312,391,413,14] "魔法少女Heavy Caliber～"
+12.75px w400 FZLanTYJW_Cu rgb(105, 105, 105) ls=normal [-312,472,413,14] "【预告】限时招募：玲纱（魔法）"
+12.75px w400 FZLanTYJW_Cu rgb(105, 105, 105) ls=normal [-312,553,413,14] "【预告】限时招募：铃美（魔法）"
+12.75px w400 FZLanTYJW_Cu rgb(105, 105, 105) ls=normal [-312,633,413,14] "【预告】限时招募：皋月"
+100.5px w700 TVPS-Vain-Capital-2 rgb(18, 137, 249) ls=normal [-8,247,473,108] "kivotos"
+23.25px w400 TVPS-Vain-Capital-2 rgb(43, 43, 43) ls=normal [77,483,229,23] "Abydos Academy"
+24.75px w400 xhy rgb(43, 43, 43) ls=43.5px [33,506,317,25] "阿拜多斯"
+12.75px w400 SourceHanSansCN-Regular rgb(43, 43, 43) ls=normal [-26,554,434,57] "阿拜多斯曾经面积广阔、人口众多，但随着来源不明的沙尘暴在区域内席卷，大部分土地都"
+61.5px w400 TVPS-Vain-Capital-2 rgb(18, 137, 249) ls=normal [-255,797,266,66] "Abydos"
+61.5px w400 TVPS-Vain-Capital-2 rgb(227, 227, 227) ls=normal [108,797,313,66] "Gehenna"
+61.5px w400 TVPS-Vain-Capital-2 rgb(227, 227, 227) ls=normal [518,797,251,66] "Trinity"
+61.5px w400 TVPS-Vain-Capital-2 rgb(227, 227, 227) ls=normal [867,797,402,66] "Millennium"
+61.5px w400 TVPS-Vain-Capital-2 rgb(227, 227, 227) ls=normal [1367,797,415,66] "Hyakkiyako"
+64.5px w400 TVPS-Vain-Capital-2 rgb(18, 137, 249) ls=normal [266,267,298,70] "SHIROKO"
+45.75px w400 SourceHanSansCN-Heavy rgb(63, 63, 63) ls=normal [318,338,183,68] "砂狼白子"
+15.75px w400 SourceHanSansCN-Normal rgb(41, 41, 44) ls=normal [291,455,32,16] "日配"
+15.75px w400 SourceHanSansCN-Normal rgb(41, 41, 44) ls=normal [335,455,47,16] "小仓唯"
+15.75px w400 SourceHanSansCN-Normal rgb(41, 41, 44) ls=normal [427,455,32,16] "中配"
+15.75px w400 SourceHanSansCN-Normal rgb(41, 41, 44) ls=normal [470,455,47,16] "安雪璃"
+15px w400 SourceHanSansCN-Normal rgb(41, 41, 44) ls=normal [331,537,60,15] "阿拜多斯"
+15px w400 SourceHanSansCN-Normal rgb(41, 41, 44) ls=normal [331,577,75,15] "对策委员会"
+15px w400 SourceHanSansCN-Normal rgb(41, 41, 44) ls=normal [331,618,55,15] "5月16日"
+12px w400 Gilroy-Light rgb(71, 73, 79) ls=normal [1251,823,77,28] "Sunaookami Shiroko"
+

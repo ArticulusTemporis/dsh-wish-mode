@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="星界观象台：深蓝星图中的金色浑天仪与 3×3 星座节点组成的魔法工作台">
+  <defs>
+    <radialGradient id="aSky" cx=".5" cy=".48" r=".78"><stop offset="0" stop-color="#174170"/><stop offset=".55" stop-color="#0b2449"/><stop offset="1" stop-color="#050e26"/></radialGradient>
+    <radialGradient id="aGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#8bdcff" stop-opacity=".24"/><stop offset="1" stop-color="#8bdcff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="aGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0bd"/><stop offset=".5" stop-color="#d9aa54"/><stop offset="1" stop-color="#8d6a2c"/></linearGradient>
+    <filter id="aBlur"><feGaussianBlur stdDeviation="10"/></filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#aSky)"/>
+  <!-- concentric chart circles -->
+  <g fill="none" stroke="#c7dffc" opacity=".23">
+    <circle cx="400" cy="300" r="246" stroke-width="1"/><circle cx="400" cy="300" r="218" stroke-width=".7" stroke-dasharray="2 9"/>
+    <circle cx="400" cy="300" r="170" stroke-width="1"/><circle cx="400" cy="300" r="122" stroke-width=".7" stroke-dasharray="3 7"/>
+  </g>
+  <g stroke="#d8b26a" stroke-width="1.3" opacity=".55">
+    <path d="M400 54 L400 546"/><path d="M154 300 L646 300"/><path d="M226 126 L574 474"/><path d="M574 126 L226 474"/>
+  </g>
+  <!-- corner art deco -->
+  <g fill="none" stroke="url(#aGold)" stroke-width="2" opacity=".8">
+    <path d="M26 26 H126 M26 26 V126"/><path d="M774 26 H674 M774 26 V126"/><path d="M26 574 H126 M26 574 V474"/><path d="M774 574 H674 M774 574 V474"/>
+    <path d="M40 40 H96 M40 40 V96" stroke-width="1"/><path d="M760 40 H704 M760 40 V96" stroke-width="1"/>
+  </g>
+  <!-- stars -->
+  <g fill="#e8f3ff">
+    <circle cx="94" cy="162" r="2"/><circle cx="156" cy="84" r="1.4"/><circle cx="262" cy="115" r="1.7"/><circle cx="344" cy="72" r="1.2"/>
+    <circle cx="486" cy="102" r="1.7"/><circle cx="590" cy="78" r="1.4"/><circle cx="690" cy="186" r="2"/><circle cx="722" cy="412" r="1.4"/>
+    <circle cx="594" cy="498" r="1.5"/><circle cx="480" cy="521" r="1.2"/><circle cx="246" cy="518" r="1.5"/><circle cx="110" cy="430" r="1.3"/>
+    <circle cx="288" cy="216" r="1"/><circle cx="531" cy="404" r="1"/><circle cx="530" cy="172" r="1.2"/><circle cx="298" cy="402" r="1"/>
+  </g>
+  <g fill="#bde8ff" opacity=".8">
+    <path d="M94 147 L99 159 L111 162 L99 165 L94 179 L89 165 L77 162 L89 159 Z"/>
+    <path d="M690 171 L694 182 L705 186 L694 190 L690 201 L686 190 L675 186 L686 182 Z"/>
+    <path d="M242 500 L246 511 L257 515 L246 519 L242 530 L238 519 L227 515 L238 511 Z"/>
+  </g>
+  <circle cx="400" cy="300" r="260" fill="url(#aGlow)"/>
+  <!-- floating platform -->
+  <g>
+    <ellipse cx="400" cy="412" rx="210" ry="46" fill="#071329" opacity=".8"/>
+    <ellipse cx="400" cy="399" rx="190" ry="39" fill="#102b57" stroke="url(#aGold)" stroke-width="3"/>
+    <ellipse cx="400" cy="391" rx="170" ry="32" fill="#0b2146" stroke="#d9b268" stroke-width="1.3" stroke-dasharray="5 6"/>
+    <g stroke="#d4ad64" stroke-width="4" stroke-linecap="round">
+      <path d="M269 414 L242 472"/><path d="M531 414 L558 472"/><path d="M354 431 L334 490"/><path d="M446 431 L466 490"/>
+    </g>
+    <g stroke="#f7dc98" stroke-width="2" fill="none">
+      <path d="M270 426 Q400 482 530 426" stroke-dasharray="2 8"/><path d="M400 404 L400 468" opacity=".5"/>
+    </g>
+  </g>
+  <!-- constellation 3x3 -->
+  <g stroke="#bbeeff" stroke-width="2" fill="none" opacity=".9">
+    <path d="M303 309 L400 291 L497 309 L303 356 L400 338 L497 356 L303 405 L400 387 L497 405"/>
+    <path d="M303 309 L303 356 L303 405"/><path d="M400 291 L400 338 L400 387"/><path d="M497 309 L497 356 L497 405"/>
+    <path d="M303 309 L400 291 L497 309"/><path d="M303 356 L400 338 L497 356"/><path d="M303 405 L400 387 L497 405"/>
+  </g>
+  <g fill="#f7e3a7" stroke="#091a36" stroke-width="2">
+    <circle cx="303" cy="309" r="10"/><circle cx="400" cy="291" r="12"/><circle cx="497" cy="309" r="10"/>
+    <circle cx="303" cy="356" r="11"/><circle cx="400" cy="338" r="14"/><circle cx="497" cy="356" r="11"/>
+    <circle cx="303" cy="405" r="10"/><circle cx="400" cy="387" r="12"/><circle cx="497" cy="405" r="10"/>
+  </g>
+  <g fill="#bdf0ff"><circle cx="303" cy="309" r="3"/><circle cx="400" cy="291" r="4"/><circle cx="497" cy="309" r="3"/><circle cx="303" cy="356" r="3.5"/><circle cx="400" cy="338" r="5"/><circle cx="497" cy="356" r="3.5"/><circle cx="303" cy="405" r="3"/><circle cx="400" cy="387" r="4"/><circle cx="497" cy="405" r="3"/></g>
+  <!-- armillary rings -->
+  <g fill="none" stroke="url(#aGold)" stroke-width="5" opacity=".9">
+    <ellipse cx="400" cy="298" rx="246" ry="83" transform="rotate(-18 400 298)"/>
+    <ellipse cx="400" cy="298" rx="246" ry="83" transform="rotate(52 400 298)" opacity=".55"/>
+    <ellipse cx="400" cy="298" rx="96" ry="246" transform="rotate(12 400 298)" opacity=".42"/>
+  </g>
+  <g fill="none" stroke="#173e76" stroke-width="1.3" opacity=".75">
+    <ellipse cx="400" cy="298" rx="246" ry="83" transform="rotate(-18 400 298)"/>
+    <ellipse cx="400" cy="298" rx="96" ry="246" transform="rotate(12 400 298)"/>
+  </g>
+  <!-- planets -->
+  <g>
+    <circle cx="618" cy="232" r="26" fill="#e6b862"/><circle cx="608" cy="223" r="7" fill="#f8df9f" opacity=".65"/><circle cx="630" cy="242" r="4" fill="#ad7e39" opacity=".7"/>
+    <ellipse cx="618" cy="232" rx="48" ry="11" fill="none" stroke="#e9d296" stroke-width="3" transform="rotate(-22 618 232)"/>
+    <circle cx="178" cy="365" r="18" fill="#83d8ff"/><circle cx="171" cy="359" r="5" fill="#d9f7ff" opacity=".75"/>
+    <path d="M130 363 Q178 342 224 362" fill="none" stroke="#a9dff3" stroke-width="1.2" stroke-dasharray="2 6"/>
+  </g>
+  <!-- side moon -->
+  <g transform="translate(105 139)">
+    <circle r="28" fill="#f7e6b0"/><circle cx="-11" cy="-5" r="26" fill="#0b2449"/>
+    <g fill="#f7e6b0"><circle cx="5" cy="2" r="2.6"/><circle cx="17" cy="-8" r="1.2"/></g>
+  </g>
+  <g fill="#9fd8ff" opacity=".8"><circle cx="334" cy="150" r="2.5"/><circle cx="600" cy="394" r="2.2"/><circle cx="500" cy="486" r="2"/><circle cx="212" cy="246" r="2"/></g>
+  <g fill="none" stroke="#9fd8ff" stroke-width="1" opacity=".5"><path d="M334 150 Q298 192 303 309"/><path d="M600 394 Q546 350 497 356"/></g>
+</svg>

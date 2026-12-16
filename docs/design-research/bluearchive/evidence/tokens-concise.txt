@@ -1,0 +1,128 @@
+﻿
+## cn-home
+fonts: FZLanTYJW_Cu:7 | junegull_rg:3 | Gilroy-ExtraBold:1 | FZLanTYJW_Xi:1 | SourceHanSansCN-Bold:1 | SourceHanSansCN-Regular:1
+sizes: 13.5px/400:5 | 12px/400:3 | 10.5px/400:2 | 49.5px/400:2 | 33px/400:1 | 9px/400:1
+textColors: #ffffff:9 | #b2b4b8:3 | #21bbff:1 | #d8d8d8:1
+bgColors: #ffffff:3
+radii: 
+shadows: 
+counts: {"texts":14,"media":15,"bgImages":0}
+bigText: 49.5px FZLanTYJW_Xi #ffffff "欢迎来到" [962,248,404,57]
+  49.5px FZLanTYJW_Cu #ffffff "基沃托斯" [1168,248,198,57]
+  33px FZLanTYJW_Cu #ffffff "WELCOME TO KIVOTOS!" [962,305,404,39]
+
+## cn-home-header (array 15)
+
+## cn-news
+fonts: FZLanTYJW_Cu:18 | junegull_rg:7 | Gilroy-ExtraBold:1
+sizes: 12.75px/400:13 | 13.5px/400:9 | 12px/400:3 | 10.5px/400:1
+textColors: #666666:4 | #ffffff:4 | #878787:4 | #696969:4 | #6a6a6a:3 | #b2b4b8:3 | #21bbff:1 | #afb1b5:1 | #1189f9:1 | #1289f9:1
+bgColors: #1189f9:5 | #7d7d7d:3 | #ffffff:2
+radii: 6.75px:4 | 50%:3 | 11.25px:1
+shadows: 
+counts: {"texts":26,"media":8,"bgImages":0}
+bigText: 
+
+## cn-news-header (array 11)
+
+## cn-setting
+fonts: FZLanTYJW_Cu:5 | TVPS-Vain-Capital-2:3 | junegull_rg:3 | Gilroy-ExtraBold:1 | SourceHanSansCN-Regular:1 | SourceHanSansCN-Bold:1
+sizes: 13.5px/400:5 | 12px/400:3 | 11.25px/400:2 | 10.5px/400:1 | 100.5px/700:1 | 21px/700:1 | 9.75px/400:1
+textColors: #666666:4 | #b2b4b8:3 | #1289f9:2 | #21bbff:1 | #afb1b5:1 | #e7e7e7:1 | #2b2b2b:1 | #d3d3d3:1
+bgColors: #7d7d7d:3
+radii: 
+shadows: 
+counts: {"texts":14,"media":6,"bgImages":0}
+bigText: 100.5px TVPS-Vain-Capital-2 #1289f9 "kivotos" [192,247,473,108]
+
+## cn-profile
+fonts: SourceHanSansCN-Normal:10 | FZLanTYJW_Cu:5 | TVPS-Vain-Capital-2:5 | junegull_rg:3 | Gilroy-ExtraBold:1 | SourceHanSansCN-Heavy:1 | Gilroy-Light:1
+sizes: 15px/400:6 | 13.5px/400:5 | 15.75px/400:4 | 12px/400:4 | 6px/400:3 | 10.5px/400:1 | 9.75px/400:1 | 64.5px/400:1 | 45.75px/400:1
+textColors: #29292c:13 | #666666:4 | #b2b4b8:3 | #21bbff:1 | #afb1b5:1 | #858585:1 | #1289f9:1 | #3f3f3f:1 | #47494f:1
+bgColors: #7d7d7d:3 | rgba(231,231,231,0.75):1
+radii: 
+shadows: 
+counts: {"texts":26,"media":30,"bgImages":0}
+bigText: 64.5px TVPS-Vain-Capital-2 #1289f9 "SHIROKO" [266,267,298,70]
+  45.75px SourceHanSansCN-Heavy #3f3f3f "砂狼白子" [318,338,183,68]
+
+## cn-profile-detail (array 35)
+
+## cn-gallery
+fonts: FZLanTYJW_Cu:5 | junegull_rg:3 | Gilroy-ExtraBold:1 | SourceHanSansCN-Regular:1
+sizes: 13.5px/400:5 | 12px/400:3 | 10.5px/400:1 | 14.25px/400:1
+textColors: #666666:4 | #b2b4b8:3 | #21bbff:1 | #afb1b5:1 | #1189f9:1
+bgColors: #7d7d7d:3 | rgba(231,231,231,0.75):1
+radii: 7.5px:2 | 37.5px:1 | 50%:1
+shadows: rgba(78, 78, 78, 0.54) 0px 0px 7.5px 0px:2
+counts: {"texts":10,"media":8,"bgImages":0}
+bigText: 
+
+## nexon-home
+fonts: Noto Sans TC:20 | Pretendard:12
+sizes: 16px/500:7 | 18px/400:4 | 0px/400:4 | 14px/600:4 | 13px/600:3 | 15.4px/700:2 | 14px/400:2 | 12px/400:2 | 13px/400:2 | 0px/700:1 | 12px/500:1
+textColors: #000000:11 | #ffffff:7 | rgba(0,0,0,0.6):4 | #111111:4 | rgba(0,0,0,0.7):3 | #3c3c3c:2 | rgba(0,0,0,0.5):1
+bgColors: #ffffff:10 | rgba(255,255,255,0.05):6 | rgba(128,128,128,0.1):4 | #000000:3 | rgba(255,255,255,0.5):2 | #99d1fa:1
+radii: 5px:10 | 4px:4 | 100%:4 | 50%:4 | 10px:3 | 2px:3 | 3px:2 | 6px:1
+shadows: rgba(0, 0, 0, 0.27) 0px 6px 9px 0px:4 | rgba(0, 0, 0, 0.35) 0px 14.565px 12.963px 0px:2
+counts: {"texts":32,"media":18,"bgImages":6}
+bigText: 
+
+## nexon-home-header (array 8)
+
+## nexon-world
+fonts: Noto Sans TC:24
+sizes: 18px/400:5 | 0px/400:4 | 20px/400:3 | 16px/400:2 | 13px/400:2 | 0px/700:1 | 16px/500:1 | 14px/400:1 | 44px/400:1 | 24px/400:1 | 55px/700:1 | 12px/500:1
+textColors: #000000:5 | #ffffff:4 | rgba(0,0,0,0.6):3 | rgba(0,0,0,0.7):3 | #336ca5:2 | #99d1fa:2 | rgba(0,0,0,0.87):2 | rgba(0,0,0,0.5):2 | #00365c:1
+bgColors: #ffffff:3 | #99d1fa:1
+radii: 2px:3 | 6px:1
+shadows: 
+counts: {"texts":24,"media":8,"bgImages":12}
+bigText: 55px Noto Sans TC #336ca5 "世界觀" [80,179,1280,66]
+  44px Noto Sans TC #ffffff "琳" [120,583,44,53]
+  24px Noto Sans TC #ffffff "老師，在這裡可以確認學園城市的簡介。" [120,652,1200,52]
+
+## nexon-students
+fonts: Noto Sans TC:26
+sizes: 20px/400:6 | 18px/400:5 | 0px/400:4 | 16px/400:2 | 13px/400:2 | 0px/700:1 | 16px/500:1 | 44px/400:1 | 24px/400:1 | 55px/700:1 | 12px/500:1 | 13px/600:1
+textColors: #000000:5 | #99d1fa:5 | #ffffff:4 | rgba(0,0,0,0.6):3 | rgba(0,0,0,0.7):3 | #336ca5:2 | rgba(0,0,0,0.5):2 | rgba(0,0,0,0.87):1 | #00365c:1
+bgColors: #ffffff:7 | #99d1fa:1
+radii: 2px:3 | 6px:1
+shadows: 
+counts: {"texts":26,"media":8,"bgImages":15}
+bigText: 55px Noto Sans TC #336ca5 "學生名冊" [80,179,1280,66]
+  44px Noto Sans TC #ffffff "琳" [120,583,44,53]
+  24px Noto Sans TC #ffffff "老師，在這裡可以確認學園城市的簡介。" [120,652,1200,52]
+
+## nexon-student-detail 
+
+## nexon-videos
+fonts: Noto Sans TC:22
+sizes: 18px/400:8 | 0px/400:4 | 16px/400:2 | 13px/400:2 | 0px/700:1 | 16px/500:1 | 20px/400:1 | 55px/700:1 | 12px/500:1 | 13px/600:1
+textColors: #000000:5 | #ffffff:5 | rgba(0,0,0,0.7):4 | rgba(0,0,0,0.6):3 | rgba(0,0,0,0.5):2 | #336ca5:1 | rgba(0,0,0,0.87):1 | #99d1fa:1
+bgColors: #ffffff:8 | #99d1fa:1
+radii: 2px:3 | 6px:1 | 4px:1
+shadows: 
+counts: {"texts":22,"media":15,"bgImages":13}
+bigText: 55px Noto Sans TC #ffffff "影片" [80,179,1280,66]
+
+## nexon-gallery
+fonts: Noto Sans TC:20
+sizes: 18px/400:6 | 0px/400:4 | 16px/400:2 | 13px/400:2 | 0px/700:1 | 16px/500:1 | 20px/400:1 | 55px/700:1 | 12px/500:1 | 13px/600:1
+textColors: #000000:5 | #ffffff:4 | rgba(0,0,0,0.7):4 | rgba(0,0,0,0.6):3 | rgba(0,0,0,0.5):2 | #336ca5:1 | rgba(0,0,0,0.87):1
+bgColors: #ffffff:7 | #99d1fa:1
+radii: 2px:3 | 6px:1
+shadows: 
+counts: {"texts":20,"media":13,"bgImages":12}
+bigText: 55px Noto Sans TC #ffffff "插圖" [80,179,1280,66]
+
+## nexon-community
+fonts: Noto Sans TC:16
+sizes: 18px/400:4 | 0px/400:4 | 13px/400:2 | 0px/700:1 | 16px/500:1 | 20px/400:1 | 55px/700:1 | 12px/500:1 | 13px/600:1
+textColors: #000000:5 | rgba(0,0,0,0.6):3 | rgba(0,0,0,0.7):3 | #336ca5:2 | #ffffff:2 | rgba(0,0,0,0.5):1
+bgColors: #ffffff:2 | #99d1fa:1
+radii: 2px:3 | 6px:1
+shadows: 
+counts: {"texts":16,"media":18,"bgImages":11}
+bigText: 55px Noto Sans TC #336ca5 "社群" [80,171,1280,66]
+

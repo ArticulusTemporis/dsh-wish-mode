@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="&lt;AI prompt:image&gt;">
+  <rect width="512" height="512" rx="24" fill="#f1f5f9"/>
+  <rect x="22" y="22" width="468" height="468" rx="22" fill="none" stroke="#9fb0c5" stroke-width="4" stroke-dasharray="18 16"/>
+  <text x="256" y="270" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="32" fill="#62788f">&lt;AI prompt:image&gt;</text>
+</svg>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="树灵工坊：一棵巨大的活树，树桩年轮上亮着 3×3 翠绿格子，枝条挂着小灯笼，树根边有蘑菇">
+  <defs>
+    <linearGradient id="tSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9f7ee"/><stop offset="1" stop-color="#bfe4d5"/></linearGradient>
+    <linearGradient id="tTrunk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5c3c27"/><stop offset=".5" stop-color="#8f6742"/><stop offset="1" stop-color="#5f3f29"/></linearGradient>
+    <linearGradient id="tTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9b27a"/><stop offset="1" stop-color="#b07d4d"/></linearGradient>
+    <radialGradient id="tSun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3bb" stop-opacity=".95"/><stop offset="1" stop-color="#fff3bb" stop-opacity="0"/></radialGradient>
+    <filter id="tBlur"><feGaussianBlur stdDeviation="12"/></filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#tSky)"/>
+  <circle cx="635" cy="105" r="155" fill="url(#tSun)"/>
+  <!-- distant hills -->
+  <path d="M0 355 Q140 295 290 345 T540 332 T800 352 L800 600 L0 600 Z" fill="#a7d9bf"/>
+  <path d="M0 408 Q180 360 340 400 T610 388 T800 410 L800 600 L0 600 Z" fill="#84c2a0"/>
+  <!-- clouds -->
+  <g fill="#ffffff" opacity=".75">
+    <ellipse cx="150" cy="120" rx="58" ry="22"/><ellipse cx="200" cy="108" rx="42" ry="19"/><ellipse cx="105" cy="109" rx="33" ry="15"/>
+    <ellipse cx="570" cy="170" rx="44" ry="15"/><ellipse cx="610" cy="163" rx="31" ry="13"/>
+  </g>
+  <!-- canopy behind -->
+  <g>
+    <circle cx="398" cy="140" r="152" fill="#4e8c6c"/><circle cx="232" cy="178" r="110" fill="#5b9b77"/><circle cx="562" cy="182" r="120" fill="#4a896b"/>
+    <circle cx="327" cy="92" r="91" fill="#69aa83"/><circle cx="480" cy="92" r="93" fill="#62a07d"/><circle cx="393" cy="65" r="73" fill="#7dbb91"/>
+    <g fill="#8fcda0" opacity=".8"><circle cx="300" cy="160" r="34"/><circle cx="440" cy="200" r="43"/><circle cx="520" cy="125" r="28"/><circle cx="210" cy="206" r="24"/></g>
+    <g fill="#b9e2b2" opacity=".7"><circle cx="360" cy="78" r="20"/><circle cx="535" cy="198" r="17"/><circle cx="280" cy="203" r="16"/></g>
+  </g>
+  <!-- trunk and branches -->
+  <path d="M352 537 C350 450 363 390 348 314 C341 276 318 248 286 225 C330 233 365 267 378 302 C383 256 391 209 371 158 C405 186 420 235 417 295 C449 250 486 219 534 203 C508 232 475 265 454 320 C443 389 451 460 456 537 Z" fill="url(#tTrunk)"/>
+  <g fill="none" stroke="#4c3221" stroke-width="7" stroke-linecap="round" opacity=".65">
+    <path d="M377 479 Q388 401 380 343"/><path d="M412 481 Q423 411 420 346"/><path d="M360 436 Q389 409 448 387"/>
+  </g>
+  <!-- hanging lanterns -->
+  <g stroke="#5b7e56" stroke-width="2" fill="none"><path d="M259 243 Q252 276 252 300"/><path d="M514 212 Q525 245 522 270"/><path d="M349 181 Q344 208 342 226"/></g>
+  <g>
+    <circle cx="252" cy="311" r="18" fill="#ffe598" opacity=".35" filter="url(#tBlur)"/><circle cx="252" cy="311" r="11" fill="#ffe491"/><rect x="246" y="297" width="12" height="5" rx="2" fill="#6b5032"/>
+    <circle cx="522" cy="281" r="17" fill="#ffe598" opacity=".35" filter="url(#tBlur)"/><circle cx="522" cy="281" r="10" fill="#ffe491"/><rect x="516" y="268" width="12" height="5" rx="2" fill="#6b5032"/>
+    <circle cx="342" cy="235" r="12" fill="#ffe491"/><rect x="337" y="223" width="10" height="4" rx="2" fill="#6b5032"/>
+  </g>
+  <!-- foreground hill -->
+  <path d="M0 512 Q180 468 390 500 T800 510 L800 600 L0 600 Z" fill="#4e9877"/>
+  <path d="M0 555 Q200 518 400 553 T800 548 L800 600 L0 600 Z" fill="#3e8165"/>
+  <!-- stump workbench -->
+  <g>
+    <ellipse cx="402" cy="507" rx="140" ry="37" fill="#38281a" opacity=".3"/>
+    <path d="M292 420 Q292 500 315 526 Q400 560 492 526 Q512 499 512 420 Z" fill="url(#tTrunk)"/>
+    <ellipse cx="402" cy="418" rx="110" ry="58" fill="url(#tTop)" stroke="#5d3d26" stroke-width="4"/>
+    <ellipse cx="402" cy="418" rx="94" ry="48" fill="none" stroke="#ca9f67" stroke-width="3"/>
+    <ellipse cx="402" cy="418" rx="76" ry="37" fill="none" stroke="#bd8f5c" stroke-width="2"/>
+    <ellipse cx="402" cy="418" rx="56" ry="26" fill="none" stroke="#b48350" stroke-width="2"/>
+    <!-- glowing 3x3 grid on stump -->
+    <g stroke="#84ff9c" stroke-width="5" fill="none">
+      <path d="M356 393 L448 393 L460 441 L342 441 Z"/>
+      <path d="M375 393 L371 441"/><path d="M425 393 L431 441"/><path d="M350 409 L454 409"/><path d="M346 425 L456 425"/>
+    </g>
+    <g fill="#d8ffc4">
+      <circle cx="366" cy="400" r="3.5"/><circle cx="402" cy="397" r="3.5"/><circle cx="438" cy="400" r="3.5"/>
+      <circle cx="359" cy="417" r="3.5"/><circle cx="402" cy="417" r="3.5"/><circle cx="445" cy="417" r="3.5"/>
+      <circle cx="354" cy="433" r="3.5"/><circle cx="402" cy="433" r="3.5"/><circle cx="450" cy="433" r="3.5"/>
+    </g>
+    <g fill="#7a502f" opacity=".9"><path d="M296 449 Q330 455 340 493 Q315 492 296 449 Z"/><path d="M332 477 Q365 480 378 513 Q345 509 332 477 Z"/><path d="M456 474 Q433 488 425 522 Q461 514 456 474 Z"/></g>
+  </g>
+  <!-- mushrooms / plants -->
+  <g>
+    <path d="M586 500 Q580 483 583 466 Q593 484 588 500 Z" fill="#765230"/>
+    <path d="M558 472 Q584 438 612 464 Q591 477 558 472 Z" fill="#dc5b4a"/><g fill="#fff0c7"><circle cx="572" cy="461" r="4"/><circle cx="591" cy="455" r="3"/><circle cx="600" cy="465" r="3"/></g>
+    <path d="M241 496 Q238 478 244 466 Q251 481 247 496 Z" fill="#765230"/>
+    <path d="M216 473 Q239 444 266 470 Q241 481 216 473 Z" fill="#e5a43c"/><g fill="#fff0c7"><circle cx="231" cy="466" r="3"/><circle cx="250" cy="463" r="2.5"/></g>
+  </g>
+  <g fill="#ffe690"><circle cx="194" cy="320" r="3"/><circle cx="610" cy="310" r="3"/><circle cx="686" cy="370" r="2.5"/><circle cx="117" cy="390" r="2.5"/><circle cx="470" cy="275" r="2.5"/></g>
+  <g fill="#fffbe1" opacity=".9"><circle cx="610" cy="310" r="7" opacity=".3"/><circle cx="194" cy="320" r="7" opacity=".3"/></g>
+</svg>

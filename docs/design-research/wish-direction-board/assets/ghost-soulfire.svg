@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="幽灵魂火工坊：夜晚的石室里，青色魂火照亮一张石制工作台，3×3 魂火格子上方飘着几只小幽灵">
+  <defs>
+    <radialGradient id="gBg" cx=".5" cy=".42" r=".8"><stop offset="0" stop-color="#12494f"/><stop offset=".45" stop-color="#0a2730"/><stop offset="1" stop-color="#030d15"/></radialGradient>
+    <radialGradient id="gGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#8dfff3" stop-opacity=".62"/><stop offset=".55" stop-color="#26b9ca" stop-opacity=".18"/><stop offset="1" stop-color="#26b9ca" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gStone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e5a66"/><stop offset="1" stop-color="#0f2831"/></linearGradient>
+    <linearGradient id="gSoul" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#20c7d6"/><stop offset=".55" stop-color="#92f7ff"/><stop offset="1" stop-color="#f0ffec"/></linearGradient>
+    <linearGradient id="gGhost" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0ffff"/><stop offset="1" stop-color="#a3ecf4"/></linearGradient>
+    <filter id="gBlur"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="gBlur2"><feGaussianBlur stdDeviation="4"/></filter>
+    <filter id="gShadow"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#00202a" flood-opacity=".7"/></filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#gBg)"/>
+  <!-- tomb arch -->
+  <path d="M116 540 V270 Q116 110 400 70 Q684 110 684 270 V540 H646 V276 Q646 144 400 111 Q154 144 154 276 V540 Z" fill="#0a1c24"/>
+  <path d="M167 540 V280 Q167 160 400 128 Q633 160 633 280 V540 H613 V285 Q613 174 400 147 Q187 174 187 285 V540 Z" fill="#0d2a33" opacity=".8"/>
+  <!-- distant mist & shadow pillars -->
+  <g fill="#6de2e6" opacity=".07" filter="url(#gBlur)"><ellipse cx="400" cy="360" rx="340" ry="130"/><ellipse cx="214" cy="446" rx="120" ry="48"/><ellipse cx="600" cy="440" rx="140" ry="50"/></g>
+  <g fill="#0a1b22"><rect x="64" y="272" width="42" height="268" rx="4"/><rect x="694" y="272" width="42" height="268" rx="4"/></g>
+  <g fill="none" stroke="#37626d" stroke-width="2" opacity=".4"><path d="M85 290 V524 M715 290 V524"/></g>
+  <!-- hanging chains and lantern -->
+  <g fill="none" stroke="#44666f" stroke-width="3" stroke-dasharray="4 4"><path d="M274 0 V96"/><path d="M526 0 V76"/></g>
+  <g transform="translate(274 120)">
+    <path d="M-17 -20 Q0 -43 17 -20 L24 -2 H-24 Z" fill="#17292d" stroke="#73c6cc" stroke-width="2"/>
+    <rect x="-13" y="-1" width="26" height="32" rx="5" fill="#0d1c21" stroke="#73c6cc" stroke-width="2"/>
+    <path d="M0 21 Q-13 8 -4 -6 Q3 3 1 1 Q8 5 6 15 Q15 15 8 22 Z" fill="url(#gSoul)"/>
+  </g>
+  <!-- cobwebs -->
+  <g fill="none" stroke="#9ad9dd" opacity=".25" stroke-width="1.2">
+    <path d="M32 32 Q84 44 114 32 M32 32 Q48 70 58 108 M32 32 Q88 70 118 88 M42 56 Q72 70 102 68 M62 80 Q88 86 114 84"/>
+  </g>
+  <!-- floor -->
+  <path d="M0 496 Q170 470 345 486 T800 494 L800 600 L0 600 Z" fill="#07161c"/>
+  <!-- big ghost light -->
+  <ellipse cx="400" cy="388" rx="285" ry="185" fill="url(#gGlow)"/>
+  <!-- stone altar workbench -->
+  <g filter="url(#gShadow)">
+    <ellipse cx="400" cy="509" rx="222" ry="33" fill="#021017" opacity=".8"/>
+    <path d="M203 389 Q400 431 597 389 L568 502 Q400 542 232 502 Z" fill="url(#gStone)" stroke="#67bfd0" stroke-width="2.5"/>
+    <ellipse cx="400" cy="388" rx="197" ry="58" fill="#1c4652" stroke="#8fe9f1" stroke-width="3"/>
+    <ellipse cx="400" cy="388" rx="177" ry="49" fill="none" stroke="#4ebdcc" stroke-width="1.4" stroke-dasharray="3 9"/>
+    <!-- glowing 3x3 soulfire grid -->
+    <g transform="translate(400 388) skewY(-2) scale(1 .42)">
+      <rect x="-84" y="-84" width="168" height="168" rx="4" fill="#0d3f4d" fill-opacity=".8" stroke="#a6fff4" stroke-width="6"/>
+      <path d="M-28 -84 V84 M28 -84 V84 M-84 -28 H84 M-84 28 H84" stroke="#67f3ec" stroke-width="4"/>
+    </g>
+    <g fill="#edffff"><ellipse cx="400" cy="352" rx="5" ry="2.6"/><ellipse cx="400" cy="388" rx="5" ry="2.6"/><ellipse cx="400" cy="424" rx="5" ry="2.6"/><ellipse cx="359" cy="362" rx="4" ry="2"/><ellipse cx="359" cy="388" rx="4" ry="2"/><ellipse cx="359" cy="414" rx="4" ry="2"/><ellipse cx="441" cy="362" rx="4" ry="2"/><ellipse cx="441" cy="388" rx="4" ry="2"/><ellipse cx="441" cy="414" rx="4" ry="2"/></g>
+    <g fill="none" stroke="#5adde6" stroke-width="2" opacity=".7"><path d="M309 440 l12 -8 v16 z M457 440 l12 -8 v16 z M372 457 l13 -8 l13 8"/><path d="M283 460 q24 9 50 3 M445 466 q30 6 53 -6" stroke-dasharray="2 7"/></g>
+    <g fill="none" stroke="#2a6b77" stroke-width="2"><path d="M324 431 Q330 455 328 480 M400 442 V494 M471 432 Q476 451 470 478"/></g>
+  </g>
+  <!-- soulfire braziers on table sides -->
+  <g>
+    <g transform="translate(170 409)">
+      <path d="M-28 0 L-16 68 H16 L28 0 Z" fill="#142d34" stroke="#71c8cf" stroke-width="2.5"/>
+      <path d="M-30 0 H30 V12 H-30 Z" fill="#365e67" stroke="#8be5e8" stroke-width="2"/>
+      <path d="M0 2 C -34 -35 -14 -66 -1 -85 C -2 -55 10 -53 7 -33 C 22 -50 25 -29 19 -17 C 35 -16 32 0 0 2 Z" fill="url(#gSoul)" filter="url(#gBlur2)"/>
+      <path d="M0 0 C -25 -27 -10 -51 0 -66 C 1 -41 11 -33 6 -14 C 17 -22 15 -6 10 0 Z" fill="#c7ffff"/>
+    </g>
+    <g transform="translate(633 417)">
+      <path d="M-25 0 L-13 60 H13 L25 0 Z" fill="#142d34" stroke="#71c8cf" stroke-width="2.5"/>
+      <path d="M-28 0 H28 V11 H-28 Z" fill="#365e67" stroke="#8be5e8" stroke-width="2"/>
+      <path d="M0 1 C -29 -30 -15 -51 -2 -74 C -2 -48 10 -44 8 -24 C 22 -35 21 -18 15 -10 C 27 -8 26 0 0 1 Z" fill="url(#gSoul)" filter="url(#gBlur2)"/>
+      <path d="M0 0 C -20 -21 -10 -40 0 -54 C 2 -33 10 -26 6 -11 C 14 -15 13 -4 8 0 Z" fill="#c7ffff"/>
+    </g>
+  </g>
+  <!-- ghosts -->
+  <g>
+    <g transform="translate(232 250)" filter="url(#gShadow)">
+      <path d="M-40 10 Q-50 -34 -12 -48 Q22 -62 48 -30 Q66 -1 42 23 Q31 36 23 50 Q13 37 4 50 Q-7 37 -19 48 Q-27 35 -40 10 Z" fill="url(#gGhost)" opacity=".9"/>
+      <ellipse cx="-12" cy="-14" rx="7" ry="11" fill="#0b2c35"/><ellipse cx="17" cy="-17" rx="7" ry="11" fill="#0b2c35"/>
+      <circle cx="-10" cy="-17" r="2.4" fill="#d6ffff"/><circle cx="19" cy="-20" r="2.4" fill="#d6ffff"/>
+      <path d="M-5 3 Q3 11 11 1" fill="none" stroke="#154a54" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(571 227)" filter="url(#gShadow)">
+      <path d="M-33 7 Q-42 -28 -9 -43 Q20 -56 43 -27 Q55 -5 37 14 Q27 24 22 41 Q10 31 1 43 Q-10 31 -22 38 Q-26 24 -33 7 Z" fill="url(#gGhost)" opacity=".82"/>
+      <ellipse cx="-10" cy="-11" rx="6" ry="9" fill="#0b2c35"/><ellipse cx="15" cy="-13" rx="6" ry="9" fill="#0b2c35"/>
+      <circle cx="-9" cy="-14" r="2" fill="#d6ffff"/><circle cx="16" cy="-16" r="2" fill="#d6ffff"/>
+      <ellipse cx="3" cy="1" rx="4" ry="5" fill="#1a5862"/>
+    </g>
+    <g transform="translate(398 165)" filter="url(#gShadow)">
+      <path d="M-28 7 Q-36 -24 -9 -38 Q17 -50 37 -25 Q49 -6 32 12 Q24 22 17 36 Q8 26 0 38 Q-10 28 -20 35 Q-23 19 -28 7 Z" fill="url(#gGhost)" opacity=".92"/>
+      <ellipse cx="-8" cy="-9" rx="5.5" ry="8" fill="#0b2c35"/><ellipse cx="14" cy="-11" rx="5.5" ry="8" fill="#0b2c35"/>
+      <circle cx="-7" cy="-12" r="1.8" fill="#d6ffff"/><circle cx="15" cy="-14" r="1.8" fill="#d6ffff"/>
+      <path d="M0 2 Q5 8 10 1" fill="none" stroke="#154a54" stroke-width="2.6" stroke-linecap="round"/>
+    </g>
+  </g>
+  <!-- little spirits & mote -->
+  <g fill="#a5fff3"><circle cx="112" cy="324" r="3"/><circle cx="690" cy="320" r="3"/><circle cx="318" cy="106" r="2.4"/><circle cx="478" cy="108" r="2"/><circle cx="61" cy="470" r="2.4"/><circle cx="738" cy="450" r="2.4"/><circle cx="350" cy="250" r="2"/><circle cx="463" cy="300" r="2"/></g>
+  <g fill="#a5fff3" opacity=".3"><circle cx="112" cy="324" r="8"/><circle cx="690" cy="320" r="8"/><circle cx="318" cy="106" r="7"/></g>
+  <!-- floating soul wisps -->
+  <g fill="none" stroke="#7df7ec" stroke-width="2" opacity=".6"><path d="M145 454 Q122 414 150 385 Q177 357 150 326"/><path d="M663 468 Q687 428 658 400 Q631 372 657 345"/></g>
+</svg>

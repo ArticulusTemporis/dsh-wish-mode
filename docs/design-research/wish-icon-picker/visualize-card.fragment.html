@@ -1,0 +1,467 @@
+<div id="wish-picker-viz2">
+<style>
+#wish-picker-viz2 { font-family: var(--font-sans); color: var(--foreground); display: flex; flex-direction: column; gap: 14px; font-size: 14px; line-height: 1.55; }
+#wish-picker-viz2 *, #wish-picker-viz2 *::before, #wish-picker-viz2 *::after { box-sizing: border-box; }
+#wish-picker-viz2 button { font-family: inherit; }
+#wish-picker-viz2 .vp-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+#wish-picker-viz2 .vp-brand { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+#wish-picker-viz2 .vp-mark { display: inline-block; width: 14px; height: 12px; background: var(--primary); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+#wish-picker-viz2 .vp-brand strong { font-family: var(--font-display); font-size: 19px; line-height: 1.2; letter-spacing: .05em; color: var(--foreground); }
+#wish-picker-viz2 .vp-muted { color: var(--muted-foreground); }
+#wish-picker-viz2 .vp-eyebrow { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted-foreground); }
+#wish-picker-viz2 .vp-title { margin: 4px 0 0; font-family: var(--font-display); font-size: clamp(22px, 3vw, 30px); line-height: 1.12; font-weight: 700; }
+#wish-picker-viz2 .vp-title em { font-style: normal; color: var(--primary); }
+#wish-picker-viz2 .vp-lead { max-width: 390px; margin: 0; padding-top: 2px; font-size: 12px; line-height: 1.65; color: var(--muted-foreground); }
+#wish-picker-viz2 .vp-section { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+#wish-picker-viz2 .vp-h3 { margin: 0; font-family: var(--font-display); font-size: 17px; line-height: 1.3; font-weight: 700; }
+#wish-picker-viz2 .vp-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(126px, 1fr)); gap: 8px; }
+#wish-picker-viz2 .vp-card { position: relative; display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 8px 8px 9px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); color: var(--card-foreground); text-align: left; cursor: pointer; appearance: none; transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease; }
+#wish-picker-viz2 .vp-card:hover { border-color: var(--muted-foreground); transform: translateY(-1px); }
+#wish-picker-viz2 .vp-card:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+#wish-picker-viz2 .vp-card[aria-checked="true"] { border-color: var(--primary); box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 22%, transparent); }
+#wish-picker-viz2 .vp-card[aria-checked="true"]::after { content: "✓"; position: absolute; top: 7px; right: 7px; width: 18px; height: 18px; border-radius: 50%; background: var(--primary); color: var(--primary-foreground); display: grid; place-items: center; font-size: 11px; font-weight: 700; line-height: 1; }
+#wish-picker-viz2 .vp-art { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 1.42; overflow: hidden; border: 1px solid var(--border); border-radius: 8px; background: light-dark(#eef5fd, #eef5fd); }
+#wish-picker-viz2 .vp-art img { display: block; width: 100%; height: 100%; object-fit: contain; user-select: none; }
+#wish-picker-viz2 .vp-art--user { background: light-dark(#38cfe5, #38cfe5); }
+#wish-picker-viz2 .vp-art--user img { object-fit: cover; image-rendering: pixelated; }
+#wish-picker-viz2 .vp-art--game { background: light-dark(#0a254b, #0a254b); }
+#wish-picker-viz2 .vp-art--game img { filter: invert(1); }
+#wish-picker-viz2 .vp-art--emoji { background: light-dark(#e8f1ff, #e8f1ff); }
+#wish-picker-viz2 .vp-art--anime { background: light-dark(#b6e3f4, #b6e3f4); }
+#wish-picker-viz2 .vp-art--custom { background: light-dark(#ffffff, #ffffff); }
+#wish-picker-viz2 .vp-art--custom canvas { display: block; width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
+#wish-picker-viz2 .vp-empty { position: absolute; inset: 0; display: grid; place-items: center; font-size: 11px; color: var(--muted-foreground); pointer-events: none; }
+#wish-picker-viz2 .vp-art--custom.has-drawing .vp-empty { display: none; }
+#wish-picker-viz2 .vp-card-name { margin-top: 2px; font-family: var(--font-display); font-size: 15px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#wish-picker-viz2 .vp-card-meta { font-size: 11px; line-height: 1.45; color: var(--muted-foreground); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#wish-picker-viz2 .vp-workspace { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; }
+#wish-picker-viz2 .vp-workspace[hidden] { display: none; }
+#wish-picker-viz2 .vp-board-col { flex: 1 1 300px; max-width: 430px; min-width: 240px; }
+#wish-picker-viz2 .vp-board-head { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-bottom: 5px; }
+#wish-picker-viz2 .vp-board-head .vp-h3 { margin-top: 1px; }
+#wish-picker-viz2 .vp-sizes { display: flex; gap: 4px; padding-bottom: 1px; }
+#wish-picker-viz2 .vp-mini { padding: 3px 9px 4px; border: 1px solid var(--border); border-radius: 999px; background: var(--card); color: var(--foreground); font-size: 11px; font-weight: 600; line-height: 1.45; cursor: pointer; white-space: nowrap; appearance: none; }
+#wish-picker-viz2 .vp-mini:hover { border-color: var(--muted-foreground); }
+#wish-picker-viz2 .vp-mini:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+#wish-picker-viz2 .vp-mini.is-active, #wish-picker-viz2 .vp-mini[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+#wish-picker-viz2 .vp-mini:disabled { opacity: .42; cursor: not-allowed; }
+#wish-picker-viz2 .vp-board-frame { width: fit-content; max-width: 100%; margin-inline: auto; padding: 6px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+#wish-picker-viz2 #vp-board { display: block; width: clamp(220px, 42vw, 330px); max-width: 100%; aspect-ratio: 1; border: 1px solid var(--border); border-radius: 8px; background: light-dark(#ffffff, #ffffff); cursor: crosshair; touch-action: none; image-rendering: pixelated; }
+#wish-picker-viz2 #vp-board:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+#wish-picker-viz2 .vp-hint { margin: 5px 2px 0; font-size: 11px; line-height: 1.45; color: var(--muted-foreground); }
+#wish-picker-viz2 .vp-controls { flex: 0 1 202px; min-width: 185px; display: flex; flex-direction: column; gap: 10px; padding: 10px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+#wish-picker-viz2 .vp-group { display: flex; flex-direction: column; gap: 5px; }
+#wish-picker-viz2 .vp-label { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--muted-foreground); }
+#wish-picker-viz2 .vp-swatches { display: flex; flex-wrap: wrap; gap: 5px; }
+#wish-picker-viz2 .vp-swatch { width: 22px; height: 22px; padding: 0; border: 2px solid var(--card); border-radius: 6px; box-shadow: 0 0 0 1px var(--border); cursor: pointer; }
+#wish-picker-viz2 .vp-swatch:hover { transform: scale(1.08); }
+#wish-picker-viz2 .vp-swatch:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+#wish-picker-viz2 .vp-swatch.is-active { box-shadow: 0 0 0 2px var(--primary); transform: scale(1.08); }
+#wish-picker-viz2 .vp-sw0 { background: light-dark(#29292c, #29292c); }
+#wish-picker-viz2 .vp-sw1 { background: light-dark(#1289f9, #1289f9); }
+#wish-picker-viz2 .vp-sw2 { background: light-dark(#21bbff, #21bbff); }
+#wish-picker-viz2 .vp-sw3 { background: light-dark(#ffd131, #ffd131); }
+#wish-picker-viz2 .vp-sw4 { background: light-dark(#e85c42, #e85c42); }
+#wish-picker-viz2 .vp-sw5 { background: light-dark(#efae78, #efae78); }
+#wish-picker-viz2 .vp-sw6 { background: light-dark(#071b45, #071b45); }
+#wish-picker-viz2 .vp-sw7 { background: light-dark(#ffffff, #ffffff); }
+#wish-picker-viz2 .vp-sw8 { background: light-dark(#39cee4, #39cee4); }
+#wish-picker-viz2 .vp-tools { display: flex; flex-wrap: wrap; gap: 4px; }
+#wish-picker-viz2 .vp-ref { display: flex; align-items: center; gap: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+#wish-picker-viz2 .vp-ref img { display: block; width: 42px; height: auto; flex: none; border: 1px solid var(--border); border-radius: 6px; image-rendering: pixelated; }
+#wish-picker-viz2 .vp-status { margin: 0; font-size: 11px; line-height: 1.5; color: var(--muted-foreground); }
+#wish-picker-viz2 .vp-side { flex: 1 1 290px; min-width: 250px; display: flex; flex-direction: column; gap: 10px; }
+#wish-picker-viz2 .vp-panel { padding: 10px 12px 11px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+#wish-picker-viz2 .vp-q { margin: 4px 0 8px; font-family: var(--font-display); font-size: 16px; line-height: 1.4; }
+#wish-picker-viz2 .vp-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 6px; }
+#wish-picker-viz2 .vp-opt { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 6px 8px 7px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: inherit; font: inherit; text-align: left; cursor: pointer; appearance: none; }
+#wish-picker-viz2 .vp-opt:hover { border-color: var(--muted-foreground); }
+#wish-picker-viz2 .vp-opt:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+#wish-picker-viz2 .vp-opt[aria-checked="true"] { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 8%, var(--card)); }
+#wish-picker-viz2 .vp-opt strong { font-size: 12px; line-height: 1.4; }
+#wish-picker-viz2 .vp-opt[aria-checked="true"] strong { color: var(--primary); }
+#wish-picker-viz2 .vp-opt span { font-size: 11px; line-height: 1.45; color: var(--muted-foreground); }
+#wish-picker-viz2 .vp-fit { margin-top: 6px; }
+#wish-picker-viz2 .vp-fit-ref { margin: 0 0 4px; font-size: 11px; line-height: 1.45; color: var(--muted-foreground); }
+#wish-picker-viz2 .vp-result { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 10px; padding: 10px 12px 11px; border-radius: 12px; background: var(--primary); color: var(--primary-foreground); }
+#wish-picker-viz2 .vp-result .vp-label { width: 100%; color: inherit; opacity: .82; }
+#wish-picker-viz2 .vp-choice-name { margin: 0; flex: 1 1 200px; font-family: var(--font-display); font-size: 16px; line-height: 1.35; }
+#wish-picker-viz2 .vp-choice-line { margin: 0; flex: 1 1 150px; font-size: 11px; line-height: 1.45; opacity: .86; }
+#wish-picker-viz2 .vp-actions { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; flex: 0 0 auto; }
+#wish-picker-viz2 .vp-send { padding: 5px 12px 6px; border: 1px solid transparent; border-radius: 999px; background: var(--primary-foreground); color: var(--primary); font-size: 12px; font-weight: 700; line-height: 1.45; cursor: pointer; appearance: none; }
+#wish-picker-viz2 .vp-send:hover { opacity: .9; }
+#wish-picker-viz2 .vp-send:focus-visible { outline: 3px solid var(--primary-foreground); outline-offset: 2px; }
+#wish-picker-viz2 .vp-send:disabled { opacity: .45; cursor: not-allowed; }
+#wish-picker-viz2 .vp-prompt-hint { font-size: 11px; line-height: 1.45; opacity: .86; }
+#wish-picker-viz2 .vp-msg { flex: 1 1 100%; margin: 0; min-height: 1.5em; font-size: 11px; line-height: 1.5; color: inherit; opacity: .92; }
+#wish-picker-viz2 .vp-choice-text { display: block; width: 100%; flex: 1 1 100%; resize: none; padding: 5px 7px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--card-foreground); font: inherit; font-size: 11px; line-height: 1.45; }
+@media (prefers-reduced-motion: reduce) { #wish-picker-viz2 * { transition-duration: .01ms !important; } }
+</style>
+
+<div class="vp-top">
+  <div>
+    <div class="vp-brand"><span class="vp-mark" aria-hidden="true"></span><strong>许愿模式</strong><span class="vp-muted" style="font-size:11px;letter-spacing:.09em;">G0 · 图标 / 元素选样</span></div>
+    <h2 class="vp-title">先选一个<em>图标 / 元素</em>。</h2>
+  </div>
+  <p class="vp-lead">从项目里找来的候选：网页资源、游戏资源、可获取的图。点一张图，或选「我要画这一版」。</p>
+</div>
+
+<section class="vp-section" aria-label="候选">
+  <p class="vp-eyebrow">Candidates · 候选</p>
+  <div class="vp-cards" role="radiogroup" aria-label="图标 / 元素候选">
+    <button class="vp-card" type="button" role="radio" aria-checked="true" tabindex="0" data-pick="classic">
+      <span class="vp-art vp-art--user"><img data-viz-src="docs/design-research/wish-icon-picker/assets/surf-original.png" width="168" height="166" alt="用户提供的像素冲浪少女"></span>
+      <span class="vp-card-name">像素冲浪少女</span><span class="vp-card-meta">用户原图</span>
+    </button>
+    <button class="vp-card" type="button" role="radio" aria-checked="false" tabindex="-1" data-pick="game">
+      <span class="vp-art vp-art--game"><img data-viz-src="docs/design-research/wish-icon-picker/assets/game-wave-surfer.svg" width="512" height="512" alt="game-icons 的浪尖冲浪者剪影图标"></span>
+      <span class="vp-card-name">浪尖冲浪者</span><span class="vp-card-meta">游戏图标 · game-icons</span>
+    </button>
+    <button class="vp-card" type="button" role="radio" aria-checked="false" tabindex="-1" data-pick="twemoji">
+      <span class="vp-art vp-art--emoji"><img data-viz-src="docs/design-research/wish-icon-picker/assets/web-twemoji-surfing.svg" width="36" height="36" alt="Twemoji 的冲浪女性彩色表情"></span>
+      <span class="vp-card-name">冲浪的人</span><span class="vp-card-meta">网页资源 · Twemoji</span>
+    </button>
+    <button class="vp-card" type="button" role="radio" aria-checked="false" tabindex="-1" data-pick="lucide">
+      <span class="vp-art vp-art--line"><img data-viz-src="docs/design-research/wish-icon-picker/assets/web-lucide-waves.svg" width="24" height="24" alt="Lucide 的 linear waves 图标"></span>
+      <span class="vp-card-name">浪线</span><span class="vp-card-meta">网页资源 · Lucide</span>
+    </button>
+    <button class="vp-card" type="button" role="radio" aria-checked="false" tabindex="-1" data-pick="anime">
+      <span class="vp-art vp-art--anime"><img data-viz-src="docs/design-research/wish-icon-picker/assets/image-dicebear-anime.svg" width="512" height="512" alt="DiceBear Adventurer 生成的动漫风头像"></span>
+      <span class="vp-card-name">动漫头像方向</span><span class="vp-card-meta">可获取的图 · DiceBear</span>
+    </button>
+    <button class="vp-card" type="button" role="radio" aria-checked="false" tabindex="-1" data-pick="custom">
+      <span class="vp-art vp-art--custom"><canvas id="vp-preview" width="512" height="512" aria-label="自绘像素图标预览"></canvas><span class="vp-empty">点开画板</span></span>
+      <span class="vp-card-name">我要画这一版</span><span class="vp-card-meta">自绘 · 64 × 64 像素</span>
+    </button>
+  </div>
+</section>
+
+<section class="vp-workspace" id="vp-workspace" aria-label="自绘与像素风格" hidden>
+  <div class="vp-board-col">
+    <div class="vp-board-head">
+      <div><p class="vp-eyebrow">Draw · 画板</p><h3 class="vp-h3" id="vp-board-title">64 × 64 像素画板</h3></div>
+      <div class="vp-sizes" role="group" aria-label="画板尺寸">
+        <button class="vp-mini vp-size-btn" type="button" data-size="16" aria-pressed="false">16</button>
+        <button class="vp-mini vp-size-btn" type="button" data-size="32" aria-pressed="false">32</button>
+        <button class="vp-mini vp-size-btn is-active" type="button" data-size="64" aria-pressed="true">64</button>
+      </div>
+    </div>
+    <div class="vp-board-frame"><canvas id="vp-board" width="512" height="512" tabindex="0" aria-label="像素画板，可在上面绘制自绘图标"></canvas></div>
+    <p class="vp-hint">按住拖动绘制 · 颜料桶可一键填色 · 撤销最多回退 30 步</p>
+  </div>
+
+  <aside class="vp-controls" aria-label="画板工具">
+    <div class="vp-group">
+      <p class="vp-label">颜色</p>
+      <div class="vp-swatches" role="group" aria-label="画笔颜色">
+        <button class="vp-swatch vp-sw0 is-active" type="button" data-i="0" aria-label="墨色" aria-pressed="true"></button>
+        <button class="vp-swatch vp-sw1" type="button" data-i="1" aria-label="蓝图蓝" aria-pressed="false"></button>
+        <button class="vp-swatch vp-sw2" type="button" data-i="2" aria-label="信号青" aria-pressed="false"></button>
+        <button class="vp-swatch vp-sw3" type="button" data-i="3" aria-label="记号黄" aria-pressed="false"></button>
+        <button class="vp-swatch vp-sw4" type="button" data-i="4" aria-label="珊瑚红" aria-pressed="false"></button>
+        <button class="vp-swatch vp-sw5" type="button" data-i="5" aria-label="肤色" aria-pressed="false"></button>
+        <button class="vp-swatch vp-sw6" type="button" data-i="6" aria-label="夜蓝" aria-pressed="false"></button>
+        <button class="vp-swatch vp-sw7" type="button" data-i="7" aria-label="纸白" aria-pressed="false"></button>
+        <button class="vp-swatch vp-sw8" type="button" data-i="8" aria-label="海青" aria-pressed="false"></button>
+      </div>
+    </div>
+    <div class="vp-group">
+      <p class="vp-label">工具</p>
+      <div class="vp-tools" role="group" aria-label="绘制工具">
+        <button class="vp-mini is-active" type="button" id="vp-draw" aria-pressed="true">✎ 画笔</button>
+        <button class="vp-mini" type="button" id="vp-erase" aria-pressed="false">□ 橡皮</button>
+        <button class="vp-mini" type="button" id="vp-fill" aria-pressed="false">▣ 颜料桶</button>
+        <button class="vp-mini" type="button" id="vp-undo">↶ 撤销</button>
+        <button class="vp-mini" type="button" id="vp-clear">清空</button>
+      </div>
+    </div>
+    <div class="vp-ref">
+      <img data-viz-src="docs/design-research/wish-icon-picker/assets/surf-original.png" width="168" height="166" alt="原图参考：冲浪少女像素画">
+      <div><p class="vp-label">参考</p><button class="vp-mini" type="button" id="vp-ghost" aria-pressed="false">◌ 描摹底稿</button></div>
+    </div>
+    <p class="vp-status" id="vp-status" role="status">画板还是空的。</p>
+  </aside>
+
+  <div class="vp-side">
+    <section class="vp-panel" aria-label="像素风格">
+      <p class="vp-eyebrow">Pixel style · 像素风格</p>
+      <h3 class="vp-q">要原生像素风格，还是用像素风格来拟合？</h3>
+      <div class="vp-opts" role="radiogroup" aria-label="像素风格">
+        <button class="vp-opt" type="button" role="radio" aria-checked="true" tabindex="0" data-pixel-mode="native"><strong>原生像素风格</strong><span>直接画像素</span></button>
+        <button class="vp-opt" type="button" role="radio" aria-checked="false" tabindex="-1" data-pixel-mode="fit"><strong>用像素风格来拟合</strong><span>把参考图降成像素稿</span></button>
+      </div>
+      <p class="vp-fit-ref" id="vp-fit-ref">参考：像素冲浪少女</p>
+      <button class="vp-mini" type="button" id="vp-fit" disabled>把参考图拟合成像素稿</button>
+    </section>
+  </div>
+</section>
+
+<section class="vp-result" aria-label="当前选择">
+  <p class="vp-label">当前选择</p>
+  <p class="vp-choice-name" id="vp-picked">像素冲浪少女 · 用户原图</p>
+  <p class="vp-choice-line">形式：<strong id="vp-picked-mode">原生像素图</strong></p>
+  <div class="vp-actions">
+    <button class="vp-send" type="button" id="vp-prompt">把选择发回对话</button>
+    <span class="vp-prompt-hint" id="vp-prompt-hint">结果会填到下面的输入框，你可以再改。</span>
+  </div>
+  <p class="vp-msg" id="vp-msg" role="status" aria-live="polite"></p>
+  <textarea class="vp-choice-text" id="vp-choice-text" rows="2" readonly aria-label="选择结果文本">图标/元素选择：01 像素冲浪少女（用户原图）；形式：原生像素图</textarea>
+</section>
+
+<script>
+(() => {
+  const root = document.getElementById('wish-picker-viz2');
+  const $ = (s) => root.querySelector(s);
+  const $$ = (s) => Array.from(root.querySelectorAll(s));
+  const PX = 512, MAX_UNDO = 30;
+  const PALETTE = ['#29292c','#1289f9','#21bbff','#ffd131','#e85c42','#efae78','#071b45','#ffffff','#39cee4','#000000','#64748b','#94a3b8','#cbd5e1','#f1f5f9','#0a63b6','#6e56cf','#b48ce8','#f2b6d6','#2aa86a','#7ddc9c','#a5643c','#6b432b','#f2e4c8','#0d2b61','#1c4b8b','#d94b3a','#ff8a3d','#ffe178','#7bd7ff','#b3e5ff','#496a94','#e5e7eb'];
+  const DIGITS = '0123456789abcdefghijklmnopqrstuv';
+  const RGB = PALETTE.map((hex) => [parseInt(hex.slice(1,3),16), parseInt(hex.slice(3,5),16), parseInt(hex.slice(5,7),16)]);
+  const STORE_KEY = 'wishPickerViz2';
+  const viz = (typeof dshViz !== 'undefined') ? dshViz : null;
+  const cards = $$('.vp-card'), grid = $('.vp-cards'), board = $('#vp-board'), bctx = board.getContext('2d');
+  const preview = $('#vp-preview'), pctx = preview.getContext('2d'), customArt = $('.vp-art--custom');
+  const workspace = $('#vp-workspace'), statusEl = $('#vp-status'), msgEl = $('#vp-msg'), undoBtn = $('#vp-undo'), clearBtn = $('#vp-clear');
+  const ghostBtn = $('#vp-ghost'), drawBtn = $('#vp-draw'), eraseBtn = $('#vp-erase'), fillBtn = $('#vp-fill');
+  const fitBtn = $('#vp-fit'), fitRef = $('#vp-fit-ref'), promptBtn = $('#vp-prompt'), promptHint = $('#vp-prompt-hint');
+  const boardTitle = $('#vp-board-title'), pickedName = $('#vp-picked'), pickedMode = $('#vp-picked-mode'), choiceText = $('#vp-choice-text');
+  const refImg = $('.vp-art--user img');
+  const PICK_INFO = {
+    classic: { name: '像素冲浪少女 · 用户原图', copy: '01 像素冲浪少女（用户原图）', form: '原生像素图' },
+    game: { name: '浪尖冲浪者 · 游戏资源', copy: '02 浪尖冲浪者（game-icons · 游戏资源）', form: '游戏图标 · 非像素' },
+    twemoji: { name: '冲浪的人 · 网页资源', copy: '03 冲浪的人（Twemoji · 网页资源）', form: '彩色表情 · 非像素' },
+    lucide: { name: '浪线 · 网页资源', copy: '04 浪线（Lucide · 网页资源）', form: '线稿图标 · 非像素' },
+    anime: { name: '动漫头像方向 · 可获取的图', copy: '05 动漫头像方向（DiceBear Adventurer · 可获取的图）', form: '动漫头像 · 非像素' },
+    custom: { name: (size) => '自绘 · ' + size + ' × ' + size + ' 像素', copy: '06 自绘像素稿' },
+  };
+  const state = { pick: 'classic', size: 64, colorIndex: 0, tool: 'draw', showGhost: false, pixelMode: 'native', hasDrawing: false, fitSource: 'classic' };
+  let cells = new Array(64 * 64).fill(null);
+  const undoStack = [];
+  let drawing = false, strokeSnapshot = null, lastCell = null, msgTimer = 0;
+
+  function msg(text) { msgEl.textContent = text; window.clearTimeout(msgTimer); msgTimer = window.setTimeout(() => { msgEl.textContent = ''; }, 3200); }
+  function cellCount() { let n = 0; for (const c of cells) if (c !== null) n++; return n; }
+  function modeLabel() { return state.pixelMode === 'fit' ? '用像素风格来拟合' : '原生像素风格'; }
+  function formLabel() { return state.pick === 'custom' ? modeLabel() : (PICK_INFO[state.pick].form || '原图'); }
+  function selectionCopy() {
+    const info = PICK_INFO[state.pick];
+    const base = state.pick === 'custom' ? '06 自绘像素稿（' + state.size + ' × ' + state.size + '）' : info.copy;
+    return '图标/元素选择：' + base + '；形式：' + formLabel();
+  }
+  function syncResult() {
+    const info = PICK_INFO[state.pick];
+    pickedName.textContent = typeof info.name === 'function' ? info.name(state.size) : info.name;
+    pickedMode.textContent = formLabel();
+    choiceText.value = selectionCopy();
+    const waitingForDraw = state.pick === 'custom' && !state.hasDrawing;
+    promptBtn.disabled = waitingForDraw || (viz && typeof viz.canPrompt === 'boolean' && !viz.canPrompt);
+  }
+  function encodeCells() { return cells.map((c) => c === null ? '.' : DIGITS[c]).join(''); }
+  function decodeCells(str, size) {
+    if (typeof str !== 'string' || str.length !== size * size) return null;
+    const out = new Array(size * size).fill(null);
+    for (let i = 0; i < str.length; i++) { const ch = str[i]; if (ch === '.') continue; const d = DIGITS.indexOf(ch); if (d < 0 || d >= PALETTE.length) return null; out[i] = d; }
+    return out;
+  }
+  function saveState() {
+    if (!viz || !viz.state) return;
+    try { viz.state.set(STORE_KEY, { v: 1, pick: state.pick, size: state.size, colorIndex: state.colorIndex, tool: state.tool, showGhost: state.showGhost, pixelMode: state.pixelMode, fitSource: state.fitSource, cells: encodeCells() }); } catch (_) {}
+  }
+  function loadState() { if (!viz || !viz.state) return null; try { const s = viz.state.get(STORE_KEY, null); if (s && s.v === 1) return s; } catch (_) {} return null; }
+
+  function drawPure(ctx) {
+    ctx.clearRect(0, 0, PX, PX);
+    const n = state.size, step = PX / n;
+    for (let row = 0; row < n; row++) for (let col = 0; col < n; col++) {
+      const v = cells[row * n + col];
+      if (v === null) continue;
+      ctx.fillStyle = PALETTE[v]; ctx.fillRect(Math.round(col * step), Math.round(row * step), Math.ceil(step), Math.ceil(step));
+    }
+  }
+  function renderBoard() {
+    const n = state.size, step = PX / n;
+    bctx.clearRect(0, 0, PX, PX);
+    if (state.showGhost && refImg && refImg.complete && refImg.naturalWidth) { bctx.save(); bctx.globalAlpha = .17; bctx.imageSmoothingEnabled = false; bctx.drawImage(refImg, 0, 0, PX, PX); bctx.restore(); }
+    for (let row = 0; row < n; row++) for (let col = 0; col < n; col++) {
+      const v = cells[row * n + col];
+      if (v === null) continue;
+      bctx.fillStyle = PALETTE[v]; bctx.fillRect(col * step, row * step, step, step);
+    }
+    bctx.save(); bctx.strokeStyle = n > 32 ? 'rgba(41, 41, 44, .085)' : 'rgba(41, 41, 44, .12)'; bctx.lineWidth = 1; bctx.beginPath();
+    for (let i = 0; i <= n; i++) { const p = i * step + .5; bctx.moveTo(p, 0); bctx.lineTo(p, PX); bctx.moveTo(0, p); bctx.lineTo(PX, p); }
+    bctx.stroke(); bctx.restore();
+  }
+  function renderPreview() { pctx.clearRect(0, 0, PX, PX); drawPure(pctx); customArt.classList.toggle('has-drawing', state.hasDrawing); }
+  function updateFitBtn() {
+    fitBtn.disabled = !(state.pixelMode === 'fit' && state.pick === 'custom');
+    const info = PICK_INFO[state.fitSource] || PICK_INFO.classic;
+    fitRef.textContent = '参考：' + (typeof info.name === 'function' ? '自绘' : info.name.split(' · ')[0]);
+  }
+  function updateSizeUI() {
+    for (const btn of $$('.vp-size-btn')) { const on = Number(btn.dataset.size) === state.size; btn.classList.toggle('is-active', on); btn.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+    boardTitle.textContent = state.size + ' × ' + state.size + ' 像素画板';
+  }
+  function refreshCustom() {
+    state.hasDrawing = cellCount() > 0;
+    workspace.hidden = state.pick !== 'custom';
+    statusEl.textContent = state.hasDrawing ? '已经画了 ' + cellCount() + ' 格。可以继续改。' : '画板还是空的。';
+    undoBtn.disabled = undoStack.length === 0; clearBtn.disabled = !state.hasDrawing;
+    renderBoard(); renderPreview(); updateFitBtn(); syncResult();
+  }
+  function selectTool(tool) {
+    state.tool = tool === 'erase' ? 'erase' : tool === 'fill' ? 'fill' : 'draw';
+    const d = state.tool === 'draw', e = state.tool === 'erase', f = state.tool === 'fill';
+    drawBtn.classList.toggle('is-active', d); drawBtn.setAttribute('aria-pressed', d ? 'true' : 'false');
+    eraseBtn.classList.toggle('is-active', e); eraseBtn.setAttribute('aria-pressed', e ? 'true' : 'false');
+    fillBtn.classList.toggle('is-active', f); fillBtn.setAttribute('aria-pressed', f ? 'true' : 'false');
+  }
+  function selectSwatch(btn) {
+    state.colorIndex = Number(btn.dataset.i);
+    for (const sw of $$('.vp-swatch')) { const on = sw === btn; sw.classList.toggle('is-active', on); sw.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+    selectTool('draw');
+  }
+  function choosePick(id) {
+    if (!PICK_INFO[id]) return;
+    if (id !== 'custom') state.fitSource = id;
+    state.pick = id;
+    for (const card of cards) { const on = card.dataset.pick === id; card.setAttribute('aria-checked', on ? 'true' : 'false'); card.tabIndex = on ? 0 : -1; }
+    refreshCustom(); saveState();
+  }
+  function pushUndo() { undoStack.push({ size: state.size, pick: state.pick, cells: cells.slice() }); while (undoStack.length > MAX_UNDO) undoStack.shift(); undoBtn.disabled = undoStack.length === 0; }
+  function restoreSnapshot(snap) {
+    state.size = snap.size; cells = snap.cells.slice(); updateSizeUI();
+    state.pick = snap.pick;
+    for (const card of cards) { const on = card.dataset.pick === snap.pick; card.setAttribute('aria-checked', on ? 'true' : 'false'); card.tabIndex = on ? 0 : -1; }
+    refreshCustom(); saveState();
+  }
+  function cellFromEvent(event) {
+    const rect = board.getBoundingClientRect(); const x = event.clientX - rect.left, y = event.clientY - rect.top;
+    if (x < 0 || y < 0 || x >= rect.width || y >= rect.height) return null;
+    return Math.min(state.size - 1, Math.max(0, Math.floor((y / rect.height) * state.size))) * state.size + Math.min(state.size - 1, Math.max(0, Math.floor((x / rect.width) * state.size)));
+  }
+  function lineIndices(from, to) {
+    const n = state.size, x0 = from % n, y0 = Math.floor(from / n), x1 = to % n, y1 = Math.floor(to / n), out = [];
+    let dx = Math.abs(x1 - x0), sx = x0 < x1 ? 1 : -1, dy = -Math.abs(y1 - y0), sy = y0 < y1 ? 1 : -1, err = dx + dy, x = x0, y = y0;
+    for (;;) { out.push(y * n + x); if (x === x1 && y === y1) break; const e2 = 2 * err; if (e2 >= dy) { err += dy; x += sx; } if (e2 <= dx) { err += dx; y += sy; } }
+    return out;
+  }
+  function paintCells(indices) {
+    const value = state.tool === 'erase' ? null : state.colorIndex; let changed = false;
+    for (const index of indices) if (cells[index] !== value) { cells[index] = value; changed = true; }
+    if (!changed) return;
+    refreshCustom(); saveState();
+  }
+  function floodFill(seed) {
+    const target = cells[seed], value = state.colorIndex;
+    if (target === value) { msg('这一片已经是同一个颜色。'); return; }
+    pushUndo(); const n = state.size, stack = [seed]; let count = 0;
+    while (stack.length) {
+      const index = stack.pop(); if (cells[index] !== target) continue;
+      cells[index] = value; count++;
+      const x = index % n, y = Math.floor(index / n);
+      if (x > 0) stack.push(index - 1); if (x < n - 1) stack.push(index + 1); if (y > 0) stack.push(index - n); if (y < n - 1) stack.push(index + n);
+    }
+    refreshCustom(); saveState(); msg('颜料桶已填充 ' + count + ' 格。');
+  }
+  board.addEventListener('pointerdown', (event) => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    event.preventDefault(); board.focus({ preventScroll: true });
+    if (state.tool === 'fill') { const fillIndex = cellFromEvent(event); if (fillIndex !== null) floodFill(fillIndex); return; }
+    pushUndo(); strokeSnapshot = { size: state.size, cells: cells.slice() }; drawing = true; lastCell = null;
+    try { board.setPointerCapture(event.pointerId); } catch (_) {}
+    const idx = cellFromEvent(event); if (idx !== null) { lastCell = idx; paintCells([idx]); }
+  });
+  board.addEventListener('pointermove', (event) => {
+    if (!drawing) return; event.preventDefault(); const idx = cellFromEvent(event); if (idx === null) return;
+    if (lastCell === null) { lastCell = idx; paintCells([idx]); } else if (idx !== lastCell) { paintCells(lineIndices(lastCell, idx)); lastCell = idx; }
+  });
+  function endStroke() {
+    if (!drawing) return; drawing = false;
+    if (strokeSnapshot && strokeSnapshot.size === state.size && strokeSnapshot.cells.every((v, i) => v === cells[i])) { undoStack.pop(); undoBtn.disabled = undoStack.length === 0; }
+    strokeSnapshot = null; lastCell = null; saveState();
+  }
+  board.addEventListener('pointerup', endStroke); board.addEventListener('pointercancel', endStroke); board.addEventListener('lostpointercapture', endStroke);
+  for (const card of cards) card.addEventListener('click', () => choosePick(card.dataset.pick));
+  grid.addEventListener('keydown', (event) => {
+    const keys = ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End']; if (!keys.includes(event.key)) return;
+    const current = cards.indexOf(document.activeElement.closest('.vp-card')); if (current < 0) return;
+    event.preventDefault(); let next = current;
+    if (event.key === 'ArrowRight') next = (current + 1) % cards.length; else if (event.key === 'ArrowLeft') next = (current - 1 + cards.length) % cards.length;
+    else if (event.key === 'ArrowDown') next = Math.min(cards.length - 1, current + 1); else if (event.key === 'ArrowUp') next = Math.max(0, current - 1);
+    else if (event.key === 'Home') next = 0; else if (event.key === 'End') next = cards.length - 1;
+    cards[next].focus(); choosePick(cards[next].dataset.pick);
+  });
+  for (const sw of $$('.vp-swatch')) sw.addEventListener('click', () => { selectSwatch(sw); saveState(); });
+  drawBtn.addEventListener('click', () => { selectTool('draw'); saveState(); });
+  eraseBtn.addEventListener('click', () => { selectTool('erase'); saveState(); });
+  fillBtn.addEventListener('click', () => { selectTool('fill'); saveState(); });
+  for (const btn of $$('.vp-size-btn')) btn.addEventListener('click', () => {
+    const nextSize = Number(btn.dataset.size); if (![16,32,64].includes(nextSize) || nextSize === state.size) return;
+    pushUndo(); state.size = nextSize; cells = new Array(nextSize * nextSize).fill(null); updateSizeUI(); refreshCustom(); saveState(); msg('画板已切换为 ' + nextSize + ' × ' + nextSize + '。');
+  });
+  undoBtn.addEventListener('click', () => { const snap = undoStack.pop(); if (!snap) { msg('没有可撤销的步骤。'); return; } restoreSnapshot(snap); msg('已撤销一步。'); });
+  clearBtn.addEventListener('click', () => {
+    if (!cells.some((v) => v !== null)) return;
+    pushUndo(); cells = new Array(state.size * state.size).fill(null); refreshCustom(); saveState(); msg('画板已清空。');
+  });
+  ghostBtn.addEventListener('click', () => {
+    state.showGhost = !state.showGhost; ghostBtn.classList.toggle('is-active', state.showGhost);
+    ghostBtn.setAttribute('aria-pressed', state.showGhost ? 'true' : 'false');
+    ghostBtn.textContent = state.showGhost ? '◉ 隐藏描摹底稿' : '◌ 描摹底稿';
+    renderBoard(); saveState();
+  });
+  if (refImg) refImg.addEventListener('load', () => { if (state.showGhost) renderBoard(); });
+  for (const btn of $$('.vp-opt')) btn.addEventListener('click', () => {
+    state.pixelMode = btn.dataset.pixelMode === 'fit' ? 'fit' : 'native';
+    for (const other of $$('.vp-opt')) { const on = other === btn; other.setAttribute('aria-checked', on ? 'true' : 'false'); other.tabIndex = on ? 0 : -1; }
+    updateFitBtn(); syncResult(); saveState();
+  });
+  fitBtn.addEventListener('click', () => {
+    if (state.pixelMode !== 'fit' || state.pick !== 'custom') return;
+    const card = cards.find((c) => c.dataset.pick === state.fitSource), img = card ? card.querySelector('img') : null;
+    if (!img || !img.complete || !img.naturalWidth) { msg('参考图还在加载，稍后再试。'); return; }
+    try {
+      pushUndo(); const n = state.size, sample = document.createElement('canvas'); sample.width = n; sample.height = n;
+      const sctx = sample.getContext('2d'), iw = img.naturalWidth || n, ih = img.naturalHeight || n, scale = Math.max(n / iw, n / ih), dw = iw * scale, dh = ih * scale;
+      sctx.drawImage(img, (n - dw) / 2, (n - dh) / 2, dw, dh);
+      const data = sctx.getImageData(0, 0, n, n).data, next = new Array(n * n);
+      for (let i = 0; i < n * n; i++) {
+        const a = data[i * 4 + 3];
+        const r = a < 128 ? 255 : data[i * 4], g = a < 128 ? 255 : data[i * 4 + 1], b = a < 128 ? 255 : data[i * 4 + 2];
+        let best = 0, bestD = Infinity;
+        for (let k = 0; k < RGB.length; k++) { const dr = r - RGB[k][0], dg = g - RGB[k][1], db = b - RGB[k][2], dist = dr * dr + dg * dg + db * db; if (dist < bestD) { bestD = dist; best = k; } }
+        next[i] = best;
+      }
+      cells = next; refreshCustom(); saveState(); msg('已把参考图拟合为 ' + n + ' × ' + n + ' 像素稿，可以继续改。');
+    } catch (e) { msg('这张图无法自动拟合，请在画板上手动画。'); }
+  });
+  if (viz && typeof viz.canPrompt === 'boolean' && !viz.canPrompt) { promptBtn.disabled = true; promptHint.textContent = '当前卡片不能直接回填输入框，可以复制下面的结果文本。'; }
+  promptBtn.addEventListener('click', () => {
+    if (!viz || typeof viz.prompt !== 'function' || (typeof viz.canPrompt === 'boolean' && !viz.canPrompt)) { msg('当前卡片不能直接回填，请复制下面的结果文本。'); return; }
+    try { viz.prompt(selectionCopy() + '。请按这个继续。'); msg('已填入对话输入框，你可以再改后发送。'); } catch (e) { msg('填入失败，请手动复制结果文本。'); }
+  });
+
+  // init
+  const saved = loadState();
+  if (saved) {
+    if ([16,32,64].includes(saved.size)) state.size = saved.size;
+    if (Number.isInteger(saved.colorIndex) && saved.colorIndex >= 0 && saved.colorIndex <= 8) state.colorIndex = saved.colorIndex;
+    if (saved.tool === 'erase' || saved.tool === 'fill') state.tool = saved.tool;
+    state.showGhost = saved.showGhost === true;
+    if (saved.pixelMode === 'fit') state.pixelMode = 'fit';
+    if (saved.fitSource && PICK_INFO[saved.fitSource] && saved.fitSource !== 'custom') state.fitSource = saved.fitSource;
+    if (typeof saved.cells === 'string') { const decoded = decodeCells(saved.cells, state.size); if (decoded) cells = decoded; }
+    if (saved.pick && PICK_INFO[saved.pick]) state.pick = saved.pick;
+  }
+  state.hasDrawing = cells.some((v) => v !== null);
+  updateSizeUI();
+  for (const card of cards) { const on = card.dataset.pick === state.pick; card.setAttribute('aria-checked', on ? 'true' : 'false'); card.tabIndex = on ? 0 : -1; }
+  for (const btn of $$('.vp-opt')) { const on = btn.dataset.pixelMode === state.pixelMode; btn.setAttribute('aria-checked', on ? 'true' : 'false'); btn.tabIndex = on ? 0 : -1; }
+  ghostBtn.classList.toggle('is-active', state.showGhost); ghostBtn.setAttribute('aria-pressed', state.showGhost ? 'true' : 'false');
+  ghostBtn.textContent = state.showGhost ? '◉ 隐藏描摹底稿' : '◌ 描摹底稿';
+  for (const sw of $$('.vp-swatch')) { const on = Number(sw.dataset.i) === state.colorIndex; sw.classList.toggle('is-active', on); sw.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+  selectTool(state.tool);
+  refreshCustom();
+})();
+</script>
+</div>

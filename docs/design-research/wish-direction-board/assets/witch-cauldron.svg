@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="女巫的月夜坩埚：紫色月夜里，黑猫坐在旁边，一口大坩埚咕嘟着荧绿药水，蒸汽托起 3×3 发光格子">
+  <defs>
+    <radialGradient id="wSky" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="#472278"/><stop offset=".48" stop-color="#201140"/><stop offset="1" stop-color="#080c22"/></radialGradient>
+    <radialGradient id="wMoonGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c4" stop-opacity=".8"/><stop offset=".5" stop-color="#ffe29b" stop-opacity=".2"/><stop offset="1" stop-color="#ffe29b" stop-opacity="0"/></radialGradient>
+    <radialGradient id="wBrew" cx=".5" cy=".45" r=".55"><stop offset="0" stop-color="#d9ffa8"/><stop offset=".4" stop-color="#79ffad"/><stop offset="1" stop-color="#188b74"/></radialGradient>
+    <radialGradient id="wSteam" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#9bffc0" stop-opacity=".32"/><stop offset="1" stop-color="#9bffc0" stop-opacity="0"/></radialGradient>
+    <linearGradient id="wIron" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0b0d14"/><stop offset=".32" stop-color="#3b404f"/><stop offset=".55" stop-color="#1c1e29"/><stop offset="1" stop-color="#080a10"/></linearGradient>
+    <linearGradient id="wFire" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff6c20"/><stop offset=".6" stop-color="#ffb33e"/><stop offset="1" stop-color="#ffe998"/></linearGradient>
+    <filter id="wBlur"><feGaussianBlur stdDeviation="16"/></filter>
+    <filter id="wBlur2"><feGaussianBlur stdDeviation="5"/></filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#wSky)"/>
+  <!-- stars -->
+  <g fill="#f1d9ff">
+    <circle cx="70" cy="80" r="2"/><circle cx="156" cy="112" r="1.4"/><circle cx="225" cy="64" r="1.7"/><circle cx="309" cy="128" r="1.3"/><circle cx="430" cy="70" r="1.6"/><circle cx="510" cy="116" r="2.2"/><circle cx="598" cy="50" r="1.2"/><circle cx="745" cy="118" r="1.7"/><circle cx="685" cy="250" r="1.4"/><circle cx="92" cy="264" r="1.4"/><circle cx="300" cy="204" r="1"/><circle cx="522" cy="208" r="1.2"/>
+  </g>
+  <!-- moon -->
+  <circle cx="606" cy="122" r="150" fill="url(#wMoonGlow)"/>
+  <circle cx="606" cy="122" r="68" fill="#ffedb5"/>
+  <g fill="#e6cc8a" opacity=".45"><circle cx="585" cy="95" r="14"/><circle cx="630" cy="138" r="20"/><circle cx="584" cy="145" r="7"/><circle cx="642" cy="86" r="8"/></g>
+  <!-- twisted branches frame -->
+  <g fill="none" stroke="#090a18" stroke-linecap="round">
+    <path d="M0 268 Q56 224 96 244 Q143 205 193 218 Q233 171 248 117" stroke-width="25"/>
+    <path d="M102 232 Q131 269 164 281" stroke-width="9"/>
+    <path d="M193 218 Q198 276 224 313" stroke-width="8"/>
+    <path d="M0 376 Q55 339 111 364" stroke-width="18"/>
+    <path d="M800 322 Q752 264 696 266 Q653 234 615 266" stroke-width="19"/>
+    <path d="M800 418 Q750 364 714 378" stroke-width="14"/>
+    <path d="M689 266 Q677 316 651 340" stroke-width="7"/>
+  </g>
+  <!-- hanging lanterns/jars -->
+  <g>
+    <path d="M121 269 V309 M190 250 V284" stroke="#6a5681" stroke-width="2"/>
+    <g transform="translate(121 309)"><rect x="-12" y="4" width="24" height="34" rx="7" fill="#7d3c9b" stroke="#d8a9ff" stroke-width="2"/><rect x="-7" y="-3" width="14" height="9" rx="3" fill="#c5916a"/><circle cx="0" cy="22" r="5" fill="#d7ff9d" opacity=".8"/></g>
+    <g transform="translate(190 284)"><rect x="-11" y="4" width="22" height="30" rx="6" fill="#e27b4b" stroke="#ffd3a2" stroke-width="2"/><rect x="-6" y="-2" width="12" height="8" rx="3" fill="#c5916a"/><circle cx="0" cy="20" r="4" fill="#ffe69d" opacity=".8"/></g>
+  </g>
+  <!-- ground -->
+  <path d="M0 480 Q160 445 330 466 T610 462 T800 484 L800 600 L0 600 Z" fill="#0c1020"/>
+  <path d="M0 524 Q180 490 360 516 T800 522 L800 600 L0 600 Z" fill="#070b14"/>
+  <!-- glow & smoke behind -->
+  <ellipse cx="400" cy="390" rx="290" ry="190" fill="url(#wSteam)"/>
+  <g fill="#97ffc0" opacity=".22" filter="url(#wBlur)"><circle cx="400" cy="294" r="134"/><circle cx="300" cy="228" r="62"/><circle cx="490" cy="220" r="72"/></g>
+  <!-- 3x3 floating brew grid -->
+  <g>
+    <g fill="#0d271c" opacity=".45" filter="url(#wBlur2)">
+      <rect x="295" y="103" width="210" height="154" rx="20"/>
+    </g>
+    <g stroke="#a4ffc1" stroke-width="4" fill="#173f38" fill-opacity=".75">
+      <rect x="299" y="106" width="60" height="42" rx="9" fill="#64f6a2" fill-opacity=".85"/>
+      <rect x="370" y="106" width="60" height="42" rx="9" fill="#c5ffc3" fill-opacity=".9"/>
+      <rect x="441" y="106" width="60" height="42" rx="9" fill="#64f6a2" fill-opacity=".85"/>
+      <rect x="299" y="160" width="60" height="42" rx="9" fill="#b8ffd0" fill-opacity=".9"/>
+      <rect x="370" y="160" width="60" height="42" rx="9" fill="#46da9f" fill-opacity=".9"/>
+      <rect x="441" y="160" width="60" height="42" rx="9" fill="#b8ffd0" fill-opacity=".9"/>
+      <rect x="299" y="214" width="60" height="37" rx="9" fill="#64f6a2" fill-opacity=".85"/>
+      <rect x="370" y="214" width="60" height="37" rx="9" fill="#d6ffc7" fill-opacity=".88"/>
+      <rect x="441" y="214" width="60" height="37" rx="9" fill="#64f6a2" fill-opacity=".85"/>
+    </g>
+    <g fill="#102f28">
+      <circle cx="330" cy="126" r="5"/><circle cx="400" cy="127" r="6"/><circle cx="471" cy="126" r="5"/>
+      <circle cx="329" cy="180" r="5"/><circle cx="400" cy="180" r="6"/><circle cx="471" cy="180" r="5"/>
+      <circle cx="329" cy="233" r="4"/><circle cx="400" cy="233" r="5"/><circle cx="471" cy="233" r="4"/>
+    </g>
+    <g fill="#f1ffcf"><circle cx="329" cy="126" r="2.5"/><circle cx="400" cy="127" r="3"/><circle cx="471" cy="126" r="2.5"/><circle cx="329" cy="180" r="2.5"/><circle cx="400" cy="180" r="3"/><circle cx="471" cy="180" r="2.5"/><circle cx="329" cy="233" r="2"/><circle cx="400" cy="233" r="2.5"/><circle cx="471" cy="233" r="2"/></g>
+    <!-- little bubbles rising -->
+    <g fill="none" stroke="#b9ffd0" stroke-width="2" opacity=".85"><circle cx="278" cy="274" r="8"/><circle cx="517" cy="292" r="11"/><circle cx="560" cy="250" r="5"/><circle cx="250" cy="230" r="5"/><circle cx="339" cy="289" r="4"/><circle cx="456" cy="300" r="4"/></g>
+  </g>
+  <!-- fire under cauldron -->
+  <g>
+    <ellipse cx="400" cy="516" rx="157" ry="30" fill="#ff841f" opacity=".24" filter="url(#wBlur)"/>
+    <path d="M330 503 C 306 465 320 433 327 410 C 331 445 348 450 347 480 C 357 446 359 423 366 403 C 378 438 382 474 374 503 Z" fill="url(#wFire)"/>
+    <path d="M398 505 C 374 476 391 441 397 418 C 402 448 416 454 417 477 C 427 453 432 432 437 408 C 448 447 455 479 441 505 Z" fill="url(#wFire)"/>
+    <path d="M459 503 C 444 476 455 449 464 427 C 462 452 476 460 478 482 C 488 462 492 445 497 427 C 504 459 503 485 493 505 Z" fill="#ffb43c"/>
+    <g fill="#ffe99f"><path d="M348 502 Q339 478 349 462 Q356 481 355 502 Z"/><path d="M409 501 Q401 479 411 463 Q419 482 416 501 Z"/></g>
+    <g fill="#ffbb44" stroke="#8a552a" stroke-width="3"><rect x="268" y="496" width="260" height="24" rx="12" transform="rotate(4 400 510)"/><rect x="278" y="520" width="244" height="22" rx="11" fill="#7c4827" transform="rotate(-5 400 530)"/></g>
+  </g>
+  <!-- cauldron -->
+  <g>
+    <ellipse cx="400" cy="492" rx="176" ry="27" fill="#06080d"/>
+    <path d="M244 362 Q249 467 320 486 Q400 506 480 486 Q551 467 556 362 Z" fill="url(#wIron)" stroke="#08090f" stroke-width="5"/>
+    <ellipse cx="400" cy="359" rx="158" ry="43" fill="#171b26" stroke="#5c6379" stroke-width="5"/>
+    <ellipse cx="400" cy="360" rx="137" ry="33" fill="url(#wBrew)"/>
+    <g fill="none" stroke="#beffb1" stroke-width="2.4" opacity=".8">
+      <ellipse cx="400" cy="360" rx="112" ry="24"/><ellipse cx="400" cy="360" rx="76" ry="16" stroke-dasharray="5 9"/>
+    </g>
+    <g fill="#ebffc4"><circle cx="344" cy="356" r="6"/><circle cx="401" cy="348" r="8"/><circle cx="457" cy="358" r="5"/><circle cx="382" cy="373" r="4"/><circle cx="434" cy="371" r="3.5"/></g>
+    <g fill="none" stroke="#b0ffd1" stroke-width="3"><circle cx="350" cy="376" r="8"/><circle cx="463" cy="340" r="6"/></g>
+    <path d="M256 377 Q204 378 205 345 Q206 323 237 332" fill="none" stroke="#07090f" stroke-width="13" stroke-linecap="round"/>
+    <path d="M544 377 Q596 378 595 345 Q594 323 563 332" fill="none" stroke="#07090f" stroke-width="13" stroke-linecap="round"/>
+    <g fill="none" stroke="#8f97ab" stroke-width="2" opacity=".5"><path d="M287 408 Q350 439 409 440 Q478 435 518 409" stroke-dasharray="3 9"/><path d="M302 455 Q400 479 503 451"/></g>
+    <g fill="none" stroke="#6cffa2" stroke-width="2.4" opacity=".6"><path d="M339 305 Q324 282 343 259 Q357 240 341 218"/><path d="M416 300 Q402 277 419 255 Q435 234 418 203"/><path d="M488 308 Q477 286 493 267 Q506 248 496 231"/></g>
+  </g>
+  <!-- black cat on books, left -->
+  <g>
+    <g transform="translate(141 458)">
+      <rect x="0" y="46" width="114" height="17" rx="4" fill="#5e3c61" stroke="#2d1830" stroke-width="3"/>
+      <rect x="11" y="32" width="91" height="16" rx="4" fill="#7b4e7e" stroke="#2d1830" stroke-width="3"/>
+      <rect x="5" y="21" width="100" height="15" rx="4" fill="#d19756" stroke="#3c2519" stroke-width="3"/>
+      <path d="M34 17 Q25 -17 52 -30 Q72 -39 86 -20 Q104 -2 93 17 Z" fill="#11121c"/>
+      <path d="M36 -24 L27 -42 L48 -32 Z M79 -30 L93 -46 L95 -22 Z" fill="#11121c"/>
+      <path d="M37 -30 L32 -37 L44 -32 Z M79 -32 L88 -39 L88 -28 Z" fill="#865a8e"/>
+      <ellipse cx="48" cy="-16" rx="7" ry="8" fill="#ffe48c"/><ellipse cx="77" cy="-18" rx="7" ry="8" fill="#ffe48c"/>
+      <ellipse cx="48" cy="-16" rx="2.2" ry="7" fill="#1d1324"/><ellipse cx="77" cy="-18" rx="2.2" ry="7" fill="#1d1324"/>
+      <path d="M62 -7 l-4 -4 l8 0 Z" fill="#d793a3"/>
+      <path d="M94 7 Q134 12 124 43" fill="none" stroke="#11121c" stroke-width="10" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(663 421)">
+      <rect x="0" y="28" width="93" height="17" rx="4" fill="#4c6e68" stroke="#182a2a" stroke-width="3"/>
+      <path d="M15 30 Q13 4 38 0 Q58 -2 62 30 Z" fill="#7e48a0" stroke="#d4acff" stroke-width="2"/>
+      <rect x="31" y="-13" width="15" height="14" rx="3" fill="#caa575"/>
+      <path d="M19 5 Q38 18 58 5" fill="none" stroke="#d2b4ec" stroke-width="2"/>
+      <rect x="68" y="14" width="18" height="22" rx="4" fill="#e17f63" stroke="#ffd1ae" stroke-width="2"/><rect x="73" y="8" width="8" height="8" rx="2" fill="#caa575"/>
+    </g>
+  </g>
+  <!-- witch hat hanging on branch -->
+  <g transform="translate(91 222) rotate(-16)">
+    <path d="M0 36 Q-27 36 -37 50 Q0 64 48 50 Q34 38 13 37 L10 0 Q3 -21 -9 -30 Q2 -5 -2 20 Z" fill="#2e1f55" stroke="#7b5cc1" stroke-width="2"/>
+    <path d="M-29 48 Q0 54 43 48" fill="none" stroke="#f6c85c" stroke-width="4"/>
+  </g>
+  <!-- floating lights -->
+  <g fill="#caffce"><circle cx="219" cy="162" r="3"/><circle cx="574" cy="289" r="3"/><circle cx="254" cy="344" r="2.5"/><circle cx="524" cy="64" r="2.2"/><circle cx="724" cy="340" r="2.5"/><circle cx="78" cy="422" r="2.3"/><circle cx="548" cy="473" r="2.7"/></g>
+  <g fill="#caffce" opacity=".3"><circle cx="219" cy="162" r="9"/><circle cx="574" cy="289" r="9"/><circle cx="254" cy="344" r="8"/></g>
+</svg>

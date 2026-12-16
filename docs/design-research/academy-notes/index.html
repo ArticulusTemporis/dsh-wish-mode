@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>学园手册 · Academy Notes 设计系统 v1.0</title>
+<meta name="description" content="从蔚蓝档案两座官网的页面里抽出的设计语言：纸、蓝图、记号笔。一套独立于 Material 的视觉规范与签名单品。">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="spec.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+
+<!-- ============================================================
+     Spec shell — 用 .an-head 演示 Header / Nav 组件
+     ============================================================ -->
+<header class="spec-top">
+  <div class="spec-wrap an-head">
+    <a class="an-head__brand" href="#top" aria-label="学园手册设计系统封面">
+      <img class="an-head__mark" src="assets/halo-mark.svg" alt="">
+      <span class="an-head__word">ACADEMY NOTES<small>学园手册设计系统 · v1.0</small></span>
+    </a>
+    <nav class="an-head__nav" aria-label="规范章节">
+      <a class="an-head__link" href="#principles">原则</a>
+      <a class="an-head__link" href="#color">基础</a>
+      <a class="an-head__link" href="#components" aria-current="page">组件</a>
+      <a class="an-head__link" href="#patterns">模式</a>
+      <a class="an-head__link" href="#tokens">令牌</a>
+    </nav>
+    <div class="an-head__tools">
+      <button class="an-icon-btn an-icon-btn--solid" type="button" data-index-open aria-label="打开全屏目录" aria-controls="an-index" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============================================================
+     IndexMenu — full-screen numbered menu
+     ============================================================ -->
+<div class="an-index" id="an-index" aria-hidden="true" inert>
+  <div class="an-index__top">
+    <span class="an-head__brand">
+      <img class="an-head__mark" src="assets/halo-mark.svg" alt="">
+      <span class="an-head__word">ACADEMY NOTES<small>目录 · TABLE OF CONTENTS</small></span>
+    </span>
+    <button class="an-icon-btn" type="button" data-index-close aria-label="关闭目录">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="an-index__body">
+    <nav class="an-index__list" aria-label="全屏编号目录">
+      <a class="an-index__item" href="#cover" data-index-link><span class="an-index__text"><span class="an-index__cn">封面</span><span class="an-index__en">Cover</span></span><span class="an-leader"></span><span class="an-index__num">01</span></a>
+      <a class="an-index__item" href="#principles" data-index-link><span class="an-index__text"><span class="an-index__cn">原则</span><span class="an-index__en">Principles</span></span><span class="an-leader"></span><span class="an-index__num">02</span></a>
+      <a class="an-index__item" href="#color" data-index-link><span class="an-index__text"><span class="an-index__cn">色彩</span><span class="an-index__en">Color</span></span><span class="an-leader"></span><span class="an-index__num">03</span></a>
+      <a class="an-index__item" href="#type" data-index-link><span class="an-index__text"><span class="an-index__cn">字体</span><span class="an-index__en">Typography</span></span><span class="an-leader"></span><span class="an-index__num">04</span></a>
+      <a class="an-index__item" href="#shape" data-index-link><span class="an-index__text"><span class="an-index__cn">形状空间</span><span class="an-index__en">Shape &amp; Layout</span></span><span class="an-leader"></span><span class="an-index__num">05</span></a>
+      <a class="an-index__item" href="#motion" data-index-link><span class="an-index__text"><span class="an-index__cn">状态动效</span><span class="an-index__en">State &amp; Motion</span></span><span class="an-leader"></span><span class="an-index__num">06</span></a>
+      <a class="an-index__item" href="#components" data-index-link><span class="an-index__text"><span class="an-index__cn">组件</span><span class="an-index__en">Components</span></span><span class="an-leader"></span><span class="an-index__num">07</span></a>
+      <a class="an-index__item" href="#patterns" data-index-link><span class="an-index__text"><span class="an-index__cn">模式</span><span class="an-index__en">Patterns</span></span><span class="an-leader"></span><span class="an-index__num">08</span></a>
+      <a class="an-index__item" href="#access" data-index-link><span class="an-index__text"><span class="an-index__cn">可访问性</span><span class="an-index__en">Accessibility</span></span><span class="an-leader"></span><span class="an-index__num">09</span></a>
+      <a class="an-index__item" href="#tokens" data-index-link><span class="an-index__text"><span class="an-index__cn">令牌</span><span class="an-index__en">Tokens &amp; Files</span></span><span class="an-leader"></span><span class="an-index__num">10</span></a>
+    </nav>
+  </div>
+</div>
+
+<main id="main">
+
+  <!-- ============================================================
+       00 · COVER
+       ============================================================ -->
+  <section class="cover an-field" id="cover" aria-labelledby="cover-title">
+    <div class="spec-wrap">
+      <div class="cover__topline">
+        <p class="an-kicker">From the pages · a design grammar</p>
+        <p class="an-micro">Unofficial study · 2026.12.15 · v1.0</p>
+      </div>
+      <div class="cover__layout">
+        <div class="cover__copy">
+          <h1 class="cover__title" id="cover-title">
+            <span class="cover__title-cn">学园手册</span>
+            <span class="an-display cover__title-en">Academy<br>Notes<i>.</i></span>
+          </h1>
+          <p class="an-copy an-copy--lg cover__lede">一套从《蔚蓝档案》两座官网的页面里抽出来的设计语言。用<b>纸、蓝图、记号笔</b>三样东西，组织页面的呼吸、节奏与重点。借 Material 的「规范方法」，但不借它的骨架。</p>
+          <div class="cover__cta">
+            <a class="an-btn" href="#principles">从六条原则开始 <span aria-hidden="true">↓</span></a>
+            <a class="an-btn an-btn--secondary" href="#tokens">拿 tokens</a>
+          </div>
+          <dl class="cover__facts">
+            <div><dt>Foundations</dt><dd>06</dd></div>
+            <div><dt>Signature parts</dt><dd>11</dd></div>
+            <div><dt>Paper / Blue / Marker</dt><dd>80 · 15 · 5</dd></div>
+          </dl>
+        </div>
+        <div class="cover__collage" aria-label="原创几何风景示意，不包含官方素材">
+          <span class="an-outline cover__outline" aria-hidden="true">Notes</span>
+          <figure class="an-frame cover__frame">
+            <img src="assets/frame-art.svg" alt="原创几何插画：太阳、远山与蓝色湖面">
+            <figcaption class="an-frame__caption"><span>Spring / Campus</span><span>Fig. 001</span></figcaption>
+          </figure>
+          <span class="an-label an-label--marker cover__sticker"><span class="an-tri an-tri--ink" aria-hidden="true"></span>v1.0 试行</span>
+          <div class="cover__note"><b>Not a skin</b>不是 Material 换一套颜色。这是另一套版式语法。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       01 · PRINCIPLES
+       ============================================================ -->
+  <section class="spec-section" id="principles">
+    <div class="spec-wrap">
+      <header class="spec-head">
+        <div>
+          <p class="an-kicker spec-head__kicker">01 / Principles</p>
+          <h2 class="spec-title">先定语法，再调参数</h2>
+        </div>
+        <p class="spec-lead">两座官网给的不是一张颜色表，而是一种<b>编辑语法</b>：纸面、大字、几何、照片和节奏。下面六条是所有后续决策的依据；审美与规则冲突时，先回到这里。</p>
+      </header>
+
+      <div class="principles-grid">
+        <article class="principle"><div class="principle__n">01</div><h3>纸先于色</h3><p>80% 是纸白与浅灰。蓝是印刷油墨，不是墙纸；黄是贴纸，不是主色。先留白，再落墨。</p></article>
+        <article class="principle"><div class="principle__n">02</div><h3>一屏一个重音</h3><p>每屏只放一个超大拉丁词、一个中文标题、至多两张倾斜照片。让一个东西被记住，而不是全部一起喊。</p></article>
+        <article class="principle"><div class="principle__n">03</div><h3>英文造势，中文传意</h3><p>大写压缩拉丁字负责气氛与骨架；圆润的中文标题负责口气；正文只负责让人读懂。三种声音，各司其职。</p></article>
+        <article class="principle"><div class="principle__n">04</div><h3>几何要成套</h3><p>三角拼片 → 平行四边形标题 → 点线 → 斜纹 → 黄色贴纸。它们属于同一个几何家族；只拿一个三角形，就会散。</p></article>
+        <article class="principle"><div class="principle__n">05</div><h3>角色是重力</h3><p>主视觉决定版式重心：人物在左，文案就去右；照片在右，标题就去左。文字围绕图排，而不是压住图。</p></article>
+        <article class="principle"><div class="principle__n">06</div><h3>翻页，不弹跳</h3><p>动效像翻过一页纸：有方向、有留白、有仪式。微反馈 ≤160ms，场景变换 ≥560ms；弹性只留给贴纸。</p></article>
+      </div>
+
+      <div class="sub-head"><h3>不是 Material 换色版</h3><span>Method borrowed · structure rebuilt</span></div>
+      <div class="spec-vs" role="table" aria-label="本系统与 Material 3 的方法差异">
+        <div role="columnheader">维度</div><div role="columnheader">Material 3（参照）</div><div role="columnheader">学园手册（本系统）</div>
+        <div role="rowheader">色彩</div><div>primary / on-primary / surface-container 等角色系统</div><div><strong>paper · ink · blueprint · marker</strong>；80 / 15 / 5 的纸面比例；黄不承担警告语义。</div>
+        <div role="rowheader">字体</div><div>单一无衬线系统，按 display / headline / body / label 分级</div><div><strong>双声部</strong>：中文 voice 字体 + 拉美 display 字体 + 极小英文标注；字体本身就是版式。</div>
+        <div role="rowheader">形状</div><div>统一的 corner radius 尺度，套用于所有组件</div><div><strong>圆角给容器，尖角给几何</strong>：药丸、平行四边形标题、三角底纹各有职责。</div>
+        <div role="rowheader">高度</div><div>阴影 + tonal elevation 的多级表面</div><div><strong>纸张叠层</strong>：内容容器平放；唯一重阴影属于相框；玻璃只存在于图像上。</div>
+        <div role="rowheader">动效</div><div>标准 / 强调曲线与时长表</div><div><strong>翻页仪式</strong>：章节过场徽标、720ms wipe、视差；减少动态时变成瞬切。</div>
+        <div role="rowheader">组件</div><div>通用 UI 组件库（按钮、字段、导航…）</div><div><strong>签名单品优先</strong>：NewsRow、PhotoFrame、PageRail、IndexMenu 等；此版不做通用表单套件。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       02 · COLOR
+       ============================================================ -->
+  <section class="spec-section" id="color">
+    <div class="spec-wrap">
+      <header class="spec-head">
+        <div>
+          <p class="an-kicker spec-head__kicker">02 / Color</p>
+          <h2 class="spec-title">纸、墨、蓝图、记号笔</h2>
+        </div>
+        <p class="spec-lead">把颜色翻译成页面职责：<b>纸</b>负责留白，<b>墨</b>负责读，<b>蓝图</b>负责被记住，<b>记号笔</b>负责把视线钉在一个点上。下面每个色块都能点击复制色值。</p>
+      </header>
+
+      <div class="swatches" aria-label="核心色板">
+        <button class="swatch" type="button" data-hex="#FFFFFF"><span class="swatch__chip" style="background:#FFFFFF"></span><span class="swatch__meta"><code>--an-paper</code><strong>#FFFFFF</strong><small>纯白卡片 / 浮层</small></span></button>
+        <button class="swatch" type="button" data-hex="#F8F8F8"><span class="swatch__chip" style="background:#F8F8F8"></span><span class="swatch__meta"><code>--an-paper-1</code><strong>#F8F8F8</strong><small>页面纸底；截图中占比最高</small></span></button>
+        <button class="swatch" type="button" data-hex="#E7E7E7"><span class="swatch__chip" style="background:#E7E7E7"></span><span class="swatch__meta"><code>--an-rule</code><strong>#E7E7E7</strong><small>1px 分隔线 / 纸边</small></span></button>
+        <button class="swatch" type="button" data-hex="#29292C"><span class="swatch__chip" style="background:#29292C"></span><span class="swatch__meta"><code>--an-ink</code><strong>#29292C</strong><small>主墨色 / 标题与强调</small></span></button>
+        <button class="swatch" type="button" data-hex="#666666"><span class="swatch__chip" style="background:#666666"></span><span class="swatch__meta"><code>--an-muted</code><strong>#666666</strong><small>次级正文（AA 5.4:1）</small></span></button>
+        <button class="swatch" type="button" data-hex="#AFB1B5"><span class="swatch__chip" style="background:#AFB1B5"></span><span class="swatch__meta"><code>--an-ghost</code><strong>#AFB1B5</strong><small>仅装饰：点线、不可用态</small></span></button>
+        <button class="swatch" type="button" data-hex="#1289F9"><span class="swatch__chip" style="background:#1289F9"></span><span class="swatch__meta"><code>--an-blue</code><strong>#1289F9</strong><small>展示蓝：≥24px 标题 / 图形</small></span></button>
+        <button class="swatch" type="button" data-hex="#0B72D0"><span class="swatch__chip" style="background:#0B72D0"></span><span class="swatch__meta"><code>--an-blue-ink</code><strong>#0B72D0</strong><small>行动蓝：小字 / 链接 / 填充按钮</small></span></button>
+        <button class="swatch" type="button" data-hex="#21BBFF"><span class="swatch__chip" style="background:#21BBFF"></span><span class="swatch__meta"><code>--an-signal</code><strong>#21BBFF</strong><small>信号青：只做下划线、点、指示器</small></span></button>
+        <button class="swatch" type="button" data-hex="#FFD131"><span class="swatch__chip" style="background:#FFD131"></span><span class="swatch__meta"><code>--an-marker</code><strong>#FFD131</strong><small>记号黄：高亮 / 贴纸底，配 ink</small></span></button>
+        <button class="swatch" type="button" data-hex="#FFE178"><span class="swatch__chip" style="background:#FFE178"></span><span class="swatch__meta"><code>--an-marker-soft</code><strong>#FFE178</strong><small>贴纸描边 / 次级高亮</small></span></button>
+        <button class="swatch" type="button" data-hex="#071B45"><span class="swatch__chip" style="background:#071B45"></span><span class="swatch__meta"><code>--an-night</code><strong>#071B45</strong><small>图上深蓝墨（不要用纯黑）</small></span></button>
+      </div>
+
+      <div class="ratio-bar" aria-hidden="true"><span style="width:80%"></span><span style="width:15%"></span><span style="width:5%"></span></div>
+      <div class="ratio-caption"><span><b>80%</b> paper / paper-1 / rule</span><span><b>15%</b> blueprint + signal + ink</span><span><b>&lt;5%</b> marker 记号笔</span></div>
+
+      <div class="note-grid">
+        <div class="note-card"><b>可读蓝：<code>#0B72D0</code></b><p>原站的 <code>#1289F9</code> 在纸上只有 3.5:1，只够大标题。本系统把正文链接、小字、白字填充按钮统一交给 AA 的 <code>blue-ink</code>，同时保留亮蓝给展示。</p></div>
+        <div class="note-card"><b>黄不配白字</b><p><code>ink</code> 压黄是 9.96:1；白字压黄只有 1.46:1。黄色只做「贴纸底 / 高亮标」，文字永远是墨色。</p></div>
+        <div class="note-card"><b>三类颜色不做文字</b><p><code>signal</code>（2.18:1）、<code>ghost</code>（2.15:1）与 <code>marker</code> 只能做下划线、点、底色与装饰；不要拿来写正文。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       03 · TYPOGRAPHY
+       ============================================================ -->
+  <section class="spec-section" id="type">
+    <div class="spec-wrap">
+      <header class="spec-head">
+        <div>
+          <p class="an-kicker spec-head__kicker">03 / Typography</p>
+          <h2 class="spec-title">中文是口气，拉丁是骨架</h2>
+        </div>
+        <p class="spec-lead">原站不靠同一支无衬线包打天下。它让圆润的中文标题说「话」，让压缩的大写拉丁字先声夺人，再用 10–12px 的极小英文做标注。<b>三种声音必须同时在场，但不要互相打架。</b></p>
+      </header>
+
+      <div class="type-specimen">
+        <div class="type-row">
+          <div class="type-row__sample"><p class="an-display an-display--xxl" style="font-size:clamp(3.6rem,7.6vw,7.4rem)">Academy</p></div>
+          <div class="type-row__meta"><b>Display XXL</b><em>--an-font-display</em> / 800 italic<br>clamp(4.5rem, 8.6vw, 8.5rem) / uppercase</div>
+        </div>
+        <div class="type-row">
+          <div class="type-row__sample"><p class="an-outline" style="font-size:clamp(3.6rem,8.4vw,8rem)">Notes</p></div>
+          <div class="type-row__meta"><b>Outline display</b><em>--an-text-outline</em><br>fill transparent / 1.5px stroke；只放在留白</div>
+        </div>
+        <div class="type-row">
+          <div class="type-row__sample"><p class="an-headline" style="font-size:clamp(2.2rem,4.4vw,4.2rem)">青春，是翻开的下一页。</p></div>
+          <div class="type-row__meta"><b>Voice H1</b><em>--an-font-voice</em> / 400<br>ZCOOL QingKe HuangYou（开源替代）</div>
+        </div>
+        <div class="type-row">
+          <div class="type-row__sample"><p class="an-headline an-headline--h2">社团快讯</p></div>
+          <div class="type-row__meta"><b>Voice H2</b><em>--an-text-h2</em><br>clamp(1.75rem, 2.8vw, 2.75rem) / line-height 1.12</div>
+        </div>
+        <div class="type-row">
+          <div class="type-row__sample"><p class="an-copy an-copy--lg">欢迎来到青空学园。这里没有标准答案，只有正在展开的下一页。带上你的好奇心，翻开这本手册，和朋友们一起把平凡的日子过成奇迹。</p></div>
+          <div class="type-row__meta"><b>Body Large</b><em>--an-font-body</em> / 400<br>18px / line-height 1.8 / max 34rem</div>
+        </div>
+        <div class="type-row">
+          <div class="type-row__sample"><p class="an-eyebrow">Blue Archive /// Character Info</p></div>
+          <div class="type-row__meta"><b>Micro</b><em>--an-font-micro</em> / 700<br>11px / letter-spacing 0.13em / uppercase</div>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-top:1.4rem">
+        <table class="spec-table">
+          <thead><tr><th>Token</th><th>字体族</th><th>字号 / 行高</th><th>使用场景</th></tr></thead>
+          <tbody>
+            <tr><td><code>--an-text-display-xxl</code></td><td>Barlow Condensed / 800 italic</td><td>clamp(4.5rem, 8.6vw, 8.5rem) / .92</td><td>一屏一个的英文主词</td></tr>
+            <tr><td><code>--an-text-display-xl</code></td><td>Barlow Condensed / 800 italic</td><td>clamp(3.25rem, 6.4vw, 6.5rem) / .92</td><td>次级大英文、人物名</td></tr>
+            <tr><td><code>--an-text-outline</code></td><td>Barlow Condensed / 800 italic</td><td>clamp(4.5rem, 11vw, 11rem) / .9</td><td>只描边的背景字：NEWS / NOTES</td></tr>
+            <tr><td><code>--an-text-h1</code></td><td>ZCOOL QingKe HuangYou / 400</td><td>clamp(2.5rem, 4.8vw, 4.5rem) / 1.12</td><td>中文大标题</td></tr>
+            <tr><td><code>--an-text-h2</code></td><td>ZCOOL QingKe HuangYou / 400</td><td>clamp(1.75rem, 2.8vw, 2.75rem) / 1.12</td><td>章节标题、标牌</td></tr>
+            <tr><td><code>--an-text-body</code></td><td>Noto Sans SC / 400</td><td>1rem / 1.8</td><td>正文；最小 14px（--an-text-sm）</td></tr>
+            <tr><td><code>--an-text-micro</code></td><td>Space Grotesk / 500–700</td><td>0.6875rem / 1.4 / tracking .13em</td><td>眉题、日期、SCROLL、只在英文</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note-grid">
+        <div class="note-card"><b>一屏最多三种声音</b><p>1 个 display + 1 个 voice + 1 组 micro。不要在同一句里混用两种拉丁字体，也不要把中文正文放进描边大字。</p></div>
+        <div class="note-card"><b>中文不拉开字距</b><p>中文标题只给 <code>letter-spacing:.015em</code>；把大字距留给全大写英文 micro（<code>.13em</code>）。</p></div>
+        <div class="note-card"><b>字体授权</b><p>本页示例用开源替代：Barlow Condensed、ZCOOL QingKe HuangYou、Noto Sans SC、Space Grotesk。未打包原站商用字体。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       04 · SHAPE & LAYOUT
+       ============================================================ -->
+  <section class="spec-section" id="shape">
+    <div class="spec-wrap">
+      <header class="spec-head">
+        <div>
+          <p class="an-kicker spec-head__kicker">04 / Shape &amp; Layout</p>
+          <h2 class="spec-title">圆角给容器，尖角给几何</h2>
+        </div>
+        <p class="spec-lead">圆角与尖角不是两种风格，而是两种句法：<b>容器</b>用柔和的圆角包住内容；<b>几何母题</b>（三角、斜切、点线）保持尖锐，用来组织节奏。</p>
+      </header>
+
+      <div class="shape-row">
+        <div class="shape-cell"><div class="shape-cell__view"><span class="shape-box shape-box--sm">6px</span></div><div class="shape-cell__meta"><code>--an-radius-sm · 6px</code><small>标签 / 小徽章</small></div></div>
+        <div class="shape-cell"><div class="shape-cell__view"><span class="shape-box shape-box--md">10px</span></div><div class="shape-cell__meta"><code>--an-radius-md · 10px</code><small>按钮 / 小卡</small></div></div>
+        <div class="shape-cell"><div class="shape-cell__view"><span class="shape-box">16px</span></div><div class="shape-cell__meta"><code>--an-radius-lg · 16px</code><small>卡片 / 面板</small></div></div>
+        <div class="shape-cell"><div class="shape-cell__view"><span class="shape-box shape-box--xl">28px</span></div><div class="shape-cell__meta"><code>--an-radius-xl · 28px</code><small>舞台 / 大容器</small></div></div>
+        <div class="shape-cell"><div class="shape-cell__view"><span class="shape-box shape-box--pill">999px</span></div><div class="shape-cell__meta"><code>--an-radius-pill</code><small>按钮 / 页码 / 所有 CTA</small></div></div>
+        <div class="shape-cell"><div class="shape-cell__view"><span class="shape-box shape-box--tri" aria-hidden="true"></span><span class="shape-box shape-box--circle" aria-hidden="true">44</span></div><div class="shape-cell__meta"><code>clip-path / 2.75rem</code><small>三角贴纸；圆形触控 44px</small></div></div>
+        <div class="shape-cell"><div class="shape-cell__view"><span class="an-label an-label--sm"><span class="an-tri" aria-hidden="true"></span>世界观概况</span></div><div class="shape-cell__meta"><code>--an-label-skew · -12deg</code><small>平行四边形标题块；文字不歪</small></div></div>
+        <div class="shape-cell"><div class="shape-cell__view"><span class="an-leader" style="width:100%;color:var(--an-blue);"></span><hr class="an-hatch" style="width:100%;border:0;margin:0"></div><div class="shape-cell__meta"><code>.an-leader / .an-hatch</code><small>点线引路；斜纹做条</small></div></div>
+      </div>
+
+      <div class="sub-head"><h3>版心与节奏</h3><span>12 columns · generous gutter</span></div>
+      <div class="layout-demo">
+        <div class="layout-demo__grid" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="layout-demo__meta"><span><code>--an-page-max: 80rem</code> 版心 1280</span><span><code>--an-gutter: clamp(1.25rem, 5.5vw, 5rem)</code> 1440 → 79px</span><span><code>--an-grid-gap: clamp(.75rem, 1.6vw, 1.5rem)</code></span><span>分界：<code>52rem</code> (832px)</span></div>
+      </div>
+      <div class="layout-notes">
+        <div class="layout-note"><b>Stage · 舞台</b>100dvh 场景 + 一侧 26rem 文案列 + 底部 PageRail。中间用图上遮罩保证可读；一屏只表达一个主题。</div>
+        <div class="layout-note"><b>Spread · 跨页</b>左文右图或反之，2–4 栏；图片可倾斜 ±1.6°，别超过 2.5°。文字区和相框至少隔 2rem。</div>
+        <div class="layout-note"><b>Index · 索引</b>列表/档案/目录：标签 → 日期 → 标题 → 箭头；只留 1px 纸边，不加卡片阴影。</div>
+        <div class="layout-note"><b>Re-layout · 重排</b>≤832px：舞台 → 纵向堆叠；12 列 → 4 列；Header → IndexMenu；目标触控 44px，不把桌面端等比缩小。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       05 · STATE & MOTION
+       ============================================================ -->
+  <section class="spec-section" id="motion">
+    <div class="spec-wrap">
+      <header class="spec-head">
+        <div>
+          <p class="an-kicker spec-head__kicker">05 / State &amp; Motion</p>
+          <h2 class="spec-title">像纸一样叠，像翻页一样动</h2>
+        </div>
+        <p class="spec-lead">状态用<b>墨色变化</b>与纸面标记，而不是 Material 的覆盖层。Hover 是墨色变深，Active 是按下 1px，Focus 是清晰的 3px 行动蓝环。动效只来自一种想象：翻过一页纸。</p>
+      </header>
+
+      <div class="state-grid" aria-label="按钮状态矩阵">
+        <div class="state-cell"><span class="state-cell__label">Default</span><button class="an-btn" type="button">翻开手册</button></div>
+        <div class="state-cell"><span class="state-cell__label">Hover</span><button class="an-btn is-hover" type="button">翻开手册</button></div>
+        <div class="state-cell"><span class="state-cell__label">Pressed</span><button class="an-btn is-hover is-pressed" type="button">翻开手册</button></div>
+        <div class="state-cell"><span class="state-cell__label">Focus</span><button class="an-btn is-focus" type="button">翻开手册</button></div>
+        <div class="state-cell"><span class="state-cell__label">Disabled</span><button class="an-btn" type="button" disabled>翻开手册</button></div>
+      </div>
+
+      <div class="motion-grid" style="margin-top:1rem">
+        <div class="motion-panel">
+          <h4>时长：微反馈快，翻页慢</h4>
+          <div class="motion-bar-row"><b>--an-dur-1</b><span class="motion-bar" style="width:11%"></span><span>80ms</span></div>
+          <div class="motion-bar-row"><b>--an-dur-2</b><span class="motion-bar" style="width:22%"></span><span>160ms</span></div>
+          <div class="motion-bar-row"><b>--an-dur-3</b><span class="motion-bar" style="width:36%"></span><span>260ms</span></div>
+          <div class="motion-bar-row"><b>--an-dur-4</b><span class="motion-bar" style="width:78%"></span><span>560ms</span></div>
+          <div class="motion-bar-row"><b>--an-dur-page</b><span class="motion-bar" style="width:100%"></span><span>720ms</span></div>
+          <div class="motion-try">
+            <button class="an-btn an-btn--night" type="button" data-play-splash>播放「翻页」过场 <span class="an-plus" aria-hidden="true">▶</span></button>
+            <p>淡蓝渐层 + 徽标；示例停留 1.1s，可用 Esc 关闭。</p>
+          </div>
+        </div>
+        <div class="motion-panel">
+          <h4>曲线与约束</h4>
+          <ul class="easing-list">
+            <li><code>--an-ease-out</code><span>cubic-bezier(.22,.61,.36,1) — hover / 入场 / 展开</span></li>
+            <li><code>--an-ease-inout</code><span>cubic-bezier(.65,0,.35,1) — 翻页 wipe / 轮播</span></li>
+            <li><code>--an-ease-stamp</code><span>cubic-bezier(.2,.9,.25,1.3) — 仅贴纸、≤6px 过冲</span></li>
+          </ul>
+          <ul class="a11y-list" style="grid-template-columns:1fr;margin-top:.8rem">
+            <li class="a11y-item"><b>视差 ≤ 12px</b>图片放大不超过 1.04；背景视频必须有暂停且不能自动出声。</li>
+            <li class="a11y-item"><b>减少动态</b><code>prefers-reduced-motion</code> 时，tokens 的时长折叠到 1ms；过场只留 150ms 的静态闪切。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       06 · COMPONENTS
+       ============================================================ -->
+  <section class="spec-section" id="components">
+    <div class="spec-wrap">
+      <header class="spec-head">
+        <div>
+          <p class="an-kicker spec-head__kicker">06 / Components</p>
+          <h2 class="spec-title">十一个签名单品</h2>
+        </div>
+        <p class="spec-lead">这里只定义<b>有来源、有性格</b>的部件，不做通用表单库。每个都给出结构、状态与禁用方式；先有页面语义，再有组件。</p>
+      </header>
+
+      <div class="comp-grid">
+
+        <!-- 01 Button / IconButton -->
+        <article class="comp-card">
+          <div class="comp-card__head">
+            <h3 class="comp-card__name"><span class="comp-card__num">01</span><span>按钮与图标按钮</span></h3>
+            <span class="comp-card__en">Button / IconButton</span>
+          </div>
+          <div class="comp-stage">
+            <div class="comp-demo-row">
+              <button class="an-btn" type="button">翻开手册</button>
+              <button class="an-btn an-btn--night" type="button">立即下载 <span class="an-plus" aria-hidden="true">＋</span></button>
+              <button class="an-btn an-btn--secondary" type="button">查看详情</button>
+            </div>
+            <div class="comp-demo-row">
+              <button class="an-icon-btn" type="button" aria-label="账号"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c.7-4 3.3-6 7-6s6.3 2 7 6"/></svg></button>
+              <button class="an-icon-btn an-icon-btn--solid" type="button" aria-label="音乐"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></button>
+              <button class="an-icon-btn an-icon-btn--solid" type="button" aria-label="打开目录" data-index-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+            </div>
+          </div>
+          <div class="comp-spec"><ul>
+            <li><code>md 48px</code> / <code>sm 36</code> / <code>lg 56</code>，胶囊 <code>999px</code>，文字 14–16px/700。</li>
+            <li>Hover 变深；Pressed <code>translateY(1px)</code>；Focus 3px 行动蓝环；Disabled 38% 不透明度。</li>
+            <li>IconButton 永远 44px 圆形；主视觉可用 ghost 反白版本。</li>
+          </ul></div>
+        </article>
+
+        <!-- 02 Tag / ParallelogramLabel -->
+        <article class="comp-card">
+          <div class="comp-card__head">
+            <h3 class="comp-card__name"><span class="comp-card__num">02</span><span>标签与平行四边形标题</span></h3>
+            <span class="comp-card__en">Tag / Label</span>
+          </div>
+          <div class="comp-stage comp-stage--field">
+            <div class="comp-demo-row">
+              <span class="an-tag">活动</span>
+              <span class="an-tag an-tag--marker">公告</span>
+              <span class="an-tag an-tag--quiet">新闻</span>
+              <span class="an-tag an-tag--outline">档案</span>
+            </div>
+            <div class="comp-demo-row">
+              <span class="an-label"><span class="an-tri" aria-hidden="true"></span>世界观概况</span>
+              <span class="an-label an-label--marker an-label--sm">社团快讯</span>
+              <span class="an-label an-label--ink an-label--sm">学生名册</span>
+            </div>
+          </div>
+          <div class="comp-spec"><ul>
+            <li>Tag：高 24px，圆角 6px，12px/700；黄底只配墨字。</li>
+            <li>Label：<code>::before</code> 做 <code>-12deg</code> 斜切，文字保持水平；每屏 ≤2 个。</li>
+            <li>Label 的黄色三角是签名记号：表示「这是标题，不是正文」。</li>
+          </ul></div>
+        </article>
+
+        <!-- 03 NewsRow -->
+        <article class="comp-card">
+          <div class="comp-card__head">
+            <h3 class="comp-card__name"><span class="comp-card__num">03</span><span>新闻行</span></h3>
+            <span class="comp-card__en">NewsRow</span>
+          </div>
+          <div class="comp-stage comp-stage--field">
+            <div class="comp-news-wrap">
+              <div class="an-news" aria-label="新闻列表示例">
+                <a class="an-news-row" href="#components"><span class="an-tag an-tag--marker">活动</span><span class="an-news-row__date">26.12.11</span><span class="an-news-row__title">春季摄影展 · 把校园装进底片</span><span class="an-news-row__arrow" aria-hidden="true">↗</span></a>
+                <a class="an-news-row" href="#components"><span class="an-tag">公告</span><span class="an-news-row__date">26.12.09</span><span class="an-news-row__title">新闻部冬季招新开始</span><span class="an-news-row__arrow" aria-hidden="true">↗</span></a>
+                <a class="an-news-row" href="#components"><span class="an-tag an-tag--quiet">新闻</span><span class="an-news-row__date">26.12.04</span><span class="an-news-row__title">图书馆延长开放时间至 21:00</span><span class="an-news-row__arrow" aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+            <div class="comp-news-footer"><a class="an-textlink" href="#components">更多新闻</a></div>
+          </div>
+          <div class="comp-spec"><ul>
+            <li>列：Tag · Date · Title · Arrow；行间只用 1px 纸边，无底色、无阴影。</li>
+            <li>整行是链接；Hover 让标题变 <code>blue-ink</code>，箭头右移 4px。</li>
+            <li>移动端折成两行：Tag/Date 一行，标题占满宽度。</li>
+          </ul></div>
+        </article>
+
+        <!-- 04 PhotoFrame -->
+        <article class="comp-card">
+          <div class="comp-card__head">
+            <h3 class="comp-card__name"><span class="comp-card__num">04</span><span>倾斜相框</span></h3>
+            <span class="comp-card__en">PhotoFrame</span>
+          </div>
+          <div class="comp-stage comp-stage--field">
+            <div class="frame-demo">
+              <figure class="an-frame">
+                <img src="assets/frame-art.svg" alt="原创几何风景：太阳与蓝色山湖">
+                <figcaption class="an-frame__caption"><span>Spring</span><span>Fig. 01</span></figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="comp-spec"><ul>
+            <li>白相纸边 <code>10px</code>，外阴影只给相框；倾斜默认 <code>-1.6°</code>，右倾用 <code>--right</code>。</li>
+            <li>Hover 慢慢回正（560ms）；不要给文字卡片加旋转。</li>
+            <li>可选胶带 <code>.an-frame__tape</code>；一屏最多一个。</li>
+          </ul></div>
+        </article>
+
+        <!-- 05 GlassCard -->
+        <article class="comp-card">
+          <div class="comp-card__head">
+            <h3 class="comp-card__name"><span class="comp-card__num">05</span><span>玻璃卡</span></h3>
+            <span class="comp-card__en">GlassCard</span>
+          </div>
+          <div class="comp-stage comp-stage--scene">
+            <div class="glass-demo">
+              <article class="an-card an-card--glass">
+                <p class="an-eyebrow an-card__eyebrow">Announcement / 12.11</p>
+                <h4 class="an-card__title">春季摄影展</h4>
+                <p class="an-card__body">把校园的春天装进底片。带上相机，在北门集合。</p>
+                <div class="an-actions"><a class="an-btn an-btn--paper an-btn--sm" href="#components">查看详情</a></div>
+              </article>
+            </div>
+          </div>
+          <div class="comp-spec"><ul>
+            <li>它只在图/视频上成立：<code>rgba(255,255,255,.14)</code> + 16px blur + 白描边。</li>
+            <li>不支持 backdrop-filter 时退回 <code>rgba(8,25,56,.74)</code>，保证对比。</li>
+            <li>卡片里不再放玻璃卡；一屏 ≤3 块。</li>
+          </ul></div>
+        </article>
+
+        <!-- 06 PageRail -->
+        <article class="comp-card">
+          <div class="comp-card__head">
+            <h3 class="comp-card__name"><span class="comp-card__num">06</span><span>页码轨</span></h3>
+            <span class="comp-card__en">PageRail</span>
+          </div>
+          <div class="comp-stage">
+            <div class="rail-demo">
+              <div class="an-rail an-rail--on-dark" aria-hidden="true">
+                <span class="an-rail__dots"><i class="an-rail__dot"></i><i class="an-rail__dot"></i><i class="an-rail__dot is-active"></i><i class="an-rail__dot"></i><i class="an-rail__dot"></i><i class="an-rail__dot"></i><i class="an-rail__dot"></i><i class="an-rail__dot"></i><i class="an-rail__dot"></i><i class="an-rail__dot"></i></span>
+                <span class="an-rail__count"><b>01</b> / 05</span>
+                <span class="an-rail__hint">Scroll</span>
+              </div>
+            </div>
+            <div class="rail-demo rail-demo--paper">
+              <div class="an-rail" aria-hidden="true">
+                <span class="an-rail__dots"><i class="an-rail__dot"></i><i class="an-rail__dot is-active"></i><i class="an-rail__dot"></i><i class="an-rail__dot"></i><i class="an-rail__dot"></i></span>
+                <span class="an-rail__count"><b>02</b> / 05</span>
+                <span class="an-rail__hint">Scroll</span>
+              </div>
+            </div>
+          </div>
+          <div class="comp-spec"><ul>
+            <li>左下角固定：点轨 + <code>01 / 05</code>（display italic）+ SCROLL 提示。</li>
+            <li>它是进度，不是主导航；导航交给 Header / IndexMenu。</li>
+            <li>深底用 <code>.an-rail--on-dark</code>：点与文字反白，激活点用 signal。</li>
+          </ul></div>
+        </article>
+
+        <!-- 07 IndexMenu -->
+        <article class="comp-card">
+          <div class="comp-card__head">
+            <h3 class="comp-card__name"><span class="comp-card__num">07</span><span>整屏编号目录</span></h3>
+            <span class="comp-card__en">IndexMenu</span>
+          </div>
+          <div class="comp-stage comp-stage--field">
+            <div class="comp-demo-col">
+              <p class="an-copy an-copy--sm" style="font-size:.82rem;max-width:24rem">把导航做成一张可以「翻」的目录页：中文大字、英文斜体副标、点线引导、描边编号；选中项加浅蓝描边与黄色三角。</p>
+              <button class="an-btn an-btn--night" type="button" data-index-open>打开整屏目录 Demo <span class="an-plus" aria-hidden="true">↗</span></button>
+            </div>
+          </div>
+          <div class="comp-spec"><ul>
+            <li>整屏纸底 + 三角底纹；顶部保持与 Header 同高的品牌栏。</li>
+            <li>项结构：<code>中文 → 英文 → 点线 → 编号</code>；编号为透明填充、1px 描边。</li>
+            <li>打开时锁滚动、Esc 关闭、焦点回到触发按钮；关闭时 <code>inert</code>。</li>
+          </ul></div>
+        </article>
+
+        <!-- 08 Header -->
+        <article class="comp-card">
+          <div class="comp-card__head">
+            <h3 class="comp-card__name"><span class="comp-card__num">08</span><span>页头导航</span></h3>
+            <span class="comp-card__en">Header</span>
+          </div>
+          <div class="comp-stage" style="padding:.9rem 1rem">
+            <div class="head-demo-wrap">
+              <div class="an-head">
+                <span class="an-head__brand">
+                  <img class="an-head__mark" src="assets/halo-mark.svg" alt="">
+                  <span class="an-head__word">ACADEMY NOTES</span>
+                </span>
+                <nav class="an-head__nav" aria-label="页头演示">
+                  <span class="an-head__link">首页</span>
+                  <span class="an-head__link is-active">快讯</span>
+                  <span class="an-head__link">设定</span>
+                  <span class="an-head__link">档案</span>
+                </nav>
+                <span class="an-head__tools">
+                  <span class="an-icon-btn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c.7-4 3.3-6 7-6s6.3 2 7 6"/></svg></span>
+                </span>
+              </div>
+            </div>
+          </div>
+          <div class="comp-spec"><ul>
+            <li>高 <code>--an-header-height</code>；左 logo、中间语音字体导航、右 icon 工具。</li>
+            <li>激活态：墨色文字 + 12px 信号青下划线；<b>不要</b>把 13px 的 nav 文字直接染成 signal。</li>
+            <li>压在图上用 <code>.an-head--on-dark</code>；移动端隐藏 nav，只留目录按钮。</li>
+          </ul></div>
+        </article>
+
+        <!-- 09 Carousel (wide) -->
+        <article class="comp-card comp-card--wide">
+          <div class="comp-card__head">
+            <h3 class="comp-card__name"><span class="comp-card__num">09</span><span>轮播</span></h3>
+            <span class="comp-card__en">Carousel</span>
+          </div>
+          <div class="comp-stage carousel-stage">
+            <div class="an-carousel" data-carousel>
+              <div class="an-carousel__track" tabindex="0" aria-label="卡片轮播示例，可用左右箭头或滚动">
+                <article class="an-slide">
+                  <div class="mini-art" aria-hidden="true"></div>
+                  <h4>春季摄影展</h4>
+                  <p>把校园的春天装进底片。北门集合，带上相机与好奇心。</p>
+                </article>
+                <article class="an-slide">
+                  <div class="mini-art" aria-hidden="true"></div>
+                  <h4>天台观测会</h4>
+                  <p>今晚的云很薄。带上热可可，一起等一颗流星。</p>
+                </article>
+                <article class="an-slide">
+                  <div class="mini-art" aria-hidden="true"></div>
+                  <h4>社团招新日</h4>
+                  <p>新闻部、摄影部、天文部，都在旧校舍前等你。</p>
+                </article>
+                <article class="an-slide">
+                  <div class="mini-art" aria-hidden="true"></div>
+                  <h4>旧校舍的午后</h4>
+                  <p>阳光斜着穿过走廊。听说那间空教室，今天有钢琴声。</p>
+                </article>
+              </div>
+              <div class="an-carousel__foot">
+                <div class="an-carousel__btns">
+                  <button class="an-icon-btn" type="button" data-carousel-prev aria-label="上一张"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+                  <button class="an-icon-btn" type="button" data-carousel-next aria-label="下一张"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+                </div>
+                <span class="an-carousel__pager" aria-live="polite"><b data-carousel-current>01</b> / <span data-carousel-total>03</span></span>
+              </div>
+            </div>
+          </div>
+          <div class="comp-spec"><ul>
+            <li>横向滚动 + scroll-snap；箭头是 44px 圆形图标按钮；数字用 display italic。</li>
+            <li>每个 slide 有语义标题；pager 用 aria-live。</li>
+            <li>自动播放只给 Hero 视频：必须有暂停，且减少动态时禁用。</li>
+          </ul></div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       07 · PATTERNS — HeroStage live
+       ============================================================ -->
+  <section class="spec-section" id="patterns">
+    <div class="spec-wrap">
+      <header class="spec-head">
+        <div>
+          <p class="an-kicker spec-head__kicker">07 / Patterns</p>
+          <h2 class="spec-title">把部件拼成一张页面</h2>
+        </div>
+        <p class="spec-lead">舞台、跨页、索引、图集——原站用它们组织整屏内容。别把它们当成模板页，而是四种节奏。下面是一张完整的 <b>HeroStage</b> 实景示意图。</p>
+      </header>
+
+      <div class="an-stage stage-demo pattern-stage-wrap" aria-label="HeroStage 模式示例">
+        <div class="an-stage__media" aria-hidden="true"></div>
+        <div class="an-stage__scrim" aria-hidden="true"></div>
+        <div class="an-stage__inner">
+          <div class="an-head an-head--on-dark">
+            <span class="an-head__brand">
+              <img class="an-head__mark" src="assets/halo-mark-light.svg" alt="">
+              <span class="an-head__word">ACADEMY NOTES<small>AOZORA ACADEMY · HANDBOOK</small></span>
+            </span>
+            <nav class="an-head__nav" aria-label="舞台示例导航">
+              <span class="an-head__link" aria-current="true">首页</span>
+              <span class="an-head__link">快讯</span>
+              <span class="an-head__link">设定</span>
+              <span class="an-head__link">档案</span>
+            </nav>
+            <span class="an-head__tools" aria-hidden="true">
+              <span class="an-icon-btn an-icon-btn--on-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span>
+            </span>
+          </div>
+
+          <div class="an-stage__copy">
+            <p class="an-eyebrow an-eyebrow--on-dark">Welcome to Aozora Academy</p>
+            <h3 class="an-stage__title">欢迎来到<br><span class="an-stage__blue">青空学园</span></h3>
+            <p class="an-stage__en">A new page begins here</p>
+            <p class="an-stage__desc">把平凡的日子，过成值得夹进手册的一页。今天，又会有什么故事在等着你呢？</p>
+            <div class="an-stage__actions">
+              <a class="an-btn an-btn--paper" href="#color">翻开手册</a>
+              <a class="an-btn an-btn--outline-light" href="#components">看看部件</a>
+            </div>
+          </div>
+
+          <div class="an-stage__foot">
+            <span class="an-stage__badge" aria-hidden="true">16+<small>示例</small></span>
+            <div class="an-rail an-rail--on-dark" aria-hidden="true">
+              <span class="an-rail__dots"><i class="an-rail__dot is-active"></i><i class="an-rail__dot"></i><i class="an-rail__dot"></i><i class="an-rail__dot"></i><i class="an-rail__dot"></i><i class="an-rail__dot"></i><i class="an-rail__dot"></i><i class="an-rail__dot"></i><i class="an-rail__dot"></i><i class="an-rail__dot"></i><i class="an-rail__dot"></i><i class="an-rail__dot"></i></span>
+              <span class="an-rail__count"><b>01</b> / 05</span>
+              <span class="an-rail__hint">Scroll</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pattern-caption"><span><code>.an-stage</code> → <code>.an-stage__media</code> / <code>__scrim</code> / <code>__copy</code> / <code>__foot</code></span><span>示例插画为自绘 SVG · 不含官方素材</span></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       08 · ACCESSIBILITY
+       ============================================================ -->
+  <section class="spec-section" id="access">
+    <div class="spec-wrap">
+      <header class="spec-head">
+        <div>
+          <p class="an-kicker spec-head__kicker">08 / Accessibility</p>
+          <h2 class="spec-title">可读性是底线，不是选项</h2>
+        </div>
+        <p class="spec-lead">原站的审美可以保留，但两处低对比要修：<b>#1289F9 上的白字</b>与 <b>#21BBFF 的小号激活文字</b>。本系统用行动蓝与下划线解决，而不是牺牲风格。</p>
+      </header>
+
+      <div class="table-wrap">
+        <table class="spec-table">
+          <thead><tr><th>组合</th><th>对比度</th><th>结论</th></tr></thead>
+          <tbody>
+            <tr><td>ink <code>#29292C</code> on paper-1 <code>#F8F8F8</code></td><td><strong>13.66 : 1</strong></td><td>AAA · 标题与正文都可</td></tr>
+            <tr><td>muted <code>#666666</code> on paper-1</td><td><strong>5.41 : 1</strong></td><td>AA · 正文安全</td></tr>
+            <tr><td>blue-ink <code>#0B72D0</code> on white</td><td><strong>4.85 : 1</strong></td><td>AA · 小字链接 / 按钮文字</td></tr>
+            <tr><td>white on blue-ink <code>#0B72D0</code></td><td><strong>4.85 : 1</strong></td><td>AA · 填充按钮</td></tr>
+            <tr><td>ink on marker <code>#FFD131</code></td><td><strong>9.96 : 1</strong></td><td>AAA · 贴纸 / 高亮</td></tr>
+            <tr><td>blue <code>#1289F9</code> on white</td><td><strong>3.52 : 1</strong></td><td>仅大号文字（≥24px，或 ≥18.66px 粗体）与图形</td></tr>
+            <tr><td>signal <code>#21BBFF</code> on white</td><td><strong>2.18 : 1</strong></td><td>非文字：下划线、点、指示器</td></tr>
+            <tr><td>ghost <code>#AFB1B5</code> on white</td><td><strong>2.15 : 1</strong></td><td>装饰 / 不可用态；不写正文</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <ul class="a11y-list">
+        <li class="a11y-item"><b>焦点永远看得见</b>3px 行动蓝轮廓，offset 3px；图上用白色。不要 <code>outline:none</code>。IconButton 也要有 <code>aria-label</code>。</li>
+        <li class="a11y-item"><b>44px 触控</b>圆形图标按钮固定 44px；按钮至少 36px（sm），移动端主操作 48px。相邻可点击区域间距 ≥8px。</li>
+        <li class="a11y-item"><b>减少动态</b><code>prefers-reduced-motion: reduce</code> 把时长折叠到 1ms；移除视差、自动轮播与 splash 动画，只保留即时状态变化。</li>
+        <li class="a11y-item"><b>键盘与目录</b>IndexMenu 打开时锁滚动、Esc 关闭、关闭时 <code>inert</code>、焦点返回触发按钮；Carousel 箭头可键盘操作。</li>
+        <li class="a11y-item"><b>视频与音频</b>背景视频静音、有暂停；有声音的音乐按钮必须可关闭且默认关闭；别用纯视频传达必要信息。</li>
+        <li class="a11y-item"><b>语义结构</b>每屏一个 h2/h3；装饰用 <code>aria-hidden</code>；图片写清 alt；数字页码用 <code>aria-live="polite"</code>。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       09 · TOKENS & FILES
+       ============================================================ -->
+  <section class="spec-section" id="tokens" style="border-bottom:0">
+    <div class="spec-wrap">
+      <header class="spec-head">
+        <div>
+          <p class="an-kicker spec-head__kicker">09 / Tokens &amp; Files</p>
+          <h2 class="spec-title">拿走就能用</h2>
+        </div>
+        <p class="spec-lead">两份 CSS 是真正可复用的部分：<b>tokens.css</b> 只有基础变量，<b>components.css</b> 只有组件。示例页里的排版外壳在 <b>spec.css</b>，不属于套件 API。</p>
+      </header>
+
+      <div class="two-col" style="display:grid;grid-template-columns:1.1fr .9fr;gap:1.2rem;align-items:start">
+        <pre class="code-block" aria-label="快速使用示例"><span class="c">&lt;!-- 1 · 基础 token --&gt;</span>
+&lt;link rel="stylesheet" href="<span class="t">tokens.css</span>"&gt;
+&lt;link rel="stylesheet" href="<span class="t">components.css</span>"&gt;
+
+<span class="c">&lt;!-- 2 · 签名单品 --&gt;</span>
+&lt;p class="<span class="a">an-kicker</span>"&gt;ACADEMY NOTES / 01&lt;/p&gt;
+&lt;h2 class="<span class="a">an-headline an-headline--h2</span>"&gt;社团快讯&lt;/h2&gt;
+&lt;span class="<span class="a">an-label</span>"&gt;
+  &lt;span class="an-tri"&gt;&lt;/span&gt;世界观概况
+&lt;/span&gt;
+&lt;a class="<span class="a">an-btn an-btn--night</span>"&gt;
+  翻开手册 &lt;span class="<span class="a">an-plus</span>"&gt;＋&lt;/span&gt;
+&lt;/a&gt;
+&lt;div class="<span class="a">an-field</span>"&gt;…三角纸底…&lt;/div&gt;</pre>
+        <div>
+          <div class="files-grid" style="grid-template-columns:1fr">
+            <a class="file-card" href="tokens.css"><span class="file-card__icon">01</span><span><b>tokens.css</b><span>颜色 / 字体 / 空间 / 形状 / 阴影 / 动效 的全部变量</span></span></a>
+            <a class="file-card" href="components.css"><span class="file-card__icon">02</span><span><b>components.css</b><span>排版工具、纸面母题与 11 个签名单品</span></span></a>
+            <a class="file-card" href="tokens.json"><span class="file-card__icon">{}</span><span><b>tokens.json</b><span>同一套 token 的机器可读版本</span></span></a>
+            <a class="file-card" href="README.md"><span class="file-card__icon">≡</span><span><b>README.md</b><span>来源映射、组件解剖、Do / Don't 与可访问性说明</span></span></a>
+            <a class="file-card" href="index.html"><span class="file-card__icon">◈</span><span><b>index.html</b><span>本规范页；所有组件在这里实时可看</span></span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="note-grid">
+        <div class="note-card"><b>只带两样东西</b><p>生产只需要 <code>tokens.css</code> 与 <code>components.css</code>；<code>spec.css</code> 只服务这份文档，不要一起发布。</p></div>
+        <div class="note-card"><b>前缀与命名</b><p>统一 <code>--an-</code> 与 <code>.an-</code>。变量叫语义，不叫颜色：<code>--an-blue-ink</code> 是「行动蓝」，<code>--an-marker</code> 是「记号笔」。</p></div>
+        <div class="note-card"><b>不打包的资产</b><p>示例页的插画为自绘 SVG；字体为开源子集；没有原站角色、logo、图标或商业字体。</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="spec-footer">
+  <div class="spec-wrap footer">
+    <p><b>ACADEMY NOTES · 学园手册设计系统 v1.0</b> · 2026-12-15</p>
+    <p>来源研究：bluearchive-cn.com（Yostar）与 bluearchive.nexon.com/home（NEXON，本次返回 zh-TW）。非官方、非商业的设计研究；截图与品牌资产归各自权利人。</p>
+    <p>本规范只提取设计语言；示例插画/文案为原创占位。字体若用于生产请按各自许可处理。</p>
+  </div>
+</footer>
+
+<!-- Splash overlay (demo of page turn) -->
+<div class="an-splash" id="an-splash" role="status" aria-live="polite" aria-label="翻页过场示例">
+  <div class="an-splash__inner">
+    <img class="an-splash__mark" src="assets/halo-mark.svg" alt="">
+    <p class="an-splash__label">翻过这一页</p>
+    <p class="an-splash__meta">Academy Notes · Page Turn</p>
+  </div>
+</div>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* IndexMenu: open / close / inert / scroll lock / Escape */
+  const index = document.getElementById('an-index');
+  const openers = [...document.querySelectorAll('[data-index-open]')];
+  const closers = [...document.querySelectorAll('[data-index-close]')];
+  const indexLinks = [...document.querySelectorAll('[data-index-link]')];
+  let lastFocus = null;
+
+  function openIndex(trigger) {
+    lastFocus = trigger || document.activeElement;
+    index.classList.add('is-open');
+    index.removeAttribute('inert');
+    index.setAttribute('aria-hidden', 'false');
+    openers.forEach(b => b.setAttribute('aria-expanded', 'true'));
+    root.style.overflow = 'hidden';
+    (index.querySelector('[data-index-close]') || closers[0])?.focus({ preventScroll: true });
+  }
+  function closeIndex(returnFocus = true) {
+    if (!index.classList.contains('is-open')) return;
+    index.classList.remove('is-open');
+    index.setAttribute('inert', '');
+    index.setAttribute('aria-hidden', 'true');
+    openers.forEach(b => b.setAttribute('aria-expanded', 'false'));
+    root.style.overflow = '';
+    if (returnFocus && lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
+  }
+  openers.forEach(b => b.addEventListener('click', () => openIndex(b)));
+  closers.forEach(b => b.addEventListener('click', () => closeIndex(true)));
+  indexLinks.forEach(a => a.addEventListener('click', () => {
+    closeIndex(false);
+  }));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && index.classList.contains('is-open')) closeIndex(true);
+  });
+
+  /* Splash demo */
+  const splash = document.getElementById('an-splash');
+  let splashTimer;
+  function playSplash() {
+    if (!splash.classList.contains('is-active')) {
+      splash.classList.add('is-active');
+    }
+    clearTimeout(splashTimer);
+    splashTimer = setTimeout(() => splash.classList.remove('is-active'), reduceMotion.matches ? 150 : 1150);
+  }
+  document.querySelectorAll('[data-play-splash]').forEach(btn => btn.addEventListener('click', playSplash));
+  splash.addEventListener('click', () => { clearTimeout(splashTimer); splash.classList.remove('is-active'); });
+
+  /* Copy colour values */
+  async function copyText(text) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; }
+    } catch (e) {}
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '-1000px';
+      document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand('copy'); ta.remove(); return ok;
+    } catch (e) { return false; }
+  }
+  document.querySelectorAll('[data-hex]').forEach(el => {
+    let t;
+    el.addEventListener('click', async () => {
+      await copyText(el.dataset.hex);
+      el.classList.add('is-copied');
+      clearTimeout(t); t = setTimeout(() => el.classList.remove('is-copied'), 1200);
+    });
+  });
+
+  /* Carousel */
+  document.querySelectorAll('[data-carousel]').forEach(carousel => {
+    const track = carousel.querySelector('.an-carousel__track');
+    const slides = [...track.children];
+    const current = carousel.querySelector('[data-carousel-current]');
+    const total = carousel.querySelector('[data-carousel-total]');
+    if (total) total.textContent = String(slides.length).padStart(2, '0');
+    const step = () => {
+      if (!slides.length) return 0;
+      const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap || '0');
+      return slides[0].getBoundingClientRect().width + gap;
+    };
+    const go = (dir) => track.scrollBy({ left: dir * step(), behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    carousel.querySelector('[data-carousel-prev]')?.addEventListener('click', () => go(-1));
+    carousel.querySelector('[data-carousel-next]')?.addEventListener('click', () => go(1));
+    const setCurrent = () => {
+      if (!current) return;
+      let best = 0, bestDist = Infinity;
+      slides.forEach((s, i) => {
+        const d = Math.abs(s.getBoundingClientRect().left - track.getBoundingClientRect().left);
+        if (d < bestDist) { bestDist = d; best = i; }
+      });
+      current.textContent = String(best + 1).padStart(2, '0');
+    };
+    let scrollSync;
+    track.addEventListener('scroll', () => { clearTimeout(scrollSync); scrollSync = setTimeout(setCurrent, 90); }, { passive: true });
+    setCurrent();
+  });
+
+  /* Scroll spy: update top nav aria-current + IndexMenu active item */
+  const navLinks = [...document.querySelectorAll('.spec-top .an-head__nav a[href^="#"]')];
+  const allIndexItems = [...document.querySelectorAll('.an-index__item')];
+  const spyIds = ['cover', 'principles', 'color', 'type', 'shape', 'motion', 'components', 'patterns', 'access', 'tokens'];
+  let spyTick = false;
+  function updateSpy() {
+    spyTick = false;
+    const line = window.scrollY + Math.min(window.innerHeight * 0.36, 360);
+    let current = spyIds[0];
+    spyIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top + window.scrollY <= line) current = id;
+    });
+    navLinks.forEach(l => {
+      if (l.getAttribute('href') === '#' + current) l.setAttribute('aria-current', 'page');
+      else l.removeAttribute('aria-current');
+    });
+    allIndexItems.forEach(l => l.classList.toggle('is-active', l.getAttribute('href') === '#' + current));
+  }
+  function requestSpy() {
+    if (spyTick) return;
+    spyTick = true;
+    requestAnimationFrame(updateSpy);
+  }
+  window.addEventListener('scroll', requestSpy, { passive: true });
+  window.addEventListener('resize', requestSpy, { passive: true });
+  window.addEventListener('load', requestSpy);
+  updateSpy();
+})();
+</script>
+</body>
+</html>

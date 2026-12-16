@@ -1,6 +1,6 @@
 {
   "name": "dsh-wish-mode",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "description": "许愿模式：面向 DeepSeek Harness 的结构化规划与交付工作流 · 高预期性 · 高稳定性",
   "homepage": "https://github.com/ArticulusTemporis/dsh-wish-mode#readme",
@@ -17,11 +17,14 @@
   "exports": {
     ".": "./index.js",
     "./guard": "./guard.js",
+    "./restrict": "./restrict.js",
+    "./package.json": "./package.json",
     "./client": "./client.js"
   },
   "files": [
     "index.js",
     "guard.js",
+    "restrict.js",
     "workflow.js",
     "docview.js",
     "session-tools.js",
@@ -34,14 +37,8 @@
     "annotate.js",
     "dashboard-server.mjs",
     "assets",
-    "docs/diagrams/wish-mode-v1-process.workflow.html",
-    "docs/diagrams/wish-mode-v1-process.workflow.json",
-    "docs/design-research/wish-dashboard",
-    "docs/design-research/wish-direction-board/index.html",
-    "docs/design-research/wish-icon-picker/index.html",
-    "docs/design-research/wish-icon-picker/picker.js",
-    "docs/design-research/wish-icon-picker/picker.css",
-    "docs/design-research/wish-icon-picker/picker-fonts.css",
+    "docs",
+    "skills",
     "cordis.patch.yml",
     "tests/smoke.mjs",
     "tests/workflow-guard.mjs",
@@ -62,6 +59,7 @@
   },
   "dependencies": {
     "@local/dsh-wish-visualize": "file:./vendor/dsh-visualize",
-    "@local/dsh-wish-archify": "file:./vendor/dsh-archify"
+    "@local/dsh-wish-archify": "file:./vendor/dsh-archify",
+    "dsh-canvas-design-harness": "file:./vendor/dsh-canvas-design-harness"
   }
 }

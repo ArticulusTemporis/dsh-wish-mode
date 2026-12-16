@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="炼金蒸馏台：羊皮纸配色的古老实验室里，一排三乘三的发光药瓶、玻璃蒸馏瓶、铜管和打开的手稿">
+  <defs>
+    <linearGradient id="alBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6ecd0"/><stop offset="1" stop-color="#c9ac78"/></linearGradient>
+    <linearGradient id="alWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#815737"/><stop offset="1" stop-color="#4c2f1d"/></linearGradient>
+    <linearGradient id="alCopper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d59a63"/><stop offset=".5" stop-color="#a7603b"/><stop offset="1" stop-color="#6f3f28"/></linearGradient>
+    <radialGradient id="alGlass" cx=".37" cy=".3" r=".8"><stop offset="0" stop-color="#f8fff2" stop-opacity=".9"/><stop offset=".6" stop-color="#c7e2c9" stop-opacity=".45"/><stop offset="1" stop-color="#728c79" stop-opacity=".65"/></radialGradient>
+    <radialGradient id="alLiquid" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="#e9ffb5"/><stop offset=".45" stop-color="#65efbf"/><stop offset="1" stop-color="#176a78"/></radialGradient>
+    <filter id="alBlur"><feGaussianBlur stdDeviation="10"/></filter>
+    <filter id="alShadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#47301e" flood-opacity=".34"/></filter>
+    <pattern id="alHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><line x1="0" y1="0" x2="0" y2="8" stroke="#58402a" stroke-width=".9" opacity=".26"/></pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#alBg)"/>
+  <!-- faint background alchemy diagram -->
+  <g transform="translate(400 276)" fill="none" stroke="#765f3f" opacity=".25">
+    <circle r="232" stroke-width="1.5"/><circle r="214" stroke-width=".8" stroke-dasharray="3 8"/>
+    <circle r="154" stroke-width="1"/>
+    <path d="M0 -232 L0 232 M-232 0 L232 0 M-164 -164 L164 164 M-164 164 L164 -164"/>
+    <path d="M0 -154 L145 78 L-145 78 Z"/><path d="M0 154 L-145 -78 L145 -78 Z"/>
+  </g>
+  <g fill="#7e6340" opacity=".25">
+    <path d="M94 128 Q82 106 98 92 Q108 110 102 128 Z"/><path d="M99 128 Q111 110 126 108 Q119 126 99 128 Z"/>
+    <path d="M696 154 Q685 132 703 118 Q713 136 705 154 Z"/><path d="M704 154 Q718 134 732 134 Q727 151 704 154 Z"/>
+  </g>
+  <!-- shelf cabinet with 3x3 glowing potions -->
+  <g filter="url(#alShadow)">
+    <rect x="208" y="82" width="384" height="274" rx="15" fill="url(#alWood)" stroke="#342113" stroke-width="5"/>
+    <rect x="225" y="98" width="350" height="243" rx="8" fill="#2c1c13"/>
+    <g>
+      <rect x="239" y="110" width="96" height="69" rx="6" fill="#132d2c"/>
+      <rect x="346" y="110" width="96" height="69" rx="6" fill="#132d2c"/>
+      <rect x="453" y="110" width="96" height="69" rx="6" fill="#132d2c"/>
+      <rect x="239" y="188" width="96" height="69" rx="6" fill="#132d2c"/>
+      <rect x="346" y="188" width="96" height="69" rx="6" fill="#132d2c"/>
+      <rect x="453" y="188" width="96" height="69" rx="6" fill="#132d2c"/>
+      <rect x="239" y="266" width="96" height="61" rx="6" fill="#132d2c"/>
+      <rect x="346" y="266" width="96" height="61" rx="6" fill="#132d2c"/>
+      <rect x="453" y="266" width="96" height="61" rx="6" fill="#132d2c"/>
+    </g>
+    <!-- 9 flasks -->
+    <g stroke="#e2f2d4" stroke-width="1.6">
+      <!-- helper: each flask is a round bulb with neck & highlight; colors vary -->
+      <g transform="translate(287 150)"><rect x="-7" y="-33" width="14" height="19" rx="4" fill="#7f9b8b" opacity=".8"/><circle r="24" fill="#1d6b5a" opacity=".55"/><circle r="23" fill="#4ad9a0" opacity=".8"/><circle cx="-8" cy="-8" r="7" fill="#c9ffe5" opacity=".65"/></g>
+      <g transform="translate(394 148)"><rect x="-7" y="-33" width="14" height="19" rx="4" fill="#7f9b8b" opacity=".8"/><circle r="24" fill="#165c70" opacity=".55"/><circle r="23" fill="#4bd3e9" opacity=".8"/><circle cx="-8" cy="-8" r="7" fill="#d8fcff" opacity=".65"/></g>
+      <g transform="translate(501 150)"><rect x="-7" y="-33" width="14" height="19" rx="4" fill="#7f9b8b" opacity=".8"/><circle r="24" fill="#6d5a13" opacity=".55"/><circle r="23" fill="#ecc94d" opacity=".85"/><circle cx="-8" cy="-8" r="7" fill="#fff3b6" opacity=".7"/></g>
+      <g transform="translate(287 228)"><rect x="-7" y="-30" width="14" height="18" rx="4" fill="#7f9b8b" opacity=".8"/><circle r="23" fill="#6c284c" opacity=".55"/><circle r="22" fill="#e45b9d" opacity=".8"/><circle cx="-8" cy="-8" r="6" fill="#ffc2df" opacity=".7"/></g>
+      <g transform="translate(394 227)"><rect x="-7" y="-32" width="14" height="18" rx="4" fill="#7f9b8b" opacity=".8"/><circle r="25" fill="#5d6a1f" opacity=".55"/><circle r="24" fill="#a6dd52" opacity=".85"/><circle cx="-8" cy="-8" r="7" fill="#e5ffc0" opacity=".7"/></g>
+      <g transform="translate(501 228)"><rect x="-7" y="-30" width="14" height="18" rx="4" fill="#7f9b8b" opacity=".8"/><circle r="23" fill="#4c356e" opacity=".55"/><circle r="22" fill="#9c7ae5" opacity=".82"/><circle cx="-8" cy="-8" r="6" fill="#e1d4ff" opacity=".7"/></g>
+      <g transform="translate(287 302)"><rect x="-7" y="-29" width="14" height="17" rx="4" fill="#7f9b8b" opacity=".8"/><circle r="22" fill="#7f4e11" opacity=".55"/><circle r="21" fill="#f08b3d" opacity=".82"/><circle cx="-7" cy="-7" r="6" fill="#ffe1b4" opacity=".7"/></g>
+      <g transform="translate(394 301)"><rect x="-7" y="-30" width="14" height="17" rx="4" fill="#7f9b8b" opacity=".8"/><circle r="23" fill="#1b6170" opacity=".55"/><circle r="22" fill="#44d2c4" opacity=".82"/><circle cx="-8" cy="-8" r="6" fill="#c8fff6" opacity=".7"/></g>
+      <g transform="translate(501 302)"><rect x="-7" y="-29" width="14" height="17" rx="4" fill="#7f9b8b" opacity=".8"/><circle r="22" fill="#853a27" opacity=".55"/><circle r="21" fill="#ed6b4e" opacity=".82"/><circle cx="-7" cy="-7" r="6" fill="#ffd0c0" opacity=".7"/></g>
+    </g>
+    <g fill="none" stroke="#a47b4e" stroke-width="4"><path d="M225 182 H575 M225 259 H575"/></g>
+    <g fill="#c49a64"><circle cx="236" cy="114" r="4"/><circle cx="564" cy="114" r="4"/><circle cx="236" cy="334" r="4"/><circle cx="564" cy="334" r="4"/></g>
+  </g>
+  <!-- workbench -->
+  <g filter="url(#alShadow)">
+    <path d="M74 436 L726 436 L758 478 L44 478 Z" fill="#a87345" stroke="#3b2516" stroke-width="5"/>
+    <path d="M44 478 L758 478 L758 508 L44 508 Z" fill="#5c3923" stroke="#3b2516" stroke-width="5"/>
+    <path d="M44 508 L758 508 L740 564 L62 564 Z" fill="url(#alWood)" stroke="#3b2516" stroke-width="5"/>
+    <path d="M44 508 L758 508 L758 523 L44 523 Z" fill="#ce9e68" opacity=".6"/>
+    <g fill="none" stroke="#3b2516" stroke-width="3"><rect x="118" y="525" width="182" height="32" rx="4" fill="#6b4429"/><rect x="500" y="525" width="182" height="32" rx="4" fill="#6b4429"/></g>
+    <g fill="#e4ba76"><circle cx="209" cy="541" r="6"/><circle cx="591" cy="541" r="6"/></g>
+    <g fill="#d9a968"><circle cx="90" cy="444" r="4"/><circle cx="708" cy="444" r="4"/><circle cx="64" cy="485" r="4"/><circle cx="738" cy="485" r="4"/></g>
+  </g>
+  <!-- glassware & transmutation apparatus on table -->
+  <g>
+    <!-- retort stand -->
+    <g fill="none" stroke="#4d3424" stroke-width="9" stroke-linecap="round"><path d="M620 438 V270"/><path d="M602 290 H646"/><path d="M620 438 L620 452"/></g>
+    <g fill="none" stroke="#c58b54" stroke-width="6" stroke-linecap="round"><path d="M620 440 V274"/><path d="M606 292 H642"/></g>
+    <!-- tube from flask to retort -->
+    <path d="M484 338 Q560 270 616 294" fill="none" stroke="#a8714b" stroke-width="10" stroke-linecap="round"/>
+    <path d="M484 338 Q560 270 616 294" fill="none" stroke="#d9aa72" stroke-width="4" stroke-linecap="round"/>
+    <!-- left big round flask -->
+    <g filter="url(#alShadow)">
+      <path d="M255 438 Q227 414 231 374 Q236 328 292 321 Q349 327 353 374 Q357 418 327 438 Z" fill="url(#alGlass)" stroke="#4f6e63" stroke-width="4"/>
+      <path d="M248 438 Q230 420 232 392 Q245 410 270 411 L316 411 Q340 405 352 389 Q352 423 332 438 Z" fill="url(#alLiquid)" opacity=".9"/>
+      <path d="M263 310 L263 278 L291 278 L291 319" fill="url(#alGlass)" stroke="#4f6e63" stroke-width="4"/>
+      <rect x="253" y="262" width="48" height="19" rx="7" fill="#9a6845" stroke="#4a2f20" stroke-width="3"/>
+      <ellipse cx="258" cy="355" rx="11" ry="28" fill="#ffffff" opacity=".35" transform="rotate(16 258 355)"/>
+      <g fill="#f7ffd6"><circle cx="286" cy="396" r="5"/><circle cx="309" cy="381" r="3.5"/><circle cx="271" cy="380" r="2.8"/></g>
+    </g>
+    <!-- center small flask amber -->
+    <g filter="url(#alShadow)">
+      <path d="M386 433 Q365 416 371 388 Q377 358 414 352 Q449 358 455 388 Q458 418 438 433 Z" fill="url(#alGlass)" stroke="#4f6e63" stroke-width="4"/>
+      <path d="M383 433 Q370 419 374 402 Q389 418 414 418 Q438 415 452 400 Q452 419 441 433 Z" fill="#eaa43b" opacity=".82"/>
+      <path d="M402 345 V317 H425 V350" fill="url(#alGlass)" stroke="#4f6e63" stroke-width="4"/>
+      <ellipse cx="414" cy="317" rx="22" ry="9" fill="#b67b4d" stroke="#573722" stroke-width="3"/>
+      <ellipse cx="392" cy="381" rx="7" ry="19" fill="#ffffff" opacity=".35"/>
+    </g>
+    <!-- right big flask, small green -->
+    <g filter="url(#alShadow)">
+      <path d="M500 437 Q474 420 480 389 Q488 351 530 342 Q571 350 578 389 Q584 421 558 437 Z" fill="url(#alGlass)" stroke="#4f6e63" stroke-width="4"/>
+      <path d="M495 437 Q476 423 481 401 Q500 421 527 421 Q554 418 574 399 Q571 424 558 437 Z" fill="#44d4cf" opacity=".76"/>
+      <path d="M518 342 V313 H546 V344" fill="url(#alGlass)" stroke="#4f6e63" stroke-width="4"/>
+      <ellipse cx="532" cy="313" rx="24" ry="9" fill="#b67b4d" stroke="#573722" stroke-width="3"/>
+      <ellipse cx="503" cy="381" rx="8" ry="21" fill="#ffffff" opacity=".32"/>
+    </g>
+    <!-- small glowing cube / philosopher stone center on table -->
+    <g transform="translate(414 438) rotate(45)">
+      <rect x="-24" y="-24" width="48" height="48" rx="5" fill="#e8b755" stroke="#7c5a2d" stroke-width="3"/>
+      <rect x="-14" y="-14" width="28" height="28" rx="4" fill="#fff3a8"/>
+      <circle r="6" fill="#f2953d"/>
+    </g>
+    <g fill="none" stroke="#f4d173" stroke-width="2" opacity=".8"><circle cx="414" cy="426" r="49" stroke-dasharray="3 8"/><path d="M371 423 Q414 390 457 423 M380 405 Q414 426 449 404"/></g>
+    <!-- burner stand + flame -->
+    <path d="M364 436 L467 436 L478 447 L352 447 Z" fill="#483022"/>
+    <g fill="#ffdc75"><path d="M414 436 Q392 410 400 386 Q413 400 414 378 Q431 404 428 436 Z"/></g>
+  </g>
+  <!-- open manuscript + quill on table left -->
+  <g transform="rotate(-6 110 443)">
+    <path d="M78 429 Q120 419 166 434 L171 466 Q125 449 82 458 Z" fill="#fff6de" stroke="#64462e" stroke-width="2.4"/>
+    <path d="M166 434 Q204 423 239 435 L232 467 Q196 452 171 466 Z" fill="#f0dfbe" stroke="#64462e" stroke-width="2.4"/>
+    <g fill="none" stroke="#957a57" stroke-width="1.4"><path d="M93 437 Q119 432 146 439 M95 445 Q121 441 147 447 M182 440 Q205 434 224 442 M184 448 Q205 443 222 450"/></g>
+    <path d="M146 438 Q181 414 194 397 Q175 390 161 408 Q153 420 146 438 Z" fill="#f8f0da" stroke="#755837" stroke-width="2"/>
+  </g>
+  <!-- quill ink bottle -->
+  <g transform="translate(698 430)">
+    <path d="M0 0 Q-11 -29 4 -55 Q15 -24 10 0 Z" fill="#e9dcc0" stroke="#6d5238" stroke-width="2"/>
+    <path d="M2 -54 Q6 -29 2 -2" fill="none" stroke="#a48763" stroke-width="1.5"/>
+    <rect x="-16" y="4" width="32" height="34" rx="8" fill="#2b4450" stroke="#172832" stroke-width="3"/>
+    <rect x="-10" y="-3" width="20" height="11" rx="3" fill="#5e7b81"/>
+  </g>
+  <!-- steam from flask -->
+  <g fill="none" stroke="#fff8e7" stroke-width="6" stroke-linecap="round" opacity=".55" filter="url(#alBlur)">
+    <path d="M294 258 Q272 224 300 201 Q326 177 302 143"/><path d="M531 305 Q514 274 538 253 Q564 231 545 198"/>
+  </g>
+  <g fill="#ffefc5"><circle cx="268" cy="230" r="3"/><circle cx="554" cy="267" r="3"/><circle cx="140" cy="342" r="2"/><circle cx="660" cy="326" r="2.5"/><circle cx="346" cy="168" r="2.3"/></g>
+  <!-- corner ornaments -->
+  <g fill="none" stroke="#695034" stroke-width="2" opacity=".65">
+    <path d="M20 20 H92 M20 20 V92"/><path d="M780 20 H708 M780 20 V92"/><path d="M20 580 H92 M20 580 V508"/><path d="M780 580 H708 M780 580 V508"/>
+  </g>
+  <g fill="#7a5e3d" opacity=".45" font-family="Georgia, serif" font-size="12" letter-spacing="3">
+    <text x="36" y="44">TABVLA · ALCHEMICA</text><text x="765" y="583" text-anchor="end">MMXXVI</text>
+  </g>
+</svg>
