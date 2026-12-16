@@ -1,0 +1,70 @@
+{
+  "name": "@local/dsh-wish-archify",
+  "version": "0.4.5",
+  "type": "module",
+  "description": "Wish-Archify (Academy Notes four-expression edition of Archify for DeepSeek Harness): architecture, workflow, sequence, data-flow, state, ER, class, tree, timeline and waterfall diagrams plus one-page explainers. Four viewer expressions — Paper Handbook (triangle paper field, editorial header lockup, yellow sheet tab, hatch rule and outlined numerals), Night Flight (blue-ink glow and native signal motion), Draft Sheet (squared drafting grid) and Club Scrapbook (cream stock, serif headlines, yellow highlighter) — sharing the paper/blue-ink/yellow-marker palette.",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib/*.mjs",
+    "skill/SKILL.md",
+    "archify/**",
+    "vendor/elkjs/*",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "assets/previews/*.webp",
+    "icon.svg",
+    "README.md",
+    "README.en.md",
+    "NOTICE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-primitives",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-commands"
+      ]
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": ">=0.1.0-rc.6 <0.3.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kadaliao/dsh-archify.git"
+  },
+  "homepage": "https://github.com/kadaliao/dsh-archify#readme",
+  "bugs": "https://github.com/kadaliao/dsh-archify/issues",
+  "license": "MIT AND Apache-2.0 AND EPL-2.0",
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "archify",
+    "diagram",
+    "architecture-diagram",
+    "flowchart",
+    "sequence-diagram",
+    "erd",
+    "skill",
+    "auto-layout",
+    "architecture-review",
+    "code-map",
+    "repository-scan"
+  ]
+}

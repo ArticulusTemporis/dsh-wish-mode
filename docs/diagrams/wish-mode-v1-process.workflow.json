@@ -1,0 +1,522 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "许愿模式 v1.0 · 全过程结构图",
+    "locale": "zh-CN",
+    "output": "wish-mode-v1-process.html",
+    "quality_profile": "standard",
+    "views": [
+      {
+        "id": "view-plan",
+        "label": "问单与确认",
+        "focus": [
+          "wish",
+          "enter_mode",
+          "survey",
+          "fan",
+          "pick",
+          "scope",
+          "mandate",
+          "commission",
+          "g0",
+          "confirm_yes",
+          "seal",
+          "submit"
+        ],
+        "note": "五段问单逐段提交并校验；委托书收口后先做 G0，用户确认「对，继续」才进入执行阶段。"
+      },
+      {
+        "id": "view-execute",
+        "label": "执行与交付",
+        "focus": [
+          "guard_gate",
+          "exec_choice",
+          "g1",
+          "deliver1",
+          "g2",
+          "deliver2",
+          "g3",
+          "deliver3"
+        ],
+        "note": "确认并通过 wish-guard 后，才可选择子代理或独立对话；wish-deliver 逐代推进，不能跳代。"
+      },
+      {
+        "id": "view-observe",
+        "label": "状态与收尾",
+        "focus": [
+          "deliver3",
+          "state",
+          "dashboard",
+          "final_review",
+          "outro"
+        ],
+        "note": "每代记录写入持久化状态；看板与交付页读取真实数据，最终由用户验收并播放许愿完成动画。"
+      }
+    ],
+    "visual_preset": "signal-flow",
+    "animation": "trace"
+  },
+  "lanes": [
+    {
+      "id": "entry",
+      "label": "① 入口 · 五段问单 I"
+    },
+    {
+      "id": "commit",
+      "label": "② 交权 · 委托书 · G0 确认"
+    },
+    {
+      "id": "execute",
+      "label": "③ 门禁 · 执行 · 交付 I"
+    },
+    {
+      "id": "close",
+      "label": "④ 交付 II · 状态 · 收尾"
+    }
+  ],
+  "phases": [
+    {
+      "id": "phase-discover",
+      "label": "发现 · 澄清",
+      "fromCol": 0,
+      "toCol": 1
+    },
+    {
+      "id": "phase-define",
+      "label": "收敛 · 确认",
+      "fromCol": 2,
+      "toCol": 3,
+      "variant": "emphasis"
+    },
+    {
+      "id": "phase-deliver",
+      "label": "执行 · 交付 · 追溯",
+      "fromCol": 4,
+      "toCol": 5,
+      "variant": "dashed"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "wish",
+      "lane": "entry",
+      "col": 0,
+      "type": "external",
+      "icon": "person",
+      "label": "用户提出愿望",
+      "sublabel": "游戏 · 工具 · 界面 · 视觉"
+    },
+    {
+      "id": "enter_mode",
+      "lane": "entry",
+      "col": 1,
+      "type": "frontend",
+      "icon": "moon",
+      "label": "进入许愿模式",
+      "sublabel": "开场动画 · 1s 白屏"
+    },
+    {
+      "id": "survey",
+      "lane": "entry",
+      "col": 2,
+      "type": "backend",
+      "icon": "active",
+      "label": "01 勘察",
+      "sublabel": "七类资源 · 参照物 · 证据",
+      "tag": "调查先行"
+    },
+    {
+      "id": "fan",
+      "lane": "entry",
+      "col": 3,
+      "type": "backend",
+      "icon": "active",
+      "label": "02 发散 · 广度",
+      "sublabel": "≥6 方向 · 含保持 / 换皮"
+    },
+    {
+      "id": "pick",
+      "lane": "entry",
+      "col": 4,
+      "type": "backend",
+      "icon": "active",
+      "label": "03 发散 · 深挖",
+      "sublabel": "只展开所选 · 每向 3 条"
+    },
+    {
+      "id": "scope",
+      "lane": "entry",
+      "col": 5,
+      "type": "backend",
+      "icon": "flag",
+      "label": "04 定界",
+      "sublabel": "核心 · 六维 · 反目标 · 不可动"
+    },
+    {
+      "id": "mandate",
+      "lane": "commit",
+      "col": 0,
+      "type": "backend",
+      "icon": "flag",
+      "label": "05 交权",
+      "sublabel": "可验验收 · 自主权 · 预算"
+    },
+    {
+      "id": "commission",
+      "lane": "commit",
+      "col": 1,
+      "type": "backend",
+      "icon": "briefcase",
+      "label": "wish-commission",
+      "sublabel": "三态 · 分段≤1h · 打样"
+    },
+    {
+      "id": "g0",
+      "lane": "commit",
+      "col": 2,
+      "type": "backend",
+      "icon": "flag",
+      "label": "G0 打样",
+      "sublabel": "核心样本 · 可看 / 可操作"
+    },
+    {
+      "id": "confirm_yes",
+      "lane": "commit",
+      "col": 3,
+      "type": "external",
+      "icon": "decision",
+      "label": "用户确认",
+      "sublabel": "「对，继续」后放行"
+    },
+    {
+      "id": "seal",
+      "lane": "commit",
+      "col": 4,
+      "type": "backend",
+      "icon": "flag",
+      "label": "wish-seal",
+      "sublabel": "冻结 G0 · 按样验收基准"
+    },
+    {
+      "id": "submit",
+      "lane": "commit",
+      "col": 5,
+      "type": "backend",
+      "icon": "success",
+      "label": "wish-submit",
+      "sublabel": "confirmed=true · 进入 G1"
+    },
+    {
+      "id": "guard_gate",
+      "lane": "execute",
+      "col": 0,
+      "type": "security",
+      "icon": "security",
+      "label": "wish-guard",
+      "sublabel": "工具执行前 · ctx.tools.guard"
+    },
+    {
+      "id": "exec_choice",
+      "lane": "execute",
+      "col": 1,
+      "type": "backend",
+      "icon": "decision",
+      "label": "执行方式",
+      "sublabel": "subagent / wish-dispatch"
+    },
+    {
+      "id": "g1",
+      "lane": "execute",
+      "col": 2,
+      "type": "backend",
+      "icon": "flag",
+      "label": "G1 核心闭环",
+      "sublabel": "能运行的最小版本"
+    },
+    {
+      "id": "deliver1",
+      "lane": "execute",
+      "col": 3,
+      "type": "backend",
+      "icon": "flag",
+      "label": "wish-deliver G1",
+      "sublabel": "交付页 · 版本 / 证据"
+    },
+    {
+      "id": "g2",
+      "lane": "execute",
+      "col": 4,
+      "type": "backend",
+      "icon": "flag",
+      "label": "G2 迭代",
+      "sublabel": "手感 / 边界 / 错误处理"
+    },
+    {
+      "id": "deliver2",
+      "lane": "execute",
+      "col": 5,
+      "type": "backend",
+      "icon": "flag",
+      "label": "wish-deliver G2",
+      "sublabel": "按当前代次推进"
+    },
+    {
+      "id": "g3",
+      "lane": "close",
+      "col": 0,
+      "type": "backend",
+      "icon": "flag",
+      "label": "G3 收尾",
+      "sublabel": "扩展 / 清理 / 交付整理"
+    },
+    {
+      "id": "deliver3",
+      "lane": "close",
+      "col": 1,
+      "type": "backend",
+      "icon": "flag",
+      "label": "wish-deliver G3",
+      "sublabel": "三代交付完成"
+    },
+    {
+      "id": "state",
+      "lane": "close",
+      "col": 2,
+      "type": "database",
+      "icon": "database",
+      "label": "流程状态",
+      "sublabel": "sections / confirmed / generation"
+    },
+    {
+      "id": "dashboard",
+      "lane": "close",
+      "col": 3,
+      "type": "frontend",
+      "icon": "frontend",
+      "label": "愿望看板",
+      "sublabel": "实时数据 · 18s 检查"
+    },
+    {
+      "id": "final_review",
+      "lane": "close",
+      "col": 4,
+      "type": "external",
+      "icon": "person",
+      "label": "用户验收",
+      "sublabel": "按封样与委托书核对"
+    },
+    {
+      "id": "outro",
+      "lane": "close",
+      "col": 5,
+      "type": "backend",
+      "icon": "flag",
+      "label": "wish-outro",
+      "sublabel": "许愿完成 · 全程可追溯"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-wish-enter",
+      "from": "wish",
+      "to": "enter_mode",
+      "label": "许愿"
+    },
+    {
+      "id": "e-enter-survey",
+      "from": "enter_mode",
+      "to": "survey",
+      "label": "开始问单"
+    },
+    {
+      "id": "e-survey-fan",
+      "from": "survey",
+      "to": "fan",
+      "label": "通过校验"
+    },
+    {
+      "id": "e-fan-pick",
+      "from": "fan",
+      "to": "pick"
+    },
+    {
+      "id": "e-pick-scope",
+      "from": "pick",
+      "to": "scope"
+    },
+    {
+      "id": "e-scope-mandate",
+      "from": "scope",
+      "to": "mandate",
+      "label": "04 → 05"
+    },
+    {
+      "id": "e-mandate-commission",
+      "from": "mandate",
+      "to": "commission",
+      "label": "五段齐"
+    },
+    {
+      "id": "e-commission-g0",
+      "from": "commission",
+      "to": "g0",
+      "label": "出单"
+    },
+    {
+      "id": "e-g0-confirm",
+      "from": "g0",
+      "to": "confirm_yes",
+      "label": "先看样"
+    },
+    {
+      "id": "e-confirm-seal",
+      "from": "confirm_yes",
+      "to": "seal",
+      "label": "确认"
+    },
+    {
+      "id": "e-seal-submit",
+      "from": "seal",
+      "to": "submit"
+    },
+    {
+      "id": "e-submit-guard",
+      "from": "submit",
+      "to": "guard_gate",
+      "label": "确认态"
+    },
+    {
+      "id": "e-guard-choice",
+      "from": "guard_gate",
+      "to": "exec_choice",
+      "label": "放行"
+    },
+    {
+      "id": "e-choice-g1",
+      "from": "exec_choice",
+      "to": "g1",
+      "label": "开始执行"
+    },
+    {
+      "id": "e-g1-deliver1",
+      "from": "g1",
+      "to": "deliver1",
+      "label": "交付"
+    },
+    {
+      "id": "e-deliver1-g2",
+      "from": "deliver1",
+      "to": "g2",
+      "label": "验收后"
+    },
+    {
+      "id": "e-g2-deliver2",
+      "from": "g2",
+      "to": "deliver2"
+    },
+    {
+      "id": "e-deliver2-g3",
+      "from": "deliver2",
+      "to": "g3",
+      "label": "验收后"
+    },
+    {
+      "id": "e-g3-deliver3",
+      "from": "g3",
+      "to": "deliver3"
+    },
+    {
+      "id": "e-deliver3-state",
+      "from": "deliver3",
+      "to": "state",
+      "label": "写入状态"
+    },
+    {
+      "id": "e-state-dashboard",
+      "from": "state",
+      "to": "dashboard",
+      "label": "实时取数"
+    },
+    {
+      "id": "e-dashboard-review",
+      "from": "dashboard",
+      "to": "final_review",
+      "label": "展示验收"
+    },
+    {
+      "id": "e-review-outro",
+      "from": "final_review",
+      "to": "outro",
+      "label": "验收通过"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "高预期性：把不确定性提前暴露",
+      "items": [
+        "先完整调查，再开工：要模仿游戏，先找玩法、实机、截图、规则与来源证据，再进入设计或实现。",
+        "五段问单：勘察 → 发散·广度 → 发散·深挖 → 定界 → 交权；顺序不可跳，每段返回可展示文本。",
+        "发散至少 6 个真正不同的方向；复刻任务必须包含「原样保持」「仅换外观」。",
+        "G0 先打样；前端设计默认 5 套独立样稿；物品设计按真实参照、主视觉、近邻变体、平台适配收窄。",
+        "每代交付页写明标题、摘要、版本、时间、证据，并配合 wish-report 记录成果。"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "高稳定性：门禁写在代码里",
+      "items": [
+        "wish-guard 通过 ctx.tools.guard 在工具执行前检查；未完成问单或未确认委托书时拒绝派发。",
+        "wish-submit 之后 confirmed 才为 true；此前 subagent、wish-dispatch、wish-session-send 都会被拒绝。",
+        "只读边界：write、edit 类工具始终被拒绝。",
+        "wish-deliver 按 G1 → G2 → G3；跨代交付会被拒绝，上一代未交付不能进入下一代。",
+        "状态持久化在 $DSH_HOME/wish-workflow-state.json；wish-change-request 批准后才让委托书升版。"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "五段问单：机械校验",
+      "items": [
+        "勘察：至少 3 条资源，七类分类；来源与用途必须匹配；参照物至少 3 条事实 + 证据（或写明不看理由）。",
+        "广度：至少 6 个方向，必含 keep 和 skin；每个方向一句话 + 一个例子。",
+        "深挖：只展开选中的方向，每方向 3 条；成本标 S 半小时 / M 半天 / L 要重做；全不选合法。",
+        "定界：核心诉求 + 形态、深度、交互、数据、界面、边界六维 + 反目标 + 不可动。",
+        "交权：1–3 条可判真假的验收；自主权 L0 / L1 / L2；预算不规定子代理数量上限。"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "执行与会话协作：DSH 原生",
+      "items": [
+        "子代理：subagent → strategist-executor，用于落地执行。",
+        "独立对话：wish-dispatch → sessionController.create + prompt，创建单独顶层会话并发送完整 brief。",
+        "会话查询：wish-session-list → sessionController.list；按当前工作区、运行中、关键词过滤。",
+        "会话消息：wish-session-send → sessionController.prompt；支持 queue / steer，同样受确认门禁。",
+        "执行模式 strategist-executor 在玩家预设选择器隐藏；工具与子代理按 id 仍可启动。"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "可视化与可追踪",
+      "items": [
+        "开场动画：无蓝幕，1s 白屏 → 标题滑入 → 光环展开 → 署名淡入，约 3.3s 完成。",
+        "wish-preview：可点选元素，「指指点点」把坐标与元素描述写回对话。",
+        "聚合方向卡与发散图样选择卡使用模板与 《AI prompt:类型》 占位；像素画不是默认画风。",
+        "看板读取 workflow 状态；_live.json 每 18s 检查，有新进展才自动刷新。",
+        "Wish-Archify 结构图与可视化、设计画布插件协同。"
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "功能提醒与安全停止",
+      "items": [
+        "改配置：不写 UTF-8 BOM；不做不规范的多行块替换；改完先用解析器校验并留备份。",
+        "输出交付物后，必须用电脑操作功能实际打开检查用户看到的结果；没有实际检查就明确说明尚未检查。",
+        "用户没有给足权限（目录、登录、浏览器、工具）导致中断时，说明缺什么并停下；恢复后检查半成品。",
+        "先完整调查，再开工（再次提醒）：模仿游戏先找玩法、实机、截图和规则。",
+        "失败路径保留记录并说明原因；不绕过门禁、不把未完成说成完成。"
+      ]
+    }
+  ]
+}

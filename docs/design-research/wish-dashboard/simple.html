@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>愿望看板 · 简洁版 — 学园手册</title>
+<meta name="description" content="学园手册风格的进度看板 · 简洁版：路过的时候看一眼，总进度、AFK 摘要与右栏最新进展。">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="../academy-notes/tokens.css">
+<link rel="stylesheet" href="../academy-notes/components.css">
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="dash dash-simple">
+<a class="skip" href="#main">跳到进度</a>
+
+<div class="simple-shell an-field">
+  <header class="dash-top dash-top--simple">
+    <div class="dash-brand">
+      <span class="dash-brand__nameline">
+        <input class="dash-brand__title" type="text" value="" placeholder="许愿模式" data-project-name aria-label="项目名称，点击填写" autocomplete="off" spellcheck="false" maxlength="40" title="点击填写项目名称">
+        <svg class="dash-brand__pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3Z"/><path d="m13.5 6.5 4 4"/></svg>
+      </span>
+      <a class="dash-brand__sub" href="index.html" data-bind="subtitle">WISH DASHBOARD · 学园手册看板</a>
+    </div>
+    <div class="dash-tools">
+      <span class="dash-updated">更新于 <b data-live-updated>--:--</b></span>
+      <span class="dash-live" data-live-status title="会自动检查；没有新进展时也会更新这个状态"><i class="dash-live__dot" aria-hidden="true"></i><span data-live-text>已是最新</span></span>
+      <div class="mode-switch" role="group" aria-label="看板模式">
+        <a href="simple.html" class="is-active" aria-current="page">简洁</a>
+        <a href="detailed.html">详细</a>
+      </div>
+      <button class="an-icon-btn dash-refresh" type="button" data-refresh aria-label="刷新看板数据">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.35-5.66"/><path d="M20 4v5h-5"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="simple-main" id="main">
+    <section class="simple-overall" aria-labelledby="simple-progress-label">
+      <div class="simple-overall__head">
+        <p class="an-kicker" id="simple-progress-label">Overall progress <span>/ 总进度</span></p>
+ <span class="an-eyebrow simple-demo" data-bind="dataBadge">DEMO DATA · WISH-042</span>
+      </div>
+
+      <div class="simple-number" aria-hidden="true">
+        <span class="simple-number__value" data-countup>68</span>
+        <span class="simple-number__unit">%</span>
+        <span class="simple-number__tag">completion</span>
+      </div>
+
+      <div class="simple-bar" role="progressbar" aria-label="总进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68">
+        <span class="simple-bar__fill"></span>
+        <span class="simple-bar__pin" aria-hidden="true"></span>
+      </div>
+      <div class="simple-ticks" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+      <p class="simple-caption" id="simple-caption"></p>
+
+      <div class="simple-afk" id="simple-afk" aria-label="AFK 摘要"></div>
+      <div class="simple-metrics" id="simple-minis" aria-label="状态摘要"></div>
+    </section>
+
+    <aside class="simple-side" aria-label="最新进展与等待事项">
+      <section class="simple-card simple-wait" id="simple-wait" aria-label="等你的事与卡点" hidden></section>
+      <section class="simple-card simple-news" id="simple-news" aria-labelledby="simple-news-title"></section>
+    </aside>
+  </main>
+</div>
+
+<div class="dash-toast" role="status" aria-live="polite" data-toast></div>
+
+<script src="dashboard-data.js"></script>
+<script src="project-name.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>

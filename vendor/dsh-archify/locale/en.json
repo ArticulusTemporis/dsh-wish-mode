@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Wish-Archify",
+    "description": "The Wish Mode edition of Archify. Ask for an architecture, workflow, sequence, data-flow, state, ER, class, tree, timeline or waterfall diagram — or a one-page explainer — and get a checked, interactive page in the conversation, drawn in the Academy Notes palette (paper, blue ink, yellow marker). Pages appear in the Wish-Archify panel, with full screen, download and browser open. Bundles the Archify skill; no Node.js install needed. The classic page also uses triangle paper fields, an editorial header lockup, a yellow parallelogram sheet tab, a hatched ruler and outlined card numerals. Four visual expressions: Paper Handbook, Night Flight, Draft Sheet and Club Scrapbook.",
+    "detail": "README.md"
+  }
+}

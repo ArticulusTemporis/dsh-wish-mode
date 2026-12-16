@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>愿望看板 · 两套看法 — 学园手册</title>
+<meta name="description" content="学园手册风格的愿望看板：简洁版用于路过一眼，详细版用于盯着进度。">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="../academy-notes/tokens.css">
+<link rel="stylesheet" href="../academy-notes/components.css">
+<link rel="stylesheet" href="dashboard.css">
+<link rel="stylesheet" href="landing.css">
+</head>
+<body class="dash landing an-field">
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="landing-top">
+  <div class="dash-brand">
+    <span class="dash-brand__nameline">
+      <input class="dash-brand__title" type="text" value="" placeholder="许愿模式" data-project-name aria-label="项目名称，点击填写" autocomplete="off" spellcheck="false" maxlength="40" title="点击填写项目名称">
+      <svg class="dash-brand__pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3Z"/><path d="m13.5 6.5 4 4"/></svg>
+    </span>
+    <a class="dash-brand__sub" href="index.html" data-bind="subtitle">WISH DASHBOARD · 学园手册看板</a>
+  </div>
+  <span class="landing-top__meta">Two views · one wish · 2026.12.15</span>
+</header>
+
+<main id="main" class="landing-wrap landing-main">
+  <section class="landing-hero" aria-labelledby="landing-title">
+    <div>
+      <p class="an-kicker">One wish <span>/ two distances</span></p>
+      <h1 class="landing-title" id="landing-title">
+        <span class="landing-title__cn">愿望看板</span>
+        <span class="an-display landing-title__en">Two ways<br>to watch<br>progress.</span>
+      </h1>
+      <p class="landing-lead">同一套「学园手册」，两种看法：<b>路过时</b>一眼看见 68% 和现在在做什么；<b>坐下来</b>之后，再去翻任务树、新闻流与交付物。它们共用同一份数据，也共用同一个 AFK 状态。</p>
+      <div class="landing-pills">
+        <span class="an-tag">简洁 · 路过看一眼</span>
+        <span class="an-tag an-tag--quiet">详细 · 盯着进度</span>
+        <span class="an-tag an-tag--marker">演示数据 · WISH-042</span>
+      </div>
+    </div>
+    <aside class="landing-peek" aria-label="当前总进度预览">
+      <span class="landing-peek__label">Overall progress / 总进度</span>
+      <b>68<span>%</span></b>
+      <div class="landing-peek__bar" aria-hidden="true"><i></i></div>
+      <p class="landing-peek__cap"><span>WISH-042</span><span>NOW · AFK · 第 2 代</span></p>
+    </aside>
+  </section>
+
+  <section class="landing-grid" aria-label="选择一套看板">
+    <a class="view-card view-card--simple" href="simple.html">
+      <div class="view-card__top">
+        <span class="view-card__no">01</span>
+        <span class="an-eyebrow">Glance view</span>
+        <span class="view-card__tag">简洁版</span>
+      </div>
+      <h2 class="view-card__title">路过时，<br>看一眼就懂。</h2>
+      <p class="view-card__desc">一眼看完：68% 总进度、AFK 摘要，右栏是最新一条详细新闻和几条过去的标题。</p>
+      <div class="view-card__shot"><img src="previews/simple-1440.png" alt="简洁版看板：68% 总进度、AFK 摘要、当前阶段与右侧最新进展" loading="lazy"></div>
+      <span class="view-card__cta">打开简洁版 <span aria-hidden="true">→</span></span>
+    </a>
+
+    <a class="view-card view-card--detailed" href="detailed.html">
+      <div class="view-card__top">
+        <span class="view-card__no">02</span>
+        <span class="an-eyebrow">Focus view</span>
+        <span class="view-card__tag">详细版</span>
+      </div>
+      <h2 class="view-card__title">坐下来，<br>把每一步盯清楚。</h2>
+      <p class="view-card__desc">任务树、子代理、新闻流、交付物、里程碑、自检与内嵌的 Archify 架构图。</p>
+      <div class="view-card__shot"><img src="previews/detailed-1440-top.png" alt="详细版看板顶部：68% 总进度、AFK 摘要、当前阶段与任务树" loading="lazy"></div>
+      <span class="view-card__cta">打开详细版 <span aria-hidden="true">→</span></span>
+    </a>
+  </section>
+
+  <section class="landing-notes" aria-label="怎么使用两套看板">
+    <article class="landing-note"><b>路过 / 开会前 5 秒</b><p>打开简洁版：大数字 68%、AFK 摘要与右侧新闻流，一屏装完所有要你立刻知道的事。</p></article>
+    <article class="landing-note"><b>坐下来盯着进度</b><p>详细版从总进度、AFK 摘要，一路展开到任务树、新闻流、交付物与内嵌架构图；新闻行可以点开看详情。</p></article>
+    <article class="landing-note"><b>两套之间随时切换</b><p>两个页面右上角都有「简洁 / 详细」胶囊；左上角名字点一下就能填写项目名，三页同步。数据在 <code>dashboard-data.js</code>。</p></article>
+  </section>
+</main>
+
+<footer class="landing-foot">
+ <p><b data-bind="project">许愿模式</b> · WISH DASHBOARD · <span data-bind="dataBadge">演示数据</span> · <span data-bind="updateDate">2026-12-15</span></p>
+  <p>底层设计语言见 <a href="../academy-notes/index.html">学园手册 · 设计系统规范</a>；研究资料来源见 <a href="../bluearchive/report.html">蔚蓝档案两座官网的设计拆解</a>。</p>
+</footer>
+<script src="dashboard-data.js"></script>
+<script src="project-name.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+{
+  "name": "@local/dsh-wish-mode",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "许愿模式：面向 DeepSeek Harness 的结构化规划与交付工作流 · 高预期性 · 高稳定性",
+  "engines": {
+    "dsh": "^0.3.0-rc.3"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./guard": "./guard.js",
+    "./client": "./client.js"
+  },
+  "files": [
+    "index.js",
+    "guard.js",
+    "workflow.js",
+    "docview.js",
+    "session-tools.js",
+    "dashboard-live.mjs",
+    "client.js",
+    "scripts",
+    "intro.js",
+    "rounds.js",
+    "receipt.js",
+    "annotate.js",
+    "dashboard-server.mjs",
+    "assets",
+    "docs/diagrams/wish-mode-v1-process.workflow.html",
+    "docs/diagrams/wish-mode-v1-process.workflow.json",
+    "docs/design-research/wish-dashboard",
+    "docs/design-research/wish-direction-board/index.html",
+    "docs/design-research/wish-icon-picker/index.html",
+    "docs/design-research/wish-icon-picker/picker.js",
+    "docs/design-research/wish-icon-picker/picker.css",
+    "docs/design-research/wish-icon-picker/picker-fonts.css",
+    "cordis.patch.yml",
+    "tests/smoke.mjs",
+    "tests/workflow-guard.mjs",
+    "tests/intro-no-curtain.mjs",
+    "vendor"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "dependencies": {
+    "@local/dsh-wish-visualize": "file:./vendor/dsh-visualize",
+    "@local/dsh-wish-archify": "file:./vendor/dsh-archify"
+  }
+}

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>发散方向卡模板 · 许愿模式</title>
+<meta name="description" content="&lt;AI prompt:meta&gt;">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="picker-fonts.css">
+<link rel="stylesheet" href="../academy-notes/tokens.css">
+<link rel="stylesheet" href="../academy-notes/components.css">
+<link rel="stylesheet" href="picker.css">
+</head>
+<body class="wish-picker">
+<a class="skip" href="#picker">跳到选样区</a>
+
+<div class="wp-shell an-field">
+  <header class="wp-top">
+    <div class="wp-brand">
+      <span class="wp-brand__mark" aria-hidden="true"></span>
+      <span class="wp-brand__name" data-bind="project">许愿模式</span>
+      <span class="wp-brand__en">&lt;AI prompt:eyebrow&gt;</span>
+    </div>
+    <p class="an-eyebrow wp-top__meta">&lt;AI prompt:eyebrow&gt;</p>
+  </header>
+
+  <main class="wp-main" id="picker">
+    <section class="wp-head" aria-labelledby="wp-title">
+      <div class="wp-head__title">
+        <p class="an-kicker">&lt;AI prompt:eyebrow&gt;</p>
+        <h1 class="wp-title" id="wp-title">&lt;AI prompt:title&gt;</h1>
+      </div>
+      <p class="wp-lead">&lt;AI prompt:subtitle&gt;</p>
+    </section>
+
+    <section class="wp-picks" aria-labelledby="wp-picks-title">
+      <div class="wp-section-head">
+        <p class="an-eyebrow wp-eyebrow-blue">&lt;AI prompt:eyebrow&gt;</p>
+        <h2 class="wp-h2" id="wp-picks-title">&lt;AI prompt:title&gt;</h2>
+      </div>
+
+      <div class="wp-grid" role="radiogroup" aria-label="图标 / 元素候选">
+        <button class="wp-card" type="button" role="radio" aria-checked="true" tabindex="0" data-pick="classic">
+          <span class="wp-card__art"><img src="assets/placeholder-ai.svg" alt="&lt;AI prompt:alt&gt;" draggable="false"></span>
+          <span class="wp-card__name">&lt;AI prompt:title&gt;</span>
+          <span class="wp-card__meta">&lt;AI prompt:subtitle&gt;</span>
+        </button>
+
+        <button class="wp-card" type="button" role="radio" aria-checked="false" tabindex="-1" data-pick="game">
+          <span class="wp-card__art"><img src="assets/placeholder-ai.svg" alt="&lt;AI prompt:alt&gt;" draggable="false"></span>
+          <span class="wp-card__name">&lt;AI prompt:title&gt;</span>
+          <span class="wp-card__meta">&lt;AI prompt:subtitle&gt;</span>
+        </button>
+
+        <button class="wp-card" type="button" role="radio" aria-checked="false" tabindex="-1" data-pick="twemoji">
+          <span class="wp-card__art"><img src="assets/placeholder-ai.svg" alt="&lt;AI prompt:alt&gt;" draggable="false"></span>
+          <span class="wp-card__name">&lt;AI prompt:title&gt;</span>
+          <span class="wp-card__meta">&lt;AI prompt:subtitle&gt;</span>
+        </button>
+
+        <button class="wp-card" type="button" role="radio" aria-checked="false" tabindex="-1" data-pick="lucide">
+          <span class="wp-card__art"><img src="assets/placeholder-ai.svg" alt="&lt;AI prompt:alt&gt;" draggable="false"></span>
+          <span class="wp-card__name">&lt;AI prompt:title&gt;</span>
+          <span class="wp-card__meta">&lt;AI prompt:subtitle&gt;</span>
+        </button>
+
+        <button class="wp-card" type="button" role="radio" aria-checked="false" tabindex="-1" data-pick="anime">
+          <span class="wp-card__art"><img src="assets/placeholder-ai.svg" alt="&lt;AI prompt:alt&gt;" draggable="false"></span>
+          <span class="wp-card__name">&lt;AI prompt:title&gt;</span>
+          <span class="wp-card__meta">&lt;AI prompt:subtitle&gt;</span>
+        </button>
+
+        <button class="wp-card wp-card--custom" type="button" role="radio" aria-checked="false" tabindex="-1" data-pick="custom">
+          <span class="wp-card__art wp-card__art--custom"><canvas id="custom-preview" width="512" height="512" aria-label="自绘像素图标预览"></canvas><span class="wp-card__empty" id="custom-empty">点开画板</span></span>
+          <span class="wp-card__name">我要画这一版</span>
+          <span class="wp-card__meta">自绘 · 64 × 64 像素</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="wp-lower" id="wp-lower" aria-label="自绘与像素风格" hidden>
+      <div class="wp-board-col">
+        <div class="wp-board-head">
+          <div class="wp-board-head__title">
+            <p class="an-eyebrow wp-eyebrow-blue">02 — DRAW</p>
+            <h2 class="wp-h2" id="wp-board-title">64 × 64 像素画板</h2>
+          </div>
+          <div class="wp-size" role="group" aria-label="画板网格尺寸">
+            <button class="wp-size__btn" type="button" data-size="16" aria-pressed="false">16</button>
+            <button class="wp-size__btn" type="button" data-size="32" aria-pressed="false">32</button>
+            <button class="wp-size__btn is-active" type="button" data-size="64" aria-pressed="true">64</button>
+          </div>
+        </div>
+        <div class="wp-board-frame">
+          <canvas id="pixel-board" width="512" height="512" aria-label="像素画板，可在上面绘制自绘图标" tabindex="0"></canvas>
+        </div>
+        <p class="wp-board-hint"><span class="an-eyebrow">Touch / drag</span> 按住拖动 · 撤销 30 步</p>
+      </div>
+
+      <aside class="wp-controls" aria-label="画板工具">
+        <div class="wp-control-group">
+          <p class="an-eyebrow">颜色 · Colour</p>
+          <div class="wp-palette" id="palette" role="group" aria-label="画笔颜色">
+            <button class="wp-swatch is-active" type="button" data-color="#29292c" style="--sw:#29292c" aria-label="墨色" aria-pressed="true"></button>
+            <button class="wp-swatch" type="button" data-color="#1289f9" style="--sw:#1289f9" aria-label="蓝图蓝" aria-pressed="false"></button>
+            <button class="wp-swatch" type="button" data-color="#21bbff" style="--sw:#21bbff" aria-label="信号青" aria-pressed="false"></button>
+            <button class="wp-swatch" type="button" data-color="#ffd131" style="--sw:#ffd131" aria-label="记号黄" aria-pressed="false"></button>
+            <button class="wp-swatch" type="button" data-color="#e85c42" style="--sw:#e85c42" aria-label="珊瑚红" aria-pressed="false"></button>
+            <button class="wp-swatch" type="button" data-color="#efae78" style="--sw:#efae78" aria-label="肤色" aria-pressed="false"></button>
+            <button class="wp-swatch" type="button" data-color="#071b45" style="--sw:#071b45" aria-label="夜蓝" aria-pressed="false"></button>
+            <button class="wp-swatch" type="button" data-color="#ffffff" style="--sw:#ffffff" aria-label="纸白" aria-pressed="false"></button>
+            <button class="wp-swatch" type="button" data-color="#39cee4" style="--sw:#39cee4" aria-label="海青" aria-pressed="false"></button>
+          </div>
+          <label class="wp-colour-pick">
+            <span>自定义颜色</span>
+            <input type="color" id="custom-color" value="#1289f9" aria-label="自定义画笔颜色">
+          </label>
+        </div>
+
+        <div class="wp-control-group">
+          <p class="an-eyebrow">工具 · Tools</p>
+          <div class="wp-tools" role="group" aria-label="绘制工具">
+            <button class="wp-tool is-active" type="button" id="tool-draw" aria-pressed="true">✎ 画笔</button>
+            <button class="wp-tool" type="button" id="tool-erase" aria-pressed="false">□ 橡皮</button>
+            <button class="wp-tool" type="button" id="tool-fill" aria-pressed="false">▣ 颜料桶</button>
+            <button class="wp-tool" type="button" id="undo">↶ 撤销</button>
+            <button class="wp-tool" type="button" id="clear">清空</button>
+          </div>
+        </div>
+
+        <div class="wp-reference">
+          <img src="assets/placeholder-ai.svg" alt="&lt;AI prompt:alt&gt;" draggable="false">
+          <div class="wp-reference__text">
+            <p class="an-eyebrow">Reference</p>
+            <button class="wp-tool" type="button" id="ghost-toggle" aria-pressed="false">◌ 描摹底稿</button>
+          </div>
+        </div>
+
+        <div class="wp-custom-state">
+          <p class="wp-custom-state__line" id="custom-status" role="status">画板还是空的。</p>
+          <div class="wp-custom-state__actions">
+            <button class="wp-tool" type="button" id="download-custom" disabled>↓ 导出 PNG</button>
+          </div>
+        </div>
+      </aside>
+
+      <aside class="wp-side">
+        <section class="wp-question" aria-labelledby="pixel-style-title">
+          <p class="an-eyebrow wp-eyebrow-blue">03 — PIXEL STYLE</p>
+          <h2 class="wp-question__title" id="pixel-style-title">要原生像素风格，还是用像素风格来拟合？</h2>
+          <div class="wp-question__opts" role="radiogroup" aria-label="像素风格">
+            <button class="wp-opt" type="button" role="radio" aria-checked="true" tabindex="0" data-pixel-mode="native">
+              <b>原生像素风格</b><span>直接画像素，或选一张现成像素图</span>
+            </button>
+            <button class="wp-opt" type="button" role="radio" aria-checked="false" tabindex="-1" data-pixel-mode="fit">
+              <b>用像素风格来拟合</b><span>把当前参考图降成像素稿</span>
+            </button>
+          </div>
+          <button class="wp-tool wp-fit" type="button" id="fit-current" disabled>把参考图拟合成像素稿</button>
+        </section>
+
+      </aside>
+    </section>
+
+        <section class="wp-result wp-result--bar" aria-labelledby="wp-result-title">
+          <p class="an-eyebrow wp-eyebrow-blue" id="wp-result-title">&lt;AI prompt:eyebrow&gt;</p>
+          <p class="wp-result__line" id="picked-name">&lt;AI prompt:product&gt;</p>
+          <p class="wp-result__mode"><strong id="picked-mode">&lt;AI prompt:product&gt;</strong></p>
+          <button class="an-btn an-btn--sm" type="button" id="copy-choice">复制我的选择</button>
+          <textarea class="wp-copy-box" id="choice-text" rows="2" readonly aria-label="&lt;AI prompt:label&gt;">&lt;AI prompt:product&gt;</textarea>
+        </section>
+  </main>
+
+  <footer class="wp-foot">
+    <span>&lt;AI prompt:note&gt;</span>
+    <span class="wp-foot__credit">&lt;AI prompt:note&gt;</span>
+  </footer>
+</div>
+
+<div class="wp-toast" role="status" aria-live="polite" id="wp-toast"></div>
+<script src="../wish-dashboard/project-name.js"></script>
+<script src="picker.js"></script>
+</body>
+</html>
