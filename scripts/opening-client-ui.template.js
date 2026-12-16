@@ -11,7 +11,7 @@
  * - 三个画面都以「许愿模式 / 许愿提交 / 许愿完成」四个大字的中心对齐屏幕中心。
  */
 window.__ModuleLoader__.load({
-  id: '@local/dsh-wish-mode',
+  id: 'dsh-wish-mode',
   factory(require) {
     const React = require('react')
     const h = React.createElement

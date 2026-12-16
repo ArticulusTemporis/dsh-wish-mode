@@ -94,16 +94,16 @@
 
 运行环境：DeepSeek Harness `0.3.0-rc.3`（Windows desktop profile）。
 
-发布后可通过以下方式安装：
+可通过 npm 或本仓库安装：
 
-1. 在 DSH 中打开「插件」→「添加插件」，填写本仓库地址，或选择本地目录；
+1. 在 DSH 中打开「插件」→「添加插件」，填写 `dsh-wish-mode` 或本仓库地址；也可以选择本地目录；
 2. 重启 DSH；
 3. 新建会话，在模式选择器中选择「许愿模式」。
 
-命令行方式（需替换 `<profile>` 与 `<repo-url>`）：
+命令行方式（需替换 `<profile>`）：
 
 ```bash
-dsh plugin --profile <profile> add <repo-url>
+dsh plugin --profile <profile> add dsh-wish-mode
 ```
 
 安装后，工具列表应包含 `wish-brief`、`wish-commission`、`wish-deliver`、`wish-dispatch` 等工具；新建会话的模式选择器应包含「标准」「聊天」「创造」「许愿模式」，且不显示「执行模式」。
