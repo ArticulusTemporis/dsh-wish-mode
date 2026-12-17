@@ -6,7 +6,16 @@
 
 <p align="center"><strong>面向 DeepSeek Harness 的结构化规划与交付工作流</strong></p>
 
-<p align="center">v1.0.1 · 高预期性 · 高稳定性</p>
+<p align="center">v1.0.3 · 高预期性 · 高稳定性</p>
+
+<p align="center">
+  <a href="https://github.com/ArticulusTemporis/dsh-wish-mode">
+    <img src="https://img.shields.io/badge/GitHub-ArticulusTemporis%2Fdsh--wish--mode-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Repository">
+  </a>
+  <a href="https://github.com/ArticulusTemporis/dsh-wish-mode/stargazers">
+    <img src="https://img.shields.io/github/stars/ArticulusTemporis/dsh-wish-mode?style=for-the-badge&logo=github&label=Star" alt="Star on GitHub">
+  </a>
+</p>
 
 ## 概述
 
@@ -122,6 +131,18 @@ node tests/session-dashboard.mjs # 会话级看板路由与 ?session 取数隔�
 
 `tests/smoke.mjs` 使用隔离的测试目录与轻量 `defineTool` stub，不会写入真实 DSH 状态。
 
+## 联系方式
+
+- 微信：**冰岛**（扫描下方二维码）
+- QQ：**3942476743**（扫描下方二维码）
+- 邮箱：[arlecchino0822@qq.com](mailto:arlecchino0822@qq.com)
+
+<p align="center">
+  <img src="assets/contact/wechat-qr.png" alt="微信二维码：冰岛" width="220">
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="assets/contact/qq-qr.png" alt="QQ 二维码：3942476743" width="220">
+</p>
+
 ## 版本
 
-当前版本：`1.0.2`。
+当前版本：`1.0.3`。
