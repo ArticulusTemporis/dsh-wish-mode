@@ -1,6 +1,6 @@
 {
   "name": "dsh-wish-mode",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "type": "module",
   "description": "许愿模式：面向 DeepSeek Harness 的结构化规划与交付工作流 · 高预期性 · 高稳定性",
   "homepage": "https://github.com/ArticulusTemporis/dsh-wish-mode#readme",

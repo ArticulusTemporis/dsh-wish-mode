@@ -6,7 +6,7 @@
 
 <p align="center"><strong>面向 DeepSeek Harness 的结构化规划与交付工作流</strong></p>
 
-<p align="center">v1.0.3 · 高预期性 · 高稳定性</p>
+<p align="center">v1.0.4 · 高预期性 · 高稳定性</p>
 
 <p align="center">
   <a href="https://github.com/ArticulusTemporis/dsh-wish-mode">
@@ -133,16 +133,16 @@ node tests/session-dashboard.mjs # 会话级看板路由与 ?session 取数隔�
 
 ## 联系方式
 
-- 微信：**冰岛**（扫描下方二维码）
-- QQ：**3942476743**（扫描下方二维码）
+- 微信：**Articulus Temporis**（扫描下方二维码）
+- QQ：**Articulus Temporis**（3942476743，扫描下方二维码）
 - 邮箱：[arlecchino0822@qq.com](mailto:arlecchino0822@qq.com)
 
 <p align="center">
-  <img src="assets/contact/wechat-qr.png" alt="微信二维码：冰岛" width="220">
+  <img src="assets/contact/wechat-qr.png" alt="微信二维码：Articulus Temporis" width="220">
   &nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="assets/contact/qq-qr.png" alt="QQ 二维码：3942476743" width="220">
+  <img src="assets/contact/qq-qr.png" alt="QQ 二维码：Articulus Temporis" width="220">
 </p>
 
 ## 版本
 
-当前版本：`1.0.3`。
+当前版本：`1.0.4`。
