@@ -2,7 +2,8 @@
 
 > **v1.0.0** · 2026-12-15
 > 来源研究：[蔚蓝档案两个官网的设计拆解](../bluearchive/README.md)
-> 可运行规范页：[index.html](index.html)（直接双击即可看；所有组件都是活的）
+> 实用规范速查页：[index.html](index.html)（颜色 / 空间 / 字体 / 圆角 / 阴影 / 装饰直接摊开，不做展示页）
+> 旧版全量设计系统手册（展示型）：[design-system-preview.html](design-system-preview.html)
 > 预览：[桌面封面](previews/desktop-cover.png) · [组件区](previews/desktop-components.png) · [全屏目录](previews/desktop-index-menu.png) · [移动端](previews/mobile-cover.png)
 > 落地示例：[愿望看板 · 两套看法](../wish-dashboard/index.html) — 用这套规范做的简洁版 / 详细版进度看板
 

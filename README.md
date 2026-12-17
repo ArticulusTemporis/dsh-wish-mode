@@ -68,9 +68,10 @@
 ## 可视化与交互
 
 - **开场动画**：以封面中的「许愿模式」标题画面为开场。标题于 1 秒处入场，随后光环展开、署名淡入，全程约 3.3 秒。
-- **指向式预览**：`wish-preview` 支持在预览卡片中点选界面元素，并将位置与元素描述写回对话。
+- **可填模板与规范速查**：方向卡 / 图样选择卡 / 愿望看板简洁版都有空白模板；学园手册与 Google Material 各保留一张实用规范速查页（颜色、空间、字体、圆角、阴影、装饰直接摊开）。
+- **指向式预览**：`wish-preview` 支持在预览卡片中点选界面元素，并将位置与元素描述写回对话；传 `file`（模板文件）或 `html` + `base`（模板目录）时自动内嵌 CSS/JS/本地图片，模板选样与像素画板在卡内直接可交互（不需要 iframe / 截图）。
 - **方向卡与选样台**：提供聚合方向卡与发散图样选择卡，支持查看、选择、修改与手绘。
-- **实时愿望看板**：固定于 DSH 侧边栏，展示总体进度、当前代次、交付物、快报、待确认事项与阻塞项；通过 `_live.json` 检测新进展。
+- **实时愿望看板**：DSH 会话视图（Chat / Trajectory / Stats 同一栏）里的「愿望看板」页签，**只在许愿模式会话出现**（创造 / 标准等不显示），按当前 `sessionId` 读取状态——多个项目/会话并行也不串数据；展示总体进度、当前代次、交付物、快报、待确认事项与阻塞项，并通过 `_live.json?session=…` 检测新进展。
 - **与内置插件协同**：与 Archify、可视化卡片和设计画布配合使用，保持一致的视觉与交互体系。
 
 ## 核心工具
@@ -88,7 +89,7 @@
 | `wish-submit` / `wish-wait` | 进入执行阶段并等待提交动画完成 |
 | `wish-guard` | 工具级门禁：确认前禁止派发、只读禁止写入、交付顺序受控 |
 
-用户确认后，许愿模式可将完整要求交给子代理或单独的执行对话；执行会话不出现在普通模式选择器中。
+用户确认后，许愿模式可将完整要求交给子代理或单独的执行对话；执行会话不出现在普通模式选择器中。**执行模式是许愿模式专用执行器**：相比官方通用模式更适配许愿流程的交接、验收与汇报约定，**不建议个人直接使用**。
 
 ## 安装
 
@@ -106,7 +107,7 @@
 dsh plugin --profile <profile> add dsh-wish-mode
 ```
 
-安装后，工具列表应包含 `wish-brief`、`wish-commission`、`wish-deliver`、`wish-dispatch` 等工具；新建会话的模式选择器应包含「标准」「聊天」「创造」「许愿模式」，且不显示「执行模式」。
+安装后，工具列表应包含 `wish-brief`、`wish-commission`、`wish-deliver`、`wish-dispatch` 等工具；新建会话的模式选择器保留常规模式（标准 / 聊天 / 创造等）与「许愿模式」，只隐藏「执行模式」。
 
 ## 自检
 
@@ -114,10 +115,13 @@ dsh plugin --profile <profile> add dsh-wish-mode
 node tests/smoke.mjs            # 五段问单、委托书、新工具与拦截规则
 node tests/workflow-guard.mjs   # 状态机与工具门禁
 node tests/intro-no-curtain.mjs # 开场动画与时间轴
+node tests/preview-inline.mjs   # 模板类 wish-preview 内联 CSS/JS/图片（无 iframe）
+node tests/design-specs.mjs     # 学园手册 / Google Material 规范速查 + 愿望看板空白模板
+node tests/session-dashboard.mjs # 会话级看板路由与 ?session 取数隔离
 ```
 
 `tests/smoke.mjs` 使用隔离的测试目录与轻量 `defineTool` stub，不会写入真实 DSH 状态。
 
 ## 版本
 
-当前版本：`1.0.1`。
+当前版本：`1.0.2`。

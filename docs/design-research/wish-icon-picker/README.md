@@ -118,8 +118,9 @@ G0 流程里的位置：`wish-commission` 出单 → **本页选样给用户看*
 
 ## 怎么在对话里展示
 
-1. 作为 G0 选样：把本目录 URL 交给 `wish-preview`（DSH 新看板路由加载后是
-   `/wish-dashboard/_design/wish-icon-picker/index.html`）；
+1. 作为 G0 选样：许愿会话直接调用 `wish-preview({ file: 'docs/design-research/wish-icon-picker/index.html', title: '发散方向卡' })`；
+   填好的 HTML 用 `wish-preview({ html, base: 'docs/design-research/wish-icon-picker', title })`。
+   预览会自动内嵌 CSS、脚本与本地图片，选样、手绘和像素画板都在卡片里直接可交互（不用 iframe / 截图）；
 2. 完整独立文档，可滚动 / 可全屏；
 3. 用户选完后，把「复制我的选择」的文本（或用户回话）写进下一段对话，
    然后 `wish-commission` / G1 对着这一版走。

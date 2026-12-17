@@ -43,6 +43,7 @@ import { serveDashboard, redirectDashboard } from './dashboard-server.mjs'
 import { GENERATIONS, stateOf, markConfirmed, nextGeneration, touchState } from './workflow.js'
 import { wrapDocView } from './docview.js'
 import { sessionTools } from './session-tools.js'
+import { buildPreviewFragment } from './preview-inline.mjs'
 
 export const name = 'wish-mode'
 
@@ -444,9 +445,13 @@ function previewTool() {
     name: 'wish-preview',
     description:
       '展示一张可「指指点点」的预览卡：预览区下方带一个「指指点点」按钮，用户点了之后再点预览里任意位置，' +
-      '该位置（坐标 + 元素描述）会自动写进对话输入框。所有预览（感觉板、G0 原型、方案图）都用这个工具展示。',
+      '该位置（坐标 + 元素描述）会自动写进对话输入框。所有预览（感觉板、G0 原型、方案图）都用这个工具展示。' +
+      '模板 HTML 会自动把相对路径的 CSS / JS / 本地图片内嵌成可交互页面（不用 iframe / 截图）；传 html 时用 base 指定模板目录，' +
+      '或直接传 file 预览插件包里的模板文件。',
     parameters: {
-      html: { type: 'string', required: true, description: '预览内容：HTML fragment（不要 doctype / html / body）' },
+      html: { type: 'string', description: '预览内容：HTML fragment，或填好的模板 HTML（不要 doctype 也可以；会自动取 body/style）' },
+      file: { type: 'string', description: '直接预览一个本地 HTML 文件（相对插件根目录或绝对路径），与 html 二选一' },
+      base: { type: 'string', description: 'html 里相对 CSS / JS / 图片路径的基准目录（相对插件根目录或绝对路径）；填模板时传模板目录' },
       title: { type: 'string', required: true, description: '卡片标题' },
       mode: { type: 'string', enum: ['inline', 'wide', 'page'], description: '展示模式，默认 inline' },
     },
@@ -455,7 +460,7 @@ function previewTool() {
       render: (_args, value) => text(value?.shown ? '预览已展示；用户可点「指指点点」把位置引用到对话' : String(value ?? '')),
       presentationMeta: (args) => ({
         kind: 'visualize',
-        fragment: annotate(String(args?.html ?? '')),
+        fragment: annotate(buildPreviewFragment(args)),
         title: String(args?.title ?? '预览'),
         mode: args?.mode === 'wide' || args?.mode === 'page' ? args.mode : 'inline',
         path: '',
@@ -463,8 +468,7 @@ function previewTool() {
       }),
     },
     execute(args) {
-      const html = String(args?.html ?? '').trim()
-      if (!html) throw new Error('wish-preview 需要 html：预览内容（HTML fragment）。')
+      buildPreviewFragment(args)
       return { shown: true }
     },
     presentCall: (args) => ({ card: 'generic', title: String(args?.title ?? '预览'), kind: 'other' }),
@@ -754,14 +758,25 @@ function dispatchTool(ctx) {
 }
 
 /**
- * 执行模式只供许愿模式通过 wish-dispatch / subagent 使用：从 Agent preset 的
- * 选择名单里过滤掉 strategist-executor，但保留 registry.resolve(id) 与子代理
- * 配置按 id 启动的能力。只包一次；list 的调用方（新会话 / 设置）共用这一份结果。
+ * 玩家模式选择器保留所有常规模式 + 许愿模式，只隐藏执行模式（strategist-executor）。
+ * registry.resolve(id) 与子代理配置按 id 启动执行模式的能力不受影响。
+ * 只包一次；list 的调用方（新会话 / 设置）共用结果。
  */
 function hideExecutorFromPresetRoster(ctx) {
+  const warn = (message, error) => {
+    try { ctx.logger?.warn('wish-mode: ' + message, error ?? '') } catch (_) {}
+  }
   const hide = (scope) => {
     const api = scope?.agentPresets ?? (typeof scope?.get === 'function' ? scope.get('agentPresets') : undefined)
-    if (!api || typeof api.list !== 'function' || api.__wishHiddenExecutor) return
+    if (!api) {
+      warn('agentPresets 服务不可用，执行模式的隐藏过滤未安装（降级：它可能出现在选择器；该模式仅是许愿模式专用执行器，不建议个人直接使用）')
+      return
+    }
+    if (api.__wishHiddenExecutor) return
+    if (typeof api.list !== 'function') {
+      warn('agentPresets.list 不可用，执行模式的隐藏过滤未安装（降级：它可能出现在选择器；该模式仅是许愿模式专用执行器，不建议个人直接使用）')
+      return
+    }
     const baseList = api.list
     try {
       api.list = async function (...args) {
@@ -769,12 +784,16 @@ function hideExecutorFromPresetRoster(ctx) {
         return Array.isArray(rows) ? rows.filter((row) => row?.id !== EXECUTOR_PRESET) : rows
       }
       Object.defineProperty(api, '__wishHiddenExecutor', { value: true })
-    } catch (_) {}
+    } catch (error) {
+      warn('执行模式的隐藏过滤安装失败（降级：它可能出现在选择器；该模式仅是许愿模式专用执行器，不建议个人直接使用）', error)
+    }
   }
   try {
     if (typeof ctx.inject === 'function') ctx.inject(['agentPresets'], hide)
     else hide(ctx)
-  } catch (_) {}
+  } catch (error) {
+    warn('执行模式的隐藏过滤初始化失败（降级：它可能出现在选择器；该模式仅是许愿模式专用执行器，不建议个人直接使用）', error)
+  }
 }
 
 export function apply(ctx) {
@@ -829,7 +848,9 @@ export function apply(ctx) {
     try {
       ctx.effect(() => ctx.webServer.register({
         kind: 'prefix',
-        path: '/wish-dashboard/',
+        // webServer 的前缀匹配是 pathname === prefix 或 pathname.startsWith(prefix + '/')。
+        // 这里不能带尾斜杠，否则 /wish-dashboard/dashboard.css 等子路径全部 404（看板样式 / 脚本 / 数据丢）。
+        path: '/wish-dashboard',
         auth: 'anonymous',
         handler: serveDashboard,
       }))

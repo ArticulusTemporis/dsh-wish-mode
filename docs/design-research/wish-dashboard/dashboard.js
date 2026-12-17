@@ -79,10 +79,11 @@
     setUpdated(D.meta.updated);
 
     const currentLiveStamp = `${D.meta.sessionId || ''}|${D.meta.updatedAt || ''}`;
+    const liveQuery = D.meta.sessionId ? '?session=' + encodeURIComponent(D.meta.sessionId) : '';
     async function probeLive(manual) {
       if (!location.protocol.startsWith('http')) return;
       try {
-        const res = await fetch('_live.json', { cache: 'no-store' });
+        const res = await fetch('_live.json' + liveQuery, { cache: 'no-store' });
         if (!res.ok) return;
         const payload = await res.json();
         const nextStamp = `${payload?.sessionId || ''}|${payload?.updatedAt || ''}`;

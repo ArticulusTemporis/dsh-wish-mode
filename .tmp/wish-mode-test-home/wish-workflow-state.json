@@ -1,0 +1,316 @@
+{
+  "version": 1,
+  "states": {
+    "smoke": {
+      "id": "smoke",
+      "sections": {
+        "survey": {
+          "resources": [
+            {
+              "name": "Node + 浏览器自动化",
+              "kind": "environment",
+              "source": "auto",
+              "purpose": "跑起来就能测",
+              "where": ""
+            },
+            {
+              "name": "之前的 Edge Surf 克隆",
+              "kind": "experience",
+              "source": "auto",
+              "purpose": "参考手感",
+              "where": "wisherplugintester3/surf-game"
+            },
+            {
+              "name": "出图/截图/卡片预览插件",
+              "kind": "plugin_service",
+              "source": "auto",
+              "purpose": "出预览与验收证据",
+              "where": ""
+            },
+            {
+              "name": "微软原版 Let's Surf（开源）",
+              "kind": "open_source",
+              "source": "user",
+              "purpose": "对齐玩法与判定",
+              "where": "github.com/jackbuehner/MicrosoftEdge-Surf"
+            }
+          ],
+          "skipped": [
+            {
+              "kind": "database",
+              "reason": "小游戏无账号体系"
+            }
+          ],
+          "reference_check": {
+            "name": "edge://surf（本机实地打开看过）",
+            "facts": [
+              "斜俯视，障碍从上往下滚，主角在画面中段",
+              "左右移动、自动前进，没有上下移动",
+              "3 颗心，撞礁石掉一颗",
+              "按住左 2 秒 → 变紫章鱼，顶部提示「此轮计分已关闭」"
+            ],
+            "evidence": "edge://surf 实机截图（菜单 / 游戏内 / 暂停面板 / 章鱼模式）"
+          }
+        },
+        "fan": {
+          "directions": [
+            {
+              "id": "play",
+              "name": "玩法机制",
+              "one_liner": "给跑分加变数",
+              "example": "吃到珍珠三秒无敌"
+            },
+            {
+              "id": "feel",
+              "name": "操作手感",
+              "one_liner": "动起来更爽或更准",
+              "example": "跳跃越过礁石"
+            },
+            {
+              "id": "keep",
+              "name": "原样保持",
+              "one_liner": "一格都不改，只把主角换成章鱼",
+              "example": "连计分都照旧"
+            },
+            {
+              "id": "skin",
+              "name": "仅换外观",
+              "one_liner": "只换形象与配色，机制不动",
+              "example": "章鱼 + 深海底色"
+            },
+            {
+              "id": "size",
+              "name": "内容规模",
+              "one_liner": "多一张地图或一个模式",
+              "example": "限时 60 秒挑战"
+            },
+            {
+              "id": "look",
+              "name": "视觉表现",
+              "one_liner": "画面更有变化",
+              "example": "天色随距离变"
+            },
+            {
+              "id": "social",
+              "name": "跟人比",
+              "one_liner": "成绩能拿出去",
+              "example": "生成成绩分享图"
+            },
+            {
+              "id": "stretch",
+              "name": "拆限制",
+              "one_liner": "放弃某个前提换更大空间",
+              "example": "拆掉单文件做排行榜"
+            }
+          ]
+        },
+        "pick": {
+          "groups": [
+            {
+              "direction": "play",
+              "offers": [
+                {
+                  "label": "无敌道具",
+                  "one_liner": "吃到珍珠 3 秒内撞不死",
+                  "cost": "S",
+                  "selected": true
+                },
+                {
+                  "label": "连击加成",
+                  "one_liner": "连续捡金币倍率上涨",
+                  "cost": "S",
+                  "selected": false
+                },
+                {
+                  "label": "会动的障碍",
+                  "one_liner": "礁石横移，不能背套路",
+                  "cost": "M",
+                  "selected": false
+                }
+              ]
+            },
+            {
+              "direction": "social",
+              "offers": [
+                {
+                  "label": "成绩分享图",
+                  "one_liner": "一键生成本局成绩 PNG",
+                  "cost": "M",
+                  "selected": true
+                },
+                {
+                  "label": "好友挑战码",
+                  "one_liner": "一串码让朋友跑同一条赛道",
+                  "cost": "L",
+                  "selected": false
+                },
+                {
+                  "label": "排行榜",
+                  "one_liner": "需要服务端，会破坏单文件",
+                  "cost": "L",
+                  "selected": false
+                }
+              ]
+            }
+          ]
+        },
+        "scope": {
+          "core": "一个单文件 HTML 的冲浪跑分游戏，撞到就结束，按距离算分",
+          "dimensions": {
+            "shape": "单文件 HTML，双击就玩",
+            "depth": "核心跑分 + 无敌道具，到此为止",
+            "interaction": "三车道左右移，键盘方向键",
+            "data": "最高分存本地，不需要服务端",
+            "interface": "伪 3D 透视，纯色块",
+            "boundary": "不做账号、不做联机、不做排行榜"
+          },
+          "anti_goals": [
+            "不做排行榜",
+            "不做手机触控",
+            "不做联机"
+          ],
+          "keep": [
+            "双击即玩",
+            "不依赖网络"
+          ]
+        },
+        "mandate": {
+          "acceptance": [
+            "能连续冲 3 分钟不崩",
+            "帧率稳定"
+          ],
+          "mandate": "L1",
+          "budget": {
+            "hours": null,
+            "subagents": 1
+          }
+        }
+      },
+      "commissioned": true,
+      "confirmed": true,
+      "confirmedAt": 1797443233397,
+      "commissionedAt": 1797443233397,
+      "generation": "G2",
+      "deliveries": [
+        {
+          "at": 1797443233413,
+          "generation": "G1",
+          "title": "G1 · 核心版",
+          "summary": "能跑的最小版本",
+          "version": "v1",
+          "evidence": [
+            "自检通过"
+          ],
+          "delivered_at": "2026/12/17 01:47:13",
+          "html": "<p>demo</p>",
+          "href": "/wish-dashboard/live/delivery/smoke/G1"
+        }
+      ],
+      "seals": [
+        {
+          "id": "SEAL-1",
+          "label": "核心版样稿",
+          "artifact": "artifacts/demo.html",
+          "note": "用户确认",
+          "generation": "G0",
+          "at": 1797443233398
+        }
+      ],
+      "reports": [
+        {
+          "at": 1797443233414,
+          "generation": "G2",
+          "status": "done",
+          "summary": "G1 自检通过",
+          "evidence": [
+            "11/11"
+          ]
+        }
+      ],
+      "changes": [
+        {
+          "id": "CHG-1",
+          "createdAt": 1797443233398,
+          "appliedVersion": 2,
+          "title": "加一个图例",
+          "change": "给交付页加图例",
+          "impact": "约 10 分钟",
+          "decision": "approved",
+          "note": "用户同意",
+          "updatedAt": 1797443233399
+        }
+      ],
+      "dispatches": [],
+      "commissionVersion": 2,
+      "createdAt": 1797443233391,
+      "updatedAt": 1797443233414,
+      "commissionArgs": {
+        "assumptions": [
+          {
+            "text": "难度轻微递增（每秒快一点，封顶 2 倍速）",
+            "cost": "约 10 分钟调参"
+          },
+          {
+            "text": "最高分用 localStorage",
+            "cost": "几乎为 0"
+          },
+          {
+            "text": "键盘和鼠标都支持",
+            "cost": "约 15 分钟"
+          }
+        ],
+        "open": [
+          {
+            "text": "帧率稳是唯一验收吗",
+            "fallback": "按\"能连续冲 3 分钟\"也算通过处理"
+          }
+        ],
+        "conflicts": [
+          "你勾了\"拆掉单文件\"，与已定\"单文件 HTML\"冲突；留下排行榜，其余照旧"
+        ],
+        "merges": [
+          "幽灵回放与排行榜共用一份轨迹数据结构，省半天"
+        ],
+        "staged": [
+          {
+            "name": "核心版：能跑能计分",
+            "hours": 0.67
+          },
+          {
+            "name": "无敌道具 + 成绩分享图",
+            "hours": 0.85
+          },
+          {
+            "name": "幽灵回放",
+            "hours": 4
+          }
+        ],
+        "archived": [
+          "排行榜（要服务端）",
+          "好友挑战码",
+          "会动的障碍",
+          "连击加成"
+        ],
+        "samples": [
+          {
+            "what": "冲浪手感（八向游 + 撞礁石）",
+            "question": "这个移动手感对不对",
+            "form": "playable"
+          },
+          {
+            "what": "整体骨架（输入→循环→实体→渲染→存档）",
+            "question": "这个结构撑不撑得住后面的代次",
+            "form": "skeleton"
+          }
+        ],
+        "deliver": "一个 .html（双击就玩）+ 一页说明",
+        "eta": "核心版约 40 分钟",
+        "interrupts": [
+          "素材找不到可商用的、要不要花钱",
+          "要动你已有的文件",
+          "超过 2 小时还没收尾"
+        ]
+      }
+    }
+  }
+}

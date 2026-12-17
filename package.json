@@ -1,6 +1,6 @@
 {
   "name": "dsh-wish-mode",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "type": "module",
   "description": "许愿模式：面向 DeepSeek Harness 的结构化规划与交付工作流 · 高预期性 · 高稳定性",
   "homepage": "https://github.com/ArticulusTemporis/dsh-wish-mode#readme",
@@ -25,6 +25,7 @@
     "index.js",
     "guard.js",
     "restrict.js",
+    "preview-inline.mjs",
     "workflow.js",
     "docview.js",
     "session-tools.js",
@@ -40,9 +41,7 @@
     "docs",
     "skills",
     "cordis.patch.yml",
-    "tests/smoke.mjs",
-    "tests/workflow-guard.mjs",
-    "tests/intro-no-curtain.mjs",
+    "tests",
     "vendor"
   ],
   "dsh": {

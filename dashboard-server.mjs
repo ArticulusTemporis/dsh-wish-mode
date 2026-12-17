@@ -62,6 +62,8 @@ export async function serveDashboard(req, res) {
     let pathname
     try { pathname = decodeURIComponent(u.pathname) } catch { status(res, 400, 'bad path'); return }
     if (!pathname.startsWith(PREFIX)) { status(res, 404, 'not found'); return }
+    // conversation.view 传入的当前 Session；不传时保留旧的「最近更新」回退（仅供直接打开旧链接）。
+    const wantedSession = (u.searchParams.get('session') || '').trim()
 
     let rest = pathname.slice(PREFIX.length)
     if (rest === '') rest = 'simple.html'
@@ -71,7 +73,7 @@ export async function serveDashboard(req, res) {
       try {
         const demo = await readFile(resolve(DASH_ROOT, 'dashboard-data.js'), 'utf8')
         const data = new Function('window', demo + '\n;return window.DASHBOARD;')({})
-        applyLiveDashboard(data)
+        applyLiveDashboard(data, wantedSession)
         const payload = { sessionId: data.meta.sessionId || null, updatedAt: data.meta.updatedAt || null, data }
         const body = Buffer.from(JSON.stringify(payload), 'utf8')
         res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'content-length': body.length, 'cache-control': 'no-store' })
@@ -138,12 +140,16 @@ export async function serveDashboard(req, res) {
       }
       // 看板是嵌在 DSH 主面板里的独立文档：不请求根域 /favicon.ico，避免 404 控制台错误。
       if (ext === '.html') text = text.replace('<head>', '<head>\n<link rel="icon" href="data:,">')
+      // 浏览器加载子脚本时不继承页面的 ?session=...，在这里把同一会话透传给实时数据文件。
+      if (ext === '.html' && wantedSession) {
+        text = text.replaceAll('dashboard-data.js', 'dashboard-data.js?session=' + encodeURIComponent(wantedSession))
+      }
       if (ext === '.js' && rest === 'dashboard-data.js') {
         try {
           // 演示数据文件只作为形状底板；真正服务时把同一形状换成流程状态里的实时数据。
           const data = new Function('window', text + '\n;return window.DASHBOARD;')({})
           if (data) {
-            applyLiveDashboard(data)
+            applyLiveDashboard(data, wantedSession)
             text = 'window.DASHBOARD = ' + JSON.stringify(data).replace(/</g, '\\u003c') + ';\n'
           }
         } catch (_) { /* 退回原始演示数据，不影响页面打开 */ }

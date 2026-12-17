@@ -1,0 +1,322 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "workflow",
+  "quality": "standard",
+  "specification": {
+    "path": "D:\\DeepSeekHarnessWorkspace\\dsh-wish-mode\\docs\\diagrams\\wish-mode-v1-process.workflow.json",
+    "sha256": "c1dc31e39fcb2a9e3dab8390917337d7a2f6f7bea50111b29524de6369ab7b47",
+    "bytes": 17603
+  },
+  "artifact": {
+    "path": "D:\\DeepSeekHarnessWorkspace\\dsh-wish-mode\\docs\\diagrams\\wish-mode-v1-process.workflow.html",
+    "sha256": "f791fe29ffd5bc6d5a222c7a0c21f20c461226b28ca06e353b36f990b17fd7f4",
+    "bytes": 1070768
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "fail"
+  },
+  "failedStage": "browser-check",
+  "diagnostics": [
+    {
+      "code": "viewer/viewport-overflow",
+      "severity": "error",
+      "message": "The rendered artifact overflows 2 viewport/theme combinations.",
+      "subject": {},
+      "evidence": {
+        "overflows": [
+          {
+            "detection": "browser-measurement",
+            "subject": {
+              "viewport": {
+                "width": 1440,
+                "height": 900,
+                "theme": "light"
+              }
+            },
+            "evidence": {
+              "scrollWidth": 1440,
+              "scrollHeight": 1261,
+              "overflowX": false,
+              "overflowY": true,
+              "overflowDisposition": "unexpected-overflow",
+              "pageComposition": {
+                "bodyPaddingPx": 12,
+                "headerPx": 119,
+                "diagramChromePx": 78,
+                "svgPx": 1052,
+                "cardsPx": 0,
+                "viewBoxHeight": 1164
+              },
+              "pageCompositionMeasurement": "CSS pixels at this viewport; body padding, header, diagram chrome, SVG and cards stack vertically and sum to scrollHeight",
+              "workflowLanes": [
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 96,
+                  "nodeCount": 4,
+                  "nodeIds": [
+                    "wish",
+                    "select_mode",
+                    "opening",
+                    "root_agent"
+                  ],
+                  "nodeSpanPx": 47,
+                  "spaceAboveNodesPx": 38,
+                  "spaceBelowNodesPx": 11
+                },
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 96,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "survey",
+                    "fan",
+                    "pick",
+                    "scope",
+                    "mandate",
+                    "commission"
+                  ],
+                  "nodeSpanPx": 61,
+                  "spaceAboveNodesPx": 31,
+                  "spaceBelowNodesPx": 4
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 96,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "review",
+                    "g0",
+                    "confirm_yes",
+                    "seal",
+                    "submit",
+                    "outro"
+                  ],
+                  "nodeSpanPx": 47,
+                  "spaceAboveNodesPx": 38,
+                  "spaceBelowNodesPx": 11
+                },
+                {
+                  "frameId": "lane-3",
+                  "heightPx": 96,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "guard_gate",
+                    "guard_pre",
+                    "guard_after",
+                    "guard_readonly",
+                    "guard_deliver",
+                    "guard_state"
+                  ],
+                  "nodeSpanPx": 47,
+                  "spaceAboveNodesPx": 38,
+                  "spaceBelowNodesPx": 11
+                },
+                {
+                  "frameId": "lane-4",
+                  "heightPx": 96,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "route",
+                    "subagent",
+                    "dispatch"
+                  ],
+                  "nodeSpanPx": 47,
+                  "spaceAboveNodesPx": 38,
+                  "spaceBelowNodesPx": 11
+                },
+                {
+                  "frameId": "lane-5",
+                  "heightPx": 96,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "g1",
+                    "deliver1",
+                    "g2",
+                    "deliver2",
+                    "g3",
+                    "deliver3"
+                  ],
+                  "nodeSpanPx": 47,
+                  "spaceAboveNodesPx": 38,
+                  "spaceBelowNodesPx": 11
+                }
+              ],
+              "measurement": "CSS pixels; rendered node boxes geometrically contained in each lane frame; spaces include headers and routing, not guaranteed removable space"
+            }
+          },
+          {
+            "detection": "browser-measurement",
+            "subject": {
+              "viewport": {
+                "width": 1440,
+                "height": 900,
+                "theme": "dark"
+              }
+            },
+            "evidence": {
+              "scrollWidth": 1440,
+              "scrollHeight": 1261,
+              "overflowX": false,
+              "overflowY": true,
+              "overflowDisposition": "unexpected-overflow",
+              "pageComposition": {
+                "bodyPaddingPx": 12,
+                "headerPx": 119,
+                "diagramChromePx": 78,
+                "svgPx": 1052,
+                "cardsPx": 0,
+                "viewBoxHeight": 1164
+              },
+              "pageCompositionMeasurement": "CSS pixels at this viewport; body padding, header, diagram chrome, SVG and cards stack vertically and sum to scrollHeight",
+              "workflowLanes": [
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 96,
+                  "nodeCount": 4,
+                  "nodeIds": [
+                    "wish",
+                    "select_mode",
+                    "opening",
+                    "root_agent"
+                  ],
+                  "nodeSpanPx": 47,
+                  "spaceAboveNodesPx": 38,
+                  "spaceBelowNodesPx": 11
+                },
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 96,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "survey",
+                    "fan",
+                    "pick",
+                    "scope",
+                    "mandate",
+                    "commission"
+                  ],
+                  "nodeSpanPx": 61,
+                  "spaceAboveNodesPx": 31,
+                  "spaceBelowNodesPx": 4
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 96,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "review",
+                    "g0",
+                    "confirm_yes",
+                    "seal",
+                    "submit",
+                    "outro"
+                  ],
+                  "nodeSpanPx": 47,
+                  "spaceAboveNodesPx": 38,
+                  "spaceBelowNodesPx": 11
+                },
+                {
+                  "frameId": "lane-3",
+                  "heightPx": 96,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "guard_gate",
+                    "guard_pre",
+                    "guard_after",
+                    "guard_readonly",
+                    "guard_deliver",
+                    "guard_state"
+                  ],
+                  "nodeSpanPx": 47,
+                  "spaceAboveNodesPx": 38,
+                  "spaceBelowNodesPx": 11
+                },
+                {
+                  "frameId": "lane-4",
+                  "heightPx": 96,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "route",
+                    "subagent",
+                    "dispatch"
+                  ],
+                  "nodeSpanPx": 47,
+                  "spaceAboveNodesPx": 38,
+                  "spaceBelowNodesPx": 11
+                },
+                {
+                  "frameId": "lane-5",
+                  "heightPx": 96,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "g1",
+                    "deliver1",
+                    "g2",
+                    "deliver2",
+                    "g3",
+                    "deliver3"
+                  ],
+                  "nodeSpanPx": 47,
+                  "spaceAboveNodesPx": 38,
+                  "spaceBelowNodesPx": 11
+                }
+              ],
+              "measurement": "CSS pixels; rendered node boxes geometrically contained in each lane frame; spaces include headers and routing, not guaranteed removable space"
+            }
+          }
+        ]
+      },
+      "supportedFixes": [
+        "contain the rendered layout within 1440x900 (smallest reported viewport), then rerun browser-check"
+      ]
+    },
+    {
+      "code": "viewer/projected-text-readability",
+      "severity": "error",
+      "message": "Projected context text is below the readability floor at 1440x900.",
+      "subject": {
+        "artifact": "D:\\DeepSeekHarnessWorkspace\\dsh-wish-mode\\docs\\diagrams\\wish-mode-v1-process.workflow.html",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "theme": "light"
+        }
+      },
+      "evidence": {
+        "text": "指出下一段 / 修正后重提",
+        "detail": "context",
+        "owner": {
+          "kind": "node",
+          "id": "revise"
+        },
+        "minimumProjectedNodeTextPx": 5.420134228187919,
+        "minimumRequiredNodeTextPx": 6
+      },
+      "supportedFixes": [
+        "increase projected node text to at least 6px at 1440x900, then rerun browser-check"
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 2,
+    "shown": 2,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\DeepSeekHarnessWorkspace\\dsh-wish-mode\\docs\\diagrams\\wish-mode-v1-process.workflow.finalize.json",
+    "summaryReceipt": "D:\\DeepSeekHarnessWorkspace\\dsh-wish-mode\\docs\\diagrams\\wish-mode-v1-process.workflow.finalize-summary.json",
+    "browserCheckReceipt": "D:\\DeepSeekHarnessWorkspace\\dsh-wish-mode\\docs\\diagrams\\wish-mode-v1-process.workflow.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 5130,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

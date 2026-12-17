@@ -10,8 +10,8 @@
 > **两条设计线**：**前端设计**（默认必做；没有交互或特殊任务可绕开）与 **物品设计**（可选：有物品 / 图标 / 造型要设计时才走，可以不做）。两条线互不替代；各自封样。
 > 下面的五步收窄是**物品设计**线；前端设计另走「5 套前端样稿 → 用户选一版 → 前端封样」。
 
-> **以后只使用三张卡片**：**聚合方向卡**（`wish-direction-board`）→ **发散方向卡 / 图样选择卡**（`wish-icon-picker`）→ **看板**（`dashboard-style` 的 `dashboard-template.json`，`wish-dashboard` 为已填页面）。
-> 保留两张**标准样式稿**作参照：**学园手册 / Academy Notes**（`docs/design-research/academy-notes/index.html`）与 **Google Material（M3 / Material You）**（`docs/design-research/google-material/index.html`，本页即许愿流程图）。Blue Archive 研究报告只作研究参考。标准样式稿不是可填卡片。
+> **以后只使用三张卡片**：**聚合方向卡**（`wish-direction-board`）→ **发散方向卡 / 图样选择卡**（`wish-icon-picker`）→ **看板**（`dashboard-style` 的 `dashboard-template.json` / `wish-dashboard/template.html` 空白看板模板，`wish-dashboard/simple.html` 为已填示例）。
+> 保留两张**样式规范速查页**作参照：**学园手册 / Academy Notes**（`docs/design-research/academy-notes/index.html`）与 **Google Material（M3 / Material You）**（`docs/design-research/google-material/index.html`）。两页都把颜色 / 空间 / 字体 / 圆角 / 阴影 / 装饰直接摊开；旧版展示页分别另存为 `design-system-preview.html` 与 `flow-standard-preview.html`。Blue Archive 研究报告只作研究参考。规范速查页不是可填卡片。
 
 ## 五步
 
@@ -36,8 +36,8 @@
 - 许愿模式（只读的 strategist 会话）里的聚合方向卡 / 发散方向卡 / 主视觉 / 适配卡都用 **`wish-preview`** 展示；开发 / lead 会话可用自己的可视化卡片。
 - **聚合方向卡预设壳**：`docs/design-research/wish-direction-board/index.html` 是不绑定项目的**空白模板**（6 张占位卡，至少 6 张，不强制 8 张；标题 / 导语 / 眉题 / 卡片 / 结果栏 / 说明 / 页脚的全部槽位与样式都保留，内容文本统一写标准占位符 `<AI prompt:类型>`，不预填自己的说明 / 示例）。类型：`eyebrow` / `title` / `subtitle` / `description` / `image` / `alt` / `product` / `revision` / `hint` / `label` / `note` / `meta`，见同目录 README。填好的 Minecraft 魔法方向示例另存为同目录 `example-magic-workbench.html`。
 - **发散方向卡（图样选择卡）也是空白模板**：`docs/design-research/wish-icon-picker/index.html` 的标题 / 导语 / section 头 / 候选 / 结果 / 页脚槽位同样保留，内容文本写 `<AI prompt:类型>`（`eyebrow` / `title` / `subtitle` / `image` / `alt` / `product` / `note` / `meta`）；**玩家手绘卡、像素画板和工具原样保留**。已填好的冲浪示例另存为 `example-surf.html`（脚本 `example-surf.js`）。
-- **AI 直接填**：用 `read` 读模板 HTML → 把每个 `<AI prompt:类型>`（包括属性里的）换成本次真实内容，保留标签、class 与样式 → 把填好的 HTML 原样交给 `wish-preview(html, title)`。聚合方向卡至少 6 张、不强制 8 张；不要另写一套 HTML。发散方向卡同样读 `index.html` + `picker.js`，替换 `<AI prompt:类型>`、占位图与 `PICK_INFO`，保留玩家手绘卡与像素画板。
-- **看板与流程位置卡模板**：`dashboard-style` 技能里的 `dashboard-template.json`（以及 SKILL 内的同一份模板）也已改成同一套 `<AI prompt:类型>` 占位；加载该技能后原样抄写结构，把 token 换成本次真实值 / 数值 / 链接即可。
+- **AI 直接填**：用 `read` 读模板 HTML → 把每个 `<AI prompt:类型>`（包括属性里的）换成本次真实内容，保留标签、class 与样式 → 把填好的 HTML 交给 `wish-preview({ html, base: '<模板目录>', title })`（聚合方向卡 base 是 `docs/design-research/wish-direction-board`，发散方向卡是 `docs/design-research/wish-icon-picker`；会自动内嵌 CSS/JS/图片）。聚合方向卡至少 6 张、不强制 8 张；不要另写一套 HTML。发散方向卡同样读 `index.html` + `picker.js`，替换 `<AI prompt:类型>`、占位图与 `PICK_INFO`，保留玩家手绘卡与像素画板。
+- **看板与流程位置卡模板**：`dashboard-style` 技能里的 `dashboard-template.json`（以及 SKILL 内的同一份模板）也已改成同一套 `<AI prompt:类型>` 占位；加载该技能后原样抄写结构，把 token 换成本次真实值 / 数值 / 链接即可。另外，`docs/design-research/wish-dashboard/template.html` + `template-data.js` 是「愿望看板 · 简洁版」空白模板：`<AI prompt:类型>` 是文字槽，`overall / percent / completed / passed / total` 等数值槽默认 0；直接 `wish-preview({ file: 'docs/design-research/wish-dashboard/template.html', title, mode: 'wide' })` 预览空白模板，填好后用 `wish-preview({ html, base: 'docs/design-research/wish-dashboard', title })`。入口页 / 详细版仍是示例（详细版内嵌 Archify iframe，不放进内联预览）。
 - **收口壳**：聚合方向卡展示后，用 1–3 句概括：先总称（如「卡片已经换成六个 / 八个真正的魔法方向」）→ 列出所有方向名 → 说明每个方向是不同的魔法体系 / 画风 → 最后说「可以点选一个方向继续，也可以在这个方向上继续修改」。不要只丢一张卡不解释，也不要把内部 schema / 工具话术写上去。
 - 聚合方向卡每张只放必要内容：图 + 名称 + 一句说明。用户点选后，再让 AI 按其选定方向继续。用户永远可以「改方向 / 改这版」。
 - 用户说「这个保留」的 hero 不覆盖。新的变体另起文件，例如：`hero-v1` 保留 → `variant-a / b / c` 另存。

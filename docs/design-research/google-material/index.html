@@ -3,378 +3,118 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>许愿流程 · Google Material 标准样式稿</title>
-<meta name="description" content="许愿模式的流程标准样式稿：Material 3 / Material You，seed #128AFA。">
-<link rel="icon" href="data:,">
+<title>Google Material · 实用规范速查</title>
 <style>
-:root{
-  color-scheme:light;
-  --md-primary:#0061a4;
-  --md-on-primary:#ffffff;
-  --md-primary-container:#d1e4ff;
-  --md-on-primary-container:#001d36;
-  --md-secondary:#535f70;
-  --md-on-secondary:#ffffff;
-  --md-secondary-container:#d7e3f7;
-  --md-on-secondary-container:#101c2b;
-  --md-tertiary:#6b5778;
-  --md-on-tertiary:#ffffff;
-  --md-tertiary-container:#f2daff;
-  --md-on-tertiary-container:#251431;
-  --md-error:#ba1a1a;
-  --md-on-error:#ffffff;
-  --md-error-container:#ffdad6;
-  --md-on-error-container:#410002;
-  --md-surface:#f8f9ff;
-  --md-on-surface:#191c20;
-  --md-on-surface-variant:#43474e;
-  --md-surface-container-lowest:#ffffff;
-  --md-surface-container-low:#f2f4fa;
-  --md-surface-container:#eceef4;
-  --md-surface-container-high:#e6e8ee;
-  --md-surface-container-highest:#e0e3e9;
-  --md-outline:#73777f;
-  --md-outline-variant:#c3c7cf;
-  --md-inverse-surface:#2e3135;
-  --md-inverse-on-surface:#eff0f7;
-  --md-inverse-primary:#9ecaff;
-  --md-seed:#128afa;
-  --font:'Google Sans','Roboto','Noto Sans SC','Segoe UI','Microsoft YaHei',sans-serif;
-  --mono:'Roboto Mono','Cascadia Mono',Consolas,monospace;
-}
+:root{--md-primary:#0061a4;--md-on-primary:#ffffff;--md-primary-container:#d1e4ff;--md-on-primary-container:#001d36;--md-secondary:#535f70;--md-on-secondary:#ffffff;--md-secondary-container:#d7e3f7;--md-on-secondary-container:#101c2b;--md-tertiary:#6b5778;--md-on-tertiary:#ffffff;--md-tertiary-container:#f2daff;--md-on-tertiary-container:#251431;--md-error:#ba1a1a;--md-on-error:#ffffff;--md-error-container:#ffdad6;--md-on-error-container:#410002;--md-surface:#f8f9ff;--md-on-surface:#191c20;--md-on-surface-variant:#43474e;--md-surface-container-lowest:#ffffff;--md-surface-container-low:#f2f4fa;--md-surface-container:#eceef4;--md-surface-container-high:#e6e8ee;--md-surface-container-highest:#e0e3e9;--md-outline:#73777f;--md-outline-variant:#c3c7cf;--md-inverse-surface:#2e3135;--md-inverse-on-surface:#eff0f7;--md-inverse-primary:#9ecaff;--md-seed:#128afa;--m-font:'Google Sans','Roboto','Noto Sans SC','Segoe UI','Microsoft YaHei',sans-serif}
+
 *{box-sizing:border-box}
-html{background:var(--md-surface)}
-body{margin:0;color:var(--md-on-surface);font-family:var(--font);font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
-button{font:inherit}
-.m3-flow{max-width:1240px;margin:0 auto;padding:24px 24px 44px}
+html{background:#fafafa}
+body{margin:0;background:#fafafa;color:#1f2328;font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}
+a{color:#0b72d0}
+.spec-wrap{max-width:1500px;margin:0 auto;padding:24px 28px 64px}
+.spec-head h1{font-size:25px;margin:0 0 4px}
+.spec-head p{margin:3px 0;color:#555}
+.spec-nav{display:flex;gap:4px 16px;flex-wrap:wrap;margin-top:12px;font-size:13px}
+.spec-section{margin:26px 0 0}
+.spec-section>h2{font-size:18px;margin:0 0 10px;padding:6px 0;border-bottom:2px solid #222}
+.spec-section>h3{font-size:14px;margin:16px 0 6px}
+.spec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.spec-sw{border:1px solid #bcbcbc;background:#fff}
+.spec-sw__chip{height:38px;background:repeating-conic-gradient(#e8e8e8 0 25%,#fff 0 50%) 0 0/12px 12px}
+.spec-sw__chip i{display:block;height:100%}
+.spec-sw__info{padding:5px 7px;font:11px/1.45 ui-monospace,Consolas,monospace;word-break:break-word}
+.spec-sw__info code{display:block;font:inherit;color:#333}
+.spec-sw__info span{color:#666}
+.spec-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.spec-table th,.spec-table td{border:1px solid #c9c9c9;padding:4px 7px;text-align:left;vertical-align:top}
+.spec-table th{background:#efefef}
+.spec-note{margin:8px 0 0;font-size:12.5px;color:#444}
+.spec-note ul{margin:4px 0;padding-left:20px}
+.spec-row{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:12px}
+.spec-row .nm{flex:0 0 170px;font-family:ui-monospace,Consolas,monospace}
+.spec-bar{display:block;height:12px;min-width:2px;background:#0b72d0;border-radius:2px}
+.spec-type{display:flex;align-items:baseline;gap:10px;padding:4px 0;border-bottom:1px dotted #ccc}
+.spec-type code{flex:0 0 230px}
+.spec-type small{flex:0 0 230px;color:#666;font-family:ui-monospace,Consolas,monospace}
+.spec-samples{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:8px 0}
+.spec-sample{display:flex;flex-direction:column;gap:4px;align-items:flex-start;min-height:44px;font-size:11px;color:#555}
+.spec-sample code{font:11px/1.3 ui-monospace,Consolas,monospace}
+.spec-sample img{display:block;max-width:170px;height:52px;object-fit:contain}
+.spec-samples .an-card{width:240px}
+.spec-rule-sample{width:220px;height:44px;border:1px solid #ddd;background:#fff;border-radius:6px}
+pre{white-space:pre-wrap;font:11px/1.5 ui-monospace,Consolas,monospace;background:#f1f1f1;padding:8px;border:1px solid #ccc}
+details{margin-top:8px}
 
-.appbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:26px}
-.brand{display:flex;align-items:center;gap:11px;font-weight:650;font-size:21px;letter-spacing:.01em}
-.brand-mark{width:38px;height:38px;border-radius:14px;background:var(--md-primary);position:relative;display:inline-block;box-shadow:0 2px 6px rgba(0,97,164,.25)}
-.brand-mark::before,.brand-mark::after{content:"";position:absolute;border-radius:999px;background:var(--md-on-primary)}
-.brand-mark::before{width:14px;height:14px;left:8px;top:8px}
-.brand-mark::after{width:14px;height:14px;right:8px;bottom:8px;opacity:.72}
-.m3-tag{font-size:11px;font-weight:600;letter-spacing:.05em;padding:5px 11px;border-radius:999px;background:var(--md-primary-container);color:var(--md-on-primary-container)}
-.seed{display:flex;align-items:center;gap:8px;font:12px var(--mono);color:var(--md-on-surface-variant);padding:7px 12px;border:1px solid var(--md-outline-variant);border-radius:999px;background:var(--md-surface-container-lowest)}
-.seed i{display:block;width:13px;height:13px;border-radius:50%;background:var(--md-seed)}
-
-.hero{display:grid;grid-template-columns:1.55fr .75fr;gap:26px;align-items:stretch;margin-bottom:26px}
-.hero-copy{padding:30px 32px 30px;border-radius:32px;background:linear-gradient(135deg,var(--md-primary) 0%,#0a74bc 70%,#1686ca 100%);color:var(--md-on-primary);box-shadow:0 6px 22px rgba(0,80,140,.22);position:relative;overflow:hidden}
-.hero-copy::after{content:"";position:absolute;width:260px;height:260px;border:1px solid rgba(255,255,255,.2);border-radius:50%;right:-70px;bottom:-120px;box-shadow:0 0 0 34px rgba(255,255,255,.05),0 0 0 68px rgba(255,255,255,.04)}
-.overline{font:600 11px var(--mono);letter-spacing:.13em;margin:0 0 16px;opacity:.83}
-.hero h1{margin:0;font-size:56px;letter-spacing:-.035em;line-height:1.03;font-weight:750}
-.lead{margin:15px 0 0;max-width:600px;font-size:15px;line-height:1.7;opacity:.92}
-.hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:8px;font-size:12px;font-weight:600;letter-spacing:.01em;background:var(--md-surface-container-high);color:var(--md-on-surface-variant);white-space:nowrap}
-.chip--on-primary{background:rgba(255,255,255,.17);color:#fff;border:1px solid rgba(255,255,255,.22)}
-.chip--primary{background:var(--md-primary-container);color:var(--md-on-primary-container)}
-.chip--secondary{background:var(--md-secondary-container);color:var(--md-on-secondary-container)}
-.chip--tertiary{background:var(--md-tertiary-container);color:var(--md-on-tertiary-container)}
-.chip--error{background:var(--md-error-container);color:var(--md-on-error-container)}
-
-.hero-art{border-radius:32px;background:var(--md-surface-container-low);border:1px solid var(--md-outline-variant);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:250px}
-.hero-art .ring{position:absolute;border-radius:50%}
-.ring-a{width:204px;height:204px;background:var(--md-primary-container);opacity:.8}
-.ring-b{width:140px;height:140px;background:var(--md-secondary-container)}
-.ring-c{width:82px;height:82px;background:var(--md-primary);display:flex;align-items:center;justify-content:center;color:#fff;font-size:34px;font-weight:700;box-shadow:0 8px 20px rgba(0,97,164,.28)}
-.hero-art .art-note{position:absolute;left:18px;bottom:16px;right:18px;display:flex;align-items:end;justify-content:space-between;gap:10px;font-size:11px;color:var(--md-on-surface-variant)}
-.hero-art .art-note strong{display:block;font-size:14px;color:var(--md-on-surface)}
-.hero-art .dot{width:8px;height:8px;border-radius:50%;background:var(--md-tertiary);display:inline-block;margin-right:5px}
-
-.section{padding:24px 26px 26px;margin-top:18px;border:1px solid var(--md-outline-variant);border-radius:28px;background:var(--md-surface-container-lowest)}
-.section--visual{border-color:#b9d2ed;background:#f3f8ff}
-.section-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:18px}
-.section-index{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:12px;background:var(--md-primary);color:#fff;font:600 12px var(--mono)}
-.section-head h2{margin:0;font-size:23px;letter-spacing:-.01em;font-weight:700}
-.section-head p{margin:3px 0 0;color:var(--md-on-surface-variant);font-size:13px}
-
-.main-rail{display:grid;grid-template-columns:142px 22px minmax(0,1fr) 22px 176px 22px 138px;align-items:stretch;gap:0}
-.rail-node{border-radius:22px;background:var(--md-surface-container-low);border:1px solid var(--md-outline-variant);padding:14px 14px 15px;display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0}
-.rail-node--intro{background:var(--md-surface-container);align-items:flex-start}
-.rail-node--ink{background:var(--md-primary);border-color:var(--md-primary);color:#fff}
-.rail-node--ink .rail-kicker,.rail-node--ink p{color:rgba(255,255,255,.8)}
-.rail-node--tertiary{background:var(--md-tertiary-container);border-color:#dcc5e8;color:var(--md-on-tertiary-container)}
-.rail-kicker{font:600 10px var(--mono);letter-spacing:.08em;color:var(--md-on-surface-variant);text-transform:uppercase}
-.rail-node h3{margin:0;font-size:18px;font-weight:700;line-height:1.2}
-.rail-node p{margin:0;font-size:11px;line-height:1.5;color:var(--md-on-surface-variant)}
-.node-icon{width:30px;height:30px;border-radius:999px;background:var(--md-primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px}
-.node-status{font-size:10px;line-height:1.45;padding:5px 7px;border-radius:7px;background:rgba(0,0,0,.06)}
-.connector{display:flex;align-items:center;justify-content:center;color:var(--md-outline);font-size:18px;line-height:1}
-
-.rounds-card{border-radius:22px;background:var(--md-surface-container);padding:13px 13px 12px;min-width:0}
-.rounds-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
-.rounds-top .label{font:600 10px var(--mono);letter-spacing:.1em;color:var(--md-on-surface-variant)}
-.rounds-top .badge{font-size:10px;padding:4px 8px;border-radius:7px;background:var(--md-primary-container);color:var(--md-on-primary-container);white-space:nowrap}
-.rounds-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
-.round{border-radius:17px;background:var(--md-surface-container-lowest);padding:12px 11px 10px;min-height:150px;display:flex;flex-direction:column;gap:7px;border:1px solid transparent;min-width:0}
-.round--focus{background:var(--md-primary-container);border-color:#b7d5fa}
-.round--wide{background:#eef4ff}
-.round-no{width:24px;height:24px;border-radius:8px;background:var(--md-primary);color:#fff;display:flex;align-items:center;justify-content:center;font:600 10px var(--mono)}
-.round--focus .round-no{background:var(--md-primary)}
-.round h3{margin:0;font-size:15px;line-height:1.25;font-weight:700;letter-spacing:-.005em}
-.round p{margin:0;font-size:11px;line-height:1.55;color:var(--md-on-surface-variant)}
-.round-footer{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto}
-.mini-tag{font-size:9.5px;line-height:1.2;padding:4px 6px;border-radius:5px;background:var(--md-surface-container-high);color:var(--md-on-surface-variant);white-space:nowrap}
-.round--focus .mini-tag{background:rgba(0,97,164,.11);color:var(--md-on-primary-container)}
-
-.tri-chips{display:flex;gap:5px;flex-wrap:wrap}
-.tri-chip{font-size:10px;padding:4px 7px;border-radius:6px;font-weight:600}
-.tri-chip.fixed{background:var(--md-primary-container);color:var(--md-on-primary-container)}
-.tri-chip.assume{background:var(--md-secondary-container);color:var(--md-on-secondary-container)}
-.tri-chip.open{background:var(--md-error-container);color:var(--md-on-error-container)}
-
-.callout{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:12px 15px;border-radius:16px;font-size:12px;line-height:1.6}
-.callout b{display:block;font-size:12px;margin-bottom:1px}
-.callout--error{background:var(--md-error-container);color:var(--md-on-error-container)}
-.callout--tonal{background:var(--md-secondary-container);color:var(--md-on-secondary-container)}
-
-.g0-rail{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
-.g0-step{flex:1 1 150px;min-width:0;background:var(--md-surface-container-lowest);border-radius:18px;padding:13px 12px 12px;border:1px solid #d6e3f3}
-.g0-step .g0-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px}
-.g0-step .g0-no{font:600 10px var(--mono);color:var(--md-on-surface-variant)}
-.g0-step .g0-ic{font-size:15px;line-height:1}
-.g0-step h3{margin:0;font-size:13.5px;font-weight:700;line-height:1.25}
-.g0-step p{margin:4px 0 0;font-size:10.5px;line-height:1.5;color:var(--md-on-surface-variant)}
-.g0-arrow{display:flex;align-items:center;color:var(--md-primary);font-size:15px;flex:0 0 auto;padding:0 1px}
-.g0-step--hero{background:var(--md-primary);color:#fff;border-color:var(--md-primary)}
-.g0-step--hero .g0-no,.g0-step--hero p{color:rgba(255,255,255,.8)}
-
-.asset-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
-.asset{border-radius:20px;padding:15px 15px 14px;background:var(--md-surface-container-lowest);border:1px solid #d7e2f1;min-width:0}
-.asset--primary{background:var(--md-primary-container);border-color:#bfd8f7}
-.asset--secondary{background:var(--md-secondary-container);border-color:#c7d6e9}
-.asset-kicker{font:600 9.5px var(--mono);letter-spacing:.08em;color:var(--md-on-surface-variant);text-transform:uppercase;margin-bottom:3px}
-.asset h3{margin:0;font-size:17px;line-height:1.25;font-weight:700}
-.asset .path{font:10px var(--mono);margin-top:4px;color:var(--md-on-surface-variant);word-break:break-all}
-.asset p{margin:7px 0 0;font-size:11px;line-height:1.5;color:var(--md-on-surface-variant)}
-.asset .dotline{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
-
-.style-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;padding:12px 14px;border-radius:16px;background:var(--md-surface-container);font-size:11.5px;color:var(--md-on-surface-variant)}
-.style-row strong{color:var(--md-on-surface);font-size:12px}
-
-.run-strip{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}
-.run-step{flex:1 1 140px;border-radius:16px;padding:13px 12px;background:var(--md-surface-container-low);border:1px solid var(--md-outline-variant);min-width:0}
-.run-step .r-no{font:600 10px var(--mono);color:var(--md-on-surface-variant)}
-.run-step h3{margin:4px 0 0;font-size:14px;font-weight:700;line-height:1.25}
-.run-step p{margin:4px 0 0;font-size:10.5px;color:var(--md-on-surface-variant);line-height:1.45}
-.run-step--primary{background:var(--md-primary);color:#fff;border-color:var(--md-primary)}
-.run-step--primary p,.run-step--primary .r-no{color:rgba(255,255,255,.8)}
-.run-arrow{display:flex;align-items:center;color:var(--md-outline);font-size:15px;padding:0 1px}
-
-.generation{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px;font-size:11px;color:var(--md-on-surface-variant)}
-.gen{display:inline-flex;align-items:center;justify-content:center;min-width:35px;padding:6px 9px;border-radius:8px;background:var(--md-surface-container-high);font:600 10px var(--mono);color:var(--md-on-surface-variant)}
-.gen--g0{background:var(--md-primary-container);color:var(--md-on-primary-container)}
-.gen--done{background:var(--md-secondary-container);color:var(--md-on-secondary-container)}
-
-.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px;padding:0 3px;color:var(--md-on-surface-variant);font-size:11px}
-.tm{display:flex;gap:5px;align-items:center}
-.tm i{display:block;width:12px;height:12px;border-radius:4px}
-
-@media(max-width:1040px){
-  .main-rail{grid-template-columns:1fr;gap:8px}
-  .connector{height:18px;transform:rotate(90deg);width:100%;justify-content:center}
-  .rounds-grid{gap:8px}
-  .rail-node{min-height:88px}
-  .hero{grid-template-columns:1fr}
-  .hero-art{min-height:210px}
-}
-@media(max-width:760px){
-  .m3-flow{padding:16px 14px 30px}
-  .hero h1{font-size:42px}
-  .hero-copy{padding:24px 22px;border-radius:25px}
-  .hero-art{border-radius:25px}
-  .section{padding:20px 15px 20px;border-radius:24px}
-  .rounds-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .round{min-height:130px}
-  .asset-grid{grid-template-columns:1fr}
-  .g0-step{flex-basis:calc(50% - 8px)}
-  .g0-arrow{display:none}
-  .appbar{gap:8px}
-  .seed{font-size:10px}
-  .section-head h2{font-size:20px}
-}
-@media(max-width:420px){
-  .hero h1{font-size:36px}
-  .rounds-grid{grid-template-columns:1fr}
-  .g0-step{flex-basis:100%}
-  .brand{font-size:18px}
-}
-@media(prefers-reduced-motion:no-preference){
-  .round,.g0-step,.run-step{transition:transform .16s ease,box-shadow .16s ease}
-  .round:hover,.g0-step:hover,.run-step:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(30,60,110,.11)}
-}
 </style>
 </head>
 <body>
-<main class="m3-flow">
-
-<header class="appbar">
-  <div class="brand"><span class="brand-mark" aria-hidden="true"></span><span>许愿模式</span><span class="m3-tag">Material 3</span></div>
-  <div class="seed"><i></i><span>seed #128AFA</span></div>
-</header>
-
-<section class="hero" aria-labelledby="page-title">
-  <div class="hero-copy">
-    <p class="overline">WISH MODE · STANDARD STYLE</p>
-    <h1 id="page-title">许愿流程</h1>
-    <p class="lead">从一句模糊的愿望，到一份可执行的委托。先摊开可能性，再收边界；你离开后，AI 才开工。</p>
-    <div class="hero-chips">
-      <span class="chip chip--on-primary">5 段问单</span>
-      <span class="chip chip--on-primary">1 份委托书</span>
-      <span class="chip chip--on-primary">3 张卡片</span>
-      <span class="chip chip--on-primary">2 份标准样式稿</span>
-    </div>
-  </div>
-  <div class="hero-art" aria-hidden="true">
-    <span class="ring ring-a"></span>
-    <span class="ring ring-b"></span>
-    <span class="ring ring-c">许</span>
-    <div class="art-note"><span><strong>Material You</strong><span class="dot"></span>动态取色</span><span>M3 · 01</span></div>
-  </div>
+<div class="spec-wrap spec-head">
+  <h1>Google Material · 实用规范速查</h1>
+  <p>Material 3 / Material You 参考速查。seed = <code>#128afa</code>；颜色角色来自 <a href="tokens.json">tokens.json</a>。值取自许愿流程 Material 样式稿，旧版流程页另存 <a href="flow-standard-preview.html">flow-standard-preview.html</a>。</p>
+  <nav class="spec-nav"><a href="#colors">颜色</a><a href="#space">空间</a><a href="#type">字体</a><a href="#shape">圆角 / 阴影</a><a href="#decor">装饰与组件</a></nav>
+</div>
+<main class="spec-wrap">
+<section id="colors" class="spec-section"><h2>颜色角色 · --md-*</h2><div class="spec-grid"><div class="spec-sw"><div class="spec-sw__chip"><i style="background:var(--md-primary)"></i></div><div class="spec-sw__info"><code>--md-primary</code><span>#0061a4</span></div></div>
+<div class="spec-sw"><div class="spec-sw__chip"><i style="background:var(--md-on-primary)"></i></div><div class="spec-sw__info"><code>--md-on-primary</code><span>#ffffff</span></div></div>
+<div class="spec-sw"><div class="spec-sw__chip"><i style="background:var(--md-primary-container)"></i></div><div class="spec-sw__info"><code>--md-primary-container</code><span>#d1e4ff</span></div></div>
+<div class="spec-sw"><div class="spec-sw__chip"><i style="background:var(--md-on-primary-container)"></i></div><div class="spec-sw__info"><code>--md-on-primary-container</code><span>#001d36</span></div></div>
+<div class="spec-sw"><div class="spec-sw__chip"><i style="background:var(--md-secondary)"></i></div><div class="spec-sw__info"><code>--md-secondary</code><span>#535f70</span></div></div>
+<div class="spec-sw"><div class="spec-sw__chip"><i style="background:var(--md-on-secondary)"></i></div><div class="spec-sw__info"><code>--md-on-secondary</code><span>#ffffff</span></div></div>
+<div class="spec-sw"><div class="spec-sw__chip"><i style="background:var(--md-secondary-container)"></i></div><div class="spec-sw__info"><code>--md-secondary-container</code><span>#d7e3f7</span></div></div>
+<div class="spec-sw"><div class="spec-sw__chip"><i style="background:var(--md-on-secondary-container)"></i></div><div class="spec-sw__info"><code>--md-on-secondary-container</code><span>#101c2b</span></div></div>
+<div class="spec-sw"><div class="spec-sw__chip"><i style="background:var(--md-tertiary)"></i></div><div class="spec-sw__info"><code>--md-tertiary</code><span>#6b5778</span></div></div>
+<div class="spec-sw"><div class="spec-sw__chip"><i style="background:var(--md-on-tertiary)"></i></div><div class="spec-sw__info"><code>--md-on-tertiary</code><span>#ffffff</span></div></div>
+<div class="spec-sw"><div class="spec-sw__chip"><i style="background:var(--md-tertiary-container)"></i></div><div class="spec-sw__info"><code>--md-tertiary-container</code><span>#f2daff</span></div></div>
+<div class="spec-sw"><div class="spec-sw__chip"><i style="background:var(--md-on-tertiary-container)"></i></div><div class="spec-sw__info"><code>--md-on-tertiary-container</code><span>#251431</span></div></div>
+<div class="spec-sw"><div class="spec-sw__chip"><i style="background:var(--md-error)"></i></div><div class="spec-sw__info"><code>--md-error</code><span>#ba1a1a</span></div></div>
+<div class="spec-sw"><div class="spec-sw__chip"><i style="background:var(--md-on-error)"></i></div><div class="spec-sw__info"><code>--md-on-error</code><span>#ffffff</span></div></div>
+<div class="spec-sw"><div class="spec-sw__chip"><i style="background:var(--md-error-container)"></i></div><div class="spec-sw__info"><code>--md-error-container</code><span>#ffdad6</span></div></div>
+<div class="spec-sw"><div class="spec-sw__chip"><i style="background:var(--md-on-error-container)"></i></div><div class="spec-sw__info"><code>--md-on-error-container</code><span>#410002</span></div></div>
+<div class="spec-sw"><div class="spec-sw__chip"><i style="background:var(--md-surface)"></i></div><div class="spec-sw__info"><code>--md-surface</code><span>#f8f9ff</span></div></div>
+<div class="spec-sw"><div class="spec-sw__chip"><i style="background:var(--md-on-surface)"></i></div><div class="spec-sw__info"><code>--md-on-surface</code><span>#191c20</span></div></div>
+<div class="spec-sw"><div class="spec-sw__chip"><i style="background:var(--md-on-surface-variant)"></i></div><div class="spec-sw__info"><code>--md-on-surface-variant</code><span>#43474e</span></div></div>
+<div class="spec-sw"><div class="spec-sw__chip"><i style="background:var(--md-surface-container-lowest)"></i></div><div class="spec-sw__info"><code>--md-surface-container-lowest</code><span>#ffffff</span></div></div>
+<div class="spec-sw"><div class="spec-sw__chip"><i style="background:var(--md-surface-container-low)"></i></div><div class="spec-sw__info"><code>--md-surface-container-low</code><span>#f2f4fa</span></div></div>
+<div class="spec-sw"><div class="spec-sw__chip"><i style="background:var(--md-surface-container)"></i></div><div class="spec-sw__info"><code>--md-surface-container</code><span>#eceef4</span></div></div>
+<div class="spec-sw"><div class="spec-sw__chip"><i style="background:var(--md-surface-container-high)"></i></div><div class="spec-sw__info"><code>--md-surface-container-high</code><span>#e6e8ee</span></div></div>
+<div class="spec-sw"><div class="spec-sw__chip"><i style="background:var(--md-surface-container-highest)"></i></div><div class="spec-sw__info"><code>--md-surface-container-highest</code><span>#e0e3e9</span></div></div>
+<div class="spec-sw"><div class="spec-sw__chip"><i style="background:var(--md-outline)"></i></div><div class="spec-sw__info"><code>--md-outline</code><span>#73777f</span></div></div>
+<div class="spec-sw"><div class="spec-sw__chip"><i style="background:var(--md-outline-variant)"></i></div><div class="spec-sw__info"><code>--md-outline-variant</code><span>#c3c7cf</span></div></div>
+<div class="spec-sw"><div class="spec-sw__chip"><i style="background:var(--md-inverse-surface)"></i></div><div class="spec-sw__info"><code>--md-inverse-surface</code><span>#2e3135</span></div></div>
+<div class="spec-sw"><div class="spec-sw__chip"><i style="background:var(--md-inverse-on-surface)"></i></div><div class="spec-sw__info"><code>--md-inverse-on-surface</code><span>#eff0f7</span></div></div>
+<div class="spec-sw"><div class="spec-sw__chip"><i style="background:var(--md-inverse-primary)"></i></div><div class="spec-sw__info"><code>--md-inverse-primary</code><span>#9ecaff</span></div></div>
+<div class="spec-sw"><div class="spec-sw__chip"><i style="background:var(--md-seed)"></i></div><div class="spec-sw__info"><code>--md-seed</code><span>#128afa</span></div></div></div><p class="spec-note">seed #128AFA 推导出 primary / secondary / tertiary / error / surface / outline / inverse 角色；<code>--md-on-*</code> 是对应前景色。</p></section>
+<section id="space" class="spec-section"><h2>空间 / 布局</h2><table class="spec-table"><thead><tr><th>位置 / 用途</th><th>value</th></tr></thead><tbody><tr><td>页面边距</td><td>24px</td></tr><tr><td>hero 列间距</td><td>26px</td></tr><tr><td>hero-copy padding</td><td>30px 32px</td></tr><tr><td>chip gap</td><td>8px</td></tr><tr><td>section 间距</td><td>26px</td></tr><tr><td>最小触控建议</td><td>44px</td></tr></tbody></table><p class="spec-note">常用间距：4 / 8 / 12 / 16 / 24 / 32 / 44。</p></section>
+<section id="type" class="spec-section"><h2>字体 · Google Sans / Roboto</h2><div class="spec-type"><code>display</code><span style="font:56px var(--m-font)">许愿模式</span><small>56px / 1.03 / 750</small></div>
+<div class="spec-type"><code>lead</code><span style="font:15px var(--m-font)">提前规划，确保智能体最大限度地覆盖你的愿望</span><small>15px / 1.7</small></div>
+<div class="spec-type"><code>body</code><span style="font:14px var(--m-font)">所有正文与控件文字</span><small>14px / 1.55</small></div>
+<div class="spec-type"><code>overline</code><span style="font:11px var(--m-font)">WISH BRIEF · 五段问单</span><small>11px / 600 / .13em</small></div>
+<div class="spec-type"><code>chip</code><span style="font:12px var(--m-font)">Material 3</span><small>12px / 600</small></div>
+<div class="spec-type"><code>mono/code</code><span style="font:12px var(--m-font)">#128AFA</span><small>12px / Roboto Mono</small></div><p class="spec-note">字体栈：<code>Google Material 3 / Material You</code> · <code>--m-font</code>；等宽用 Roboto Mono / Cascadia Mono / Consolas。</p></section>
+<section id="shape" class="spec-section"><h2>圆角 / 阴影</h2><table class="spec-table"><thead><tr><th>用途</th><th>value</th></tr></thead><tbody><tr><td>hero / hero-art / rounds-card</td><td>32px</td></tr><tr><td>brand-mark</td><td>14px</td></tr><tr><td>chip</td><td>8px</td></tr><tr><td>m3-tag / seed</td><td>999px</td></tr><tr><td>hero padding</td><td>30px 32px 30px 32px</td></tr><tr><td>chip padding</td><td>7px 13px</td></tr><tr><td>页面边距</td><td>24px</td></tr><tr><td>列间距 / 区块间距</td><td>26px</td></tr></tbody></table><div class="spec-samples"><div class="spec-sample"><div class="spec-rule-sample" style="box-shadow:0 2px 6px rgba(0,97,164,.25)">brand-mark</div><code>0 2px 6px rgba(0,97,164,.25)</code></div>
+<div class="spec-sample"><div class="spec-rule-sample" style="box-shadow:0 6px 22px rgba(0,80,140,.22)">hero-copy</div><code>0 6px 22px rgba(0,80,140,.22)</code></div>
+<div class="spec-sample"><div class="spec-rule-sample" style="box-shadow:0 8px 20px rgba(0,97,164,.28)">ring-c</div><code>0 8px 20px rgba(0,97,164,.28)</code></div></div></section>
+<section id="decor" class="spec-section"><h2>装饰与签名单品</h2>
+<div class="spec-samples">
+  <div class="spec-sample"><span style="display:inline-block;width:38px;height:38px;border-radius:14px;background:var(--md-primary);box-shadow:0 2px 6px rgba(0,97,164,.25);position:relative"><i style="position:absolute;width:14px;height:14px;border-radius:999px;background:var(--md-on-primary);left:8px;top:8px"></i><i style="position:absolute;width:14px;height:14px;border-radius:999px;background:var(--md-on-primary);right:8px;bottom:8px;opacity:.72"></i></span><code>brand-mark · 38px / r14</code></div>
+  <div class="spec-sample"><span style="display:inline-block;padding:5px 11px;border-radius:999px;background:var(--md-primary-container);color:var(--md-on-primary-container);font-size:11px;font-weight:600">Material 3 · m3-tag</span><code>m3-tag</code></div>
+  <div class="spec-sample"><span style="display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:8px;font-size:12px;font-weight:600;background:var(--md-surface-container-high);color:var(--md-on-surface-variant)">chip · 8px</span><code>chip / chip--primary / chip--error</code></div>
+  <div class="spec-sample"><span style="display:inline-block;width:32px;height:16px;border-radius:999px;background:var(--md-primary);position:relative"><i style="position:absolute;right:2px;top:2px;width:12px;height:12px;border-radius:50%;background:var(--md-on-primary)"></i></span><code>Material You dot / toggle</code></div>
+</div>
+<h3>圆环 / 色块舞台</h3>
+<div class="spec-samples">
+  <div class="spec-sample"><div style="width:130px;height:130px;display:grid;place-items:center;border-radius:24px;background:var(--md-surface-container-low);border:1px solid var(--md-outline-variant);position:relative"><span style="position:absolute;width:96px;height:96px;border-radius:50%;background:var(--md-primary-container);opacity:.8"></span><span style="position:absolute;width:66px;height:66px;border-radius:50%;background:var(--md-secondary-container)"></span><span style="position:relative;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--md-primary);color:#fff;box-shadow:0 8px 20px rgba(0,97,164,.28);font-weight:700">许</span></div><code>ring-a / ring-b / ring-c</code></div>
+  <div class="spec-sample"><div style="width:240px;height:88px;border-radius:32px;background:linear-gradient(135deg,var(--md-primary) 0%,#0a74bc 70%,#1686ca 100%);color:var(--md-on-primary);box-shadow:0 6px 22px rgba(0,80,140,.22);position:relative;overflow:hidden;display:flex;align-items:center;padding:0 20px">hero-copy · r32 · 渐变<span style="position:absolute;right:-30px;bottom:-50px;width:140px;height:140px;border:1px solid rgba(255,255,255,.2);border-radius:50%;box-shadow:0 0 0 20px rgba(255,255,255,.05),0 0 0 40px rgba(255,255,255,.04)"></span></div><code>hero-copy / hero-copy::after 圆弧</code></div>
+</div>
+<h3>chip 角色色</h3>
+<div class="spec-samples">
+  <span style="padding:7px 13px;border-radius:8px;font-size:12px;font-weight:600;background:var(--md-primary-container);color:var(--md-on-primary-container)">chip--primary</span>
+  <span style="padding:7px 13px;border-radius:8px;font-size:12px;font-weight:600;background:var(--md-secondary-container);color:var(--md-on-secondary-container)">chip--secondary</span>
+  <span style="padding:7px 13px;border-radius:8px;font-size:12px;font-weight:600;background:var(--md-tertiary-container);color:var(--md-on-tertiary-container)">chip--tertiary</span>
+  <span style="padding:7px 13px;border-radius:8px;font-size:12px;font-weight:600;background:var(--md-error-container);color:var(--md-on-error-container)">chip--error</span>
+</div>
+<p class="spec-note">重建：<code>node scripts/build-design-specs.mjs</code>（本页是生成物）。</p>
 </section>
-
-<section class="section" aria-labelledby="main-title">
-  <div class="section-head">
-    <span class="section-index">01</span>
-    <div><h2 id="main-title">主线</h2><p>片头 → 五段问单 → 委托书 → 你离场</p></div>
-  </div>
-
-  <div class="main-rail">
-    <div class="rail-node rail-node--intro">
-      <div class="node-icon" aria-hidden="true">▶</div>
-      <div>
-        <div class="rail-kicker">自动 · 3s</div>
-        <h3>片头</h3>
-        <p>wish-intro<br>只是广告，不承载信息</p>
-      </div>
-    </div>
-    <div class="connector" aria-hidden="true">→</div>
-
-    <div class="rounds-card">
-      <div class="rounds-top"><span class="label">WISH BRIEF · 五段问单</span><span class="badge">一轮问一类 · 约 5 分钟</span></div>
-      <div class="rounds-grid">
-        <article class="round">
-          <span class="round-no">01</span>
-          <h3>勘察</h3>
-          <p>你在哪、参照谁、已有资产与资源。</p>
-          <div class="round-footer"><span class="mini-tag">参照</span><span class="mini-tag">素材</span><span class="mini-tag">资源</span></div>
-        </article>
-        <article class="round round--focus">
-          <span class="round-no">02</span>
-          <h3>发散 · 广度</h3>
-          <p>至少 6 个真正不同的方向；每个一句话 + 一个举例。</p>
-          <div class="round-footer"><span class="mini-tag">≥6 方向</span><span class="mini-tag">只勾想看</span></div>
-        </article>
-        <article class="round">
-          <span class="round-no">03</span>
-          <h3>发散 · 深挖</h3>
-          <p>勾中的方向各给 3 条具体项，带成本标签。</p>
-          <div class="round-footer"><span class="mini-tag">S</span><span class="mini-tag">M</span><span class="mini-tag">L</span></div>
-        </article>
-        <article class="round">
-          <span class="round-no">04</span>
-          <h3>定界</h3>
-          <p>核心一句话；选形态、不要什么、必须保留什么。</p>
-          <div class="round-footer"><span class="mini-tag">核心</span><span class="mini-tag">边界</span></div>
-        </article>
-        <article class="round">
-          <span class="round-no">05</span>
-          <h3>交权</h3>
-          <p>验收标准 1–3、自主权 L0 / L1 / L2、时间与子代理预算。</p>
-          <div class="round-footer"><span class="mini-tag">验收</span><span class="mini-tag">L0–L2</span><span class="mini-tag">预算</span></div>
-        </article>
-      </div>
-    </div>
-    <div class="connector" aria-hidden="true">→</div>
-
-    <div class="rail-node rail-node--ink">
-      <div class="rail-kicker">回执 · wish-commission</div>
-      <h3>委托书</h3>
-      <p>三态汇总 + 离场条款</p>
-      <div class="tri-chips"><span class="tri-chip fixed">已定</span><span class="tri-chip assume">暂定</span><span class="tri-chip open">待你定</span></div>
-      <div class="node-status">你确认前，不许往下</div>
-    </div>
-    <div class="connector" aria-hidden="true">→</div>
-
-    <div class="rail-node rail-node--tertiary">
-      <div class="rail-kicker">AFK · handoff</div>
-      <h3>你离场</h3>
-      <p>交付什么 · 多久 · 只有三种情况回来找你</p>
-      <span class="chip chip--tertiary" style="padding:5px 9px;font-size:10.5px">AI 接手</span>
-    </div>
-  </div>
-
-  <div class="callout callout--error"><span aria-hidden="true">◉</span><div><b>只在这三种情况下打断你</b>方向二选一 · 不可逆操作 · 超出预算。其余问题自己拍板，写进「暂定」。</div></div>
-</section>
-
-<section class="section section--visual" aria-labelledby="g0-title">
-  <div class="section-head">
-    <span class="section-index">02</span>
-    <div><h2 id="g0-title">G0 · 视觉 / 游戏 / 造型打样</h2><p>核心是画风、造型、世界观或游戏体验时，主线先走这条支线</p></div>
-  </div>
-
-  <div class="g0-rail">
-    <article class="g0-step"><div class="g0-top"><span class="g0-no">01</span><span class="g0-ic">◎</span></div><h3>真实参照</h3><p>游戏 / 官网 / Wiki / 用户给的参考；素材先征得许可。</p></article>
-    <span class="g0-arrow" aria-hidden="true">→</span>
-    <article class="g0-step"><div class="g0-top"><span class="g0-no">02</span><span class="g0-ic">✳</span></div><h3>广度发散</h3><p>至少 6 个真正不同的方向；不默认像素画。</p></article>
-    <span class="g0-arrow" aria-hidden="true">→</span>
-    <article class="g0-step"><div class="g0-top"><span class="g0-no">03</span><span class="g0-ic">✓</span></div><h3>用户选方向</h3><p>能选、能改、能写自己的方向。</p></article>
-    <span class="g0-arrow" aria-hidden="true">→</span>
-    <article class="g0-step g0-step--hero"><div class="g0-top"><span class="g0-no">04</span><span class="g0-ic">✦</span></div><h3>主视觉 hero</h3><p>一版主视觉草图；用户说「这个保留」后不覆盖。</p></article>
-    <span class="g0-arrow" aria-hidden="true">→</span>
-    <article class="g0-step"><div class="g0-top"><span class="g0-no">05</span><span class="g0-ic">▦</span></div><h3>3 个变体 + 平台适配</h3><p>占地 / 碰撞 / 贴图 / 渲染预算；这是收窄，不是重新发散。</p></article>
-    <span class="g0-arrow" aria-hidden="true">→</span>
-    <article class="g0-step"><div class="g0-top"><span class="g0-no">06</span><span class="g0-ic">◆</span></div><h3>封样</h3><p>用户选定后才封样，成为验收基准；之后才进实现。</p></article>
-  </div>
-
-  <div class="asset-grid">
-    <div class="asset asset--primary">
-      <div class="asset-kicker">Cards · 只用三张</div>
-      <h3>聚合方向卡</h3>
-      <div class="path">docs/design-research/wish-direction-board/</div>
-      <p>6 张占位卡 · 至少 6 张 · &lt;AI prompt:类型&gt; 槽位</p>
-    </div>
-    <div class="asset asset--secondary">
-      <div class="asset-kicker">Cards · 只用三张</div>
-      <h3>发散方向卡</h3>
-      <div class="path">docs/design-research/wish-icon-picker/</div>
-      <p>图样选择卡 · 候选 + 玩家手绘像素画板</p>
-    </div>
-    <div class="asset">
-      <div class="asset-kicker">Cards · 只用三张</div>
-      <h3>看板</h3>
-      <div class="path">dashboard-style · dashboard-template.json</div>
-      <p>流程位置卡 / 工作看板 · 原位刷新</p>
-    </div>
-  </div>
-
-  <div class="style-row"><strong>标准样式稿</strong><span class="chip chip--primary">学园手册 / Academy Notes</span><span class="chip chip--tertiary">Google Material（当前页）</span><span>前端另交 5 套样稿；结构图用 Wish-Archify。</span></div>
-</section>
-
-<section class="section" aria-labelledby="run-title">
-  <div class="section-head">
-    <span class="section-index">03</span>
-    <div><h2 id="run-title">离场后</h2><p>你不在的时候，委托继续往前走</p></div>
-  </div>
-  <div class="run-strip">
-    <article class="run-step"><span class="r-no">01</span><h3>派发执行</h3><p>执行者按委托书领任务</p></article>
-    <span class="run-arrow" aria-hidden="true">→</span>
-    <article class="run-step run-step--primary"><span class="r-no">02</span><h3>看板</h3><p>流程位置卡 + 总展示板持续更新</p></article>
-    <span class="run-arrow" aria-hidden="true">→</span>
-    <article class="run-step"><span class="r-no">03</span><h3>每代交付页</h3><p>G0 → G1 → G2 → G3；有成汇报</p></article>
-    <span class="run-arrow" aria-hidden="true">→</span>
-    <article class="run-step"><span class="r-no">04</span><h3>按样验收</h3><p>对着封样 + 委托书逐条比</p></article>
-    <span class="run-arrow" aria-hidden="true">→</span>
-    <article class="run-step"><span class="r-no">05</span><h3>交付</h3><p>做完了，回来给你</p></article>
-  </div>
-  <div class="generation"><span>代次</span><span class="gen gen--g0">G0 封样</span><span>→</span><span class="gen">G1</span><span>→</span><span class="gen">G2</span><span>→</span><span class="gen">G3</span><span>→</span><span class="gen gen--done">交付</span></div>
-</section>
-
-<footer class="foot">
-  <span>许愿模式 · Material 3 / Material You 标准样式稿 · seed #128AFA</span>
-  <span class="tm" aria-hidden="true"><i style="background:var(--md-primary)"></i><i style="background:var(--md-primary-container)"></i><i style="background:var(--md-secondary-container)"></i><i style="background:var(--md-tertiary-container)"></i><i style="background:var(--md-surface-container-high)"></i></span>
-</footer>
-
 </main>
 </body>
 </html>

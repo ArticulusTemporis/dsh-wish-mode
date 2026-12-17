@@ -26,10 +26,10 @@ const clip = (text, n = 40) => {
   return s.length > n ? s.slice(0, n - 1) + '…' : s
 }
 
-function pickState() {
+function pickState(sessionId) {
   const states = listWorkflowStates().filter((s) => s && typeof s === 'object')
-    .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))
-  return states[0]
+  if (sessionId) return states.find((s) => s.id === sessionId)
+  return states.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))[0]
 }
 
 function newsOf(state) {
@@ -81,9 +81,9 @@ function waitsOf(state) {
   return waits
 }
 
-export function applyLiveDashboard(base) {
+export function applyLiveDashboard(base, sessionId) {
   const data = base
-  const state = pickState()
+  const state = pickState(sessionId)
   const now = Date.now()
   const meta = data.meta || {}
 
@@ -92,6 +92,7 @@ export function applyLiveDashboard(base) {
       ...meta,
       demo: false,
       code: 'LIVE',
+      sessionId: sessionId || undefined,
       project: '许愿模式',
       updated: timeOf(now),
       updatedAt: now,

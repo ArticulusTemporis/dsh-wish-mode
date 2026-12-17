@@ -243,21 +243,87 @@ window.__ModuleLoader__.load({
       )
     }
 
+    /**
+     * DSH 会话视图（落在 Chat / Trajectory / Stats 同一 View 行）。
+     * conversation.view 的 scope 是 session，标准 props 直接带 sessionId：
+     * 看板始终取当前会话的 workflow state，切会话自动换数据，不放在全局侧栏。
+     */
+    function WishDashboardView({ sessionId, useProjection }) {
+      const preset = useProjection('agentPreset')
+      if (preset && preset !== 'strategist') {
+        return h(
+          'div',
+          { style: { width: '100%', height: '100%', display: 'grid', placeItems: 'center', color: 'var(--muted-foreground)', fontSize: 14 } },
+          '当前会话不是许愿模式，没有愿望看板。',
+        )
+      }
+      return h(
+        'div',
+        {
+          'data-wish-dashboard-view': '1',
+          style: {
+            width: '100%', height: '100%', minHeight: 0, display: 'flex',
+            flexDirection: 'column', background: '#f8f8f8',
+          },
+        },
+        h('iframe', {
+          src: '/wish-dashboard/?session=' + encodeURIComponent(sessionId || ''),
+          title: '愿望看板',
+          style: {
+            flex: '1 1 0', width: '100%', minHeight: 0, border: 0,
+            display: 'block', background: '#f8f8f8',
+          },
+        }),
+      )
+    }
+
     return {
       name: 'wish-mode-client',
       inject: ['slots'],
       apply(ctx) {
+        /**
+         * conversation.view 的名单是全局的，不会按会话过滤；所以不能永久注册，
+         * 否则创造 / 标准等会话也会出现「愿望看板」页签。
+         * 这个零渲染观察者挂在 session 级的 conversation.input.overlay：
+         * 只有当前会话是许愿模式时才注册视图，切走后立即 dispose。
+         * 必须定义在 apply 内：effect 里要用到 apply(ctx) 这个 ctx。
+         */
+        let viewGates = 0
+        let disposeDashboardView = null
+        function WishDashboardViewGate({ useProjection }) {
+          const isWish = useProjection('agentPreset') === 'strategist'
+          useEffect(() => {
+            if (!isWish) return undefined
+            viewGates += 1
+            if (viewGates === 1) {
+              try {
+                disposeDashboardView = ctx.slots.register(
+                  { name: 'conversation.view', id: 'wish-dashboard', order: 20, label: '愿望看板' },
+                  WishDashboardView,
+                )
+              } catch (error) {
+                viewGates -= 1
+                console.warn('wish-mode: cannot register dashboard view', error)
+              }
+            }
+            return () => {
+              viewGates -= 1
+              if (viewGates === 0 && disposeDashboardView) {
+                try { disposeDashboardView() } catch (_) {}
+                disposeDashboardView = null
+              }
+            }
+          }, [isWish])
+          return null
+        }
+
         ctx.slots.inject(SLOT, () => ctx.slots.register(
           { name: SLOT, id: 'wish-mode.opening-auto', order: 900 },
           OpeningAuto,
         ))
-        ctx.slots.inject('sidebar.panellist', () => ctx.slots.register(
-          { name: 'sidebar.panellist', id: 'wish-dashboard', order: 32, label: '愿望看板' },
-          DashboardGlyph,
-        ))
-        ctx.slots.inject('main', () => ctx.slots.register(
-          { name: 'main', key: 'wish-dashboard' },
-          DashboardPanel,
+        ctx.slots.inject(SLOT, () => ctx.slots.register(
+          { name: SLOT, id: 'wish-mode.dashboard-view-gate', order: 910 },
+          WishDashboardViewGate,
         ))
       },
     }

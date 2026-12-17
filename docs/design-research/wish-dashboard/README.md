@@ -3,6 +3,8 @@
 > 用 [学园手册 · Academy Notes](../academy-notes/index.html) 设计的一套进度看板。
 > **默认按「交权已完成 → AFK 阶段」来设计**：你回来时看的是代理做到哪了，不是再问一遍五段问单。
 > 入口：[index.html](index.html) · 预览：[简洁版 1440](previews/simple-1440.png) · [详细版 1440](previews/detailed-1440-top.png) · [内嵌 Archify](previews/detailed-archify-embed.png) · [简洁版 390](previews/simple-390-top.png) · [详细版 390](previews/detailed-390-top.png)
+> **空白模板**：[template.html](template.html) + [template-data.js](template-data.js) — 简洁版的可填模板：文字槽是 `<AI prompt:类型>`，`overall / percent / completed / passed / total` 等数值槽默认 0。预览：`wish-preview({ file: 'docs/design-research/wish-dashboard/template.html', title: '愿望看板模板', mode: 'wide' })`。下面 `simple.html / detailed.html / index.html` 是已填示例与入口页。
+> **实际放哪里**：实时看板是 DSH 的**会话视图**「愿望看板」（和 Chat / Trajectory / Stats 同一行），**只在许愿模式会话出现**（按 `agentPreset === strategist` 动态注册 / 注销；创造、标准等会话看不到这个页签）。`conversation.view` 的 scope 是 session，组件拿到当前 `sessionId`，iframe 用 `/wish-dashboard/?session=<sessionId>` 取该会话的 workflow state；不再使用全局侧栏（会串项目）。
 
 ![愿望看板入口页](previews/landing-desktop.png)
 
